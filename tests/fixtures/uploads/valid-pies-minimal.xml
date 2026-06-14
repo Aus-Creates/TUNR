@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PIES version="7.2">
+  <Products>
+    <Product id="p1">
+      <PartNumber>C10-LS-MNT</PartNumber>
+      <Brand>SwapWorks Concept</Brand>
+      <PartTerminologyName>Engine Mount</PartTerminologyName>
+      <Description>C10 LS engine mount kit product data.</Description>
+    </Product>
+  </Products>
+</PIES>

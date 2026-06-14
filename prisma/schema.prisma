@@ -1,0 +1,998 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+enum UserRole {
+  USER
+  ADMIN
+  MANUFACTURER
+  SHOP
+}
+
+enum BuildStatus {
+  DRAFT
+  ACTIVE
+  NEEDS_REVIEW
+  HAS_WARNINGS
+  READY
+  ARCHIVED
+  COMPLETED
+}
+
+enum InstallStatus {
+  PLANNED
+  ORDERED
+  INSTALLED
+  ISSUE
+  REMOVED
+}
+
+enum UploadType {
+  ACES
+  PIES
+  MANUAL
+  MODEL_3D
+}
+
+enum UploadStatus {
+  RECEIVED
+  VALIDATING
+  VALID
+  INVALID
+  PREVIEW_READY
+  COMMITTED
+  REJECTED
+}
+
+enum UploadIssueSeverity {
+  INFO
+  WARNING
+  ERROR
+  CRITICAL
+}
+
+enum ImportMappingStatus {
+  READY
+  NEEDS_MAPPING
+  DUPLICATE
+  CONFLICT
+  INVALID
+}
+
+enum LicenseStatus {
+  MANUFACTURER_PROVIDED
+  VENDOR_PROVIDED
+  LICENSED_DATA
+  USER_CREATED
+  SHOP_CREATED
+  PUBLIC_LINK_REFERENCE
+  UNKNOWN_LICENSE
+  RESTRICTED_DO_NOT_HOST
+}
+
+enum ConfidenceLevel {
+  LOW
+  MEDIUM
+  HIGH
+  VERIFIED
+}
+
+enum ConflictStatus {
+  NONE
+  CONFLICTING_REPORTS
+  NEEDS_REVIEW
+  RESOLVED
+}
+
+enum EvidenceStatus {
+  PENDING_REVIEW
+  APPROVED
+  REJECTED
+  CONFLICTING
+}
+
+enum EvidenceSourceType {
+  MANUFACTURER_UPLOAD
+  SHOP_VERIFIED
+  COMMUNITY_SUBMITTED
+  LICENSED_DATA
+  PUBLIC_DATASET
+  MARKETPLACE_METADATA
+  ADMIN_CREATED
+}
+
+enum UploadedAssetStatus {
+  QUARANTINED
+  PENDING_REVIEW
+  APPROVED
+  REJECTED
+}
+
+enum AdminReviewStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  NEEDS_MORE_INFO
+  CONFLICTING
+}
+
+enum AdminReviewSubjectType {
+  UPLOAD
+  EVIDENCE
+  BUILD
+  VEHICLE
+  PART
+  FITMENT_CLAIM
+}
+
+enum AuditAction {
+  UPLOAD_RECEIVED
+  IMPORT_COMMITTED
+  IMPORT_REJECTED
+  REVIEW_APPROVED
+  REVIEW_REJECTED
+  REVIEW_CONFLICTING
+  CLAIM_CREATED
+  CLAIM_UPDATED
+  SHARE_CREATED
+  SHARE_DISABLED
+  SHARE_REGENERATED
+}
+
+enum FitmentClaimType {
+  FITS
+  DOES_NOT_FIT
+  REQUIRES_MODIFICATION
+  REQUIRES_SUPPORTING_PART
+  UNKNOWN
+  WARNING
+}
+
+enum FitmentClaimReviewStatus {
+  PENDING_REVIEW
+  APPROVED
+  REJECTED
+  NEEDS_MORE_INFO
+  CONFLICTING
+}
+
+enum UploadedAssetPurpose {
+  EVIDENCE_UPLOAD
+  VISUAL_PLACEHOLDER
+  MANUAL
+  MODEL_ASSET
+  OTHER
+}
+
+enum MaintenanceReadinessStatus {
+  READY_TO_MOD
+  MAINTENANCE_FIRST
+  SAFETY_FIRST
+  DIAGNOSE_FIRST
+  UNKNOWN_NOT_ENOUGH_INFO
+}
+
+enum TireCondition {
+  GOOD
+  WORN
+  BAD
+  UNSURE
+  SKIPPED
+}
+
+enum MaintenanceServiceStatus {
+  CURRENT
+  DUE_SOON
+  OVERDUE
+  UNKNOWN
+  SKIPPED
+}
+
+enum BuildRecipeItemType {
+  TASK
+  PART_CATEGORY
+  SERVICE
+  INSPECTION
+  TESTING
+  COSMETIC
+}
+
+enum BuildRecipeRequirementLevel {
+  REQUIRED
+  RECOMMENDED
+  OPTIONAL
+}
+
+enum BuildTimelineItemStatus {
+  NEEDED
+  PLANNED
+  PURCHASED
+  INSTALLED
+  VERIFIED
+  SKIPPED
+}
+
+enum InstallDifficultyLabel {
+  EASY
+  MODERATE
+  HARD
+  EXPERT
+}
+
+enum UserInstallChoice {
+  DIY
+  GET_HELP
+  SHOP
+  ALREADY_INSTALLED
+  NOT_SURE
+}
+
+enum BudgetCostStatus {
+  ESTIMATED
+  PURCHASED
+  INSTALLED
+  SKIPPED
+}
+
+enum DependencyType {
+  REQUIRED
+  RECOMMENDED
+  OPTIONAL
+  CONDITIONAL
+  SERVICE
+  TOOL
+}
+
+enum DependencyRequirementLevel {
+  REQUIRED
+  RECOMMENDED
+  OPTIONAL
+  CONDITIONAL
+}
+
+enum BuildDependencyStatus {
+  MISSING
+  ADDED_TO_BUILD
+  SATISFIED
+  DISMISSED
+}
+
+enum PlanningWarningSeverity {
+  INFO
+  CAUTION
+  WARNING
+  CRITICAL
+}
+
+enum PlanningWarningType {
+  MISSING_DEPENDENCY
+  INSTALL_DIFFICULTY
+  BUDGET_RISK
+  RELIABILITY_RISK
+  SAFETY_RISK
+  FITMENT_UNKNOWN
+  GOAL_MISMATCH
+  LEGAL_EMISSIONS_NOTE
+  DUPLICATE_OVERLAP
+}
+
+enum PlanningWarningStatus {
+  ACTIVE
+  ACKNOWLEDGED
+  DISMISSED
+  RESOLVED
+}
+
+enum FindingDismissReason {
+  ALREADY_OWN
+  DOES_NOT_APPLY
+  UNDERSTAND_RISK
+  VERIFY_LATER
+  OTHER
+}
+
+model User {
+  id                    String            @id @default(cuid())
+  email                 String            @unique
+  name                  String?
+  passwordHash          String?
+  emailVerifiedAt       DateTime?
+  role                  UserRole          @default(USER)
+  lastLoginAt           DateTime?
+  createdAt             DateTime          @default(now())
+  updatedAt             DateTime          @updatedAt
+  builds                Build[]
+  sessions              AuthSession[]
+  magicLinkTokens       MagicLinkToken[]
+  uploads               UploadBatch[]
+  importCommits         ImportCommit[]
+  shareLinks            BuildShareLink[]
+  submittedEvidence     EvidenceSource[]  @relation("EvidenceSubmittedBy")
+  reviewedEvidence      EvidenceSource[]  @relation("EvidenceReviewedBy")
+  reviewedFitmentClaims FitmentClaim[]    @relation("FitmentClaimReviewedBy")
+  uploadedAssets        UploadedAsset[]
+  reviewedAssets        UploadedAsset[]   @relation("UploadedAssetReviewedBy")
+  submittedReviews      AdminReviewItem[] @relation("ReviewSubmittedBy")
+  reviewedItems         AdminReviewItem[] @relation("ReviewReviewedBy")
+  auditLogs             AuditLog[]
+}
+
+model AuthSession {
+  id               String   @id @default(cuid())
+  userId           String
+  user             User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  sessionTokenHash String   @unique
+  expiresAt        DateTime
+  createdAt        DateTime @default(now())
+  lastUsedAt       DateTime @default(now())
+}
+
+model MagicLinkToken {
+  id         String    @id @default(cuid())
+  email      String
+  userId     String?
+  user       User?     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tokenHash  String    @unique
+  expiresAt  DateTime
+  consumedAt DateTime?
+  createdAt  DateTime  @default(now())
+}
+
+model Vehicle {
+  id           String   @id
+  snapshotJson String
+  sourceJson   String
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@map("VehicleRecord")
+}
+
+model PartRecord {
+  id           String   @id
+  snapshotJson String
+  sourceJson   String
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model ManualRecord {
+  id           String   @id
+  snapshotJson String
+  sourceJson   String
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model BuildRecipeRecord {
+  id           String   @id
+  snapshotJson String
+  sourceJson   String
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model Build {
+  id                       String                   @id @default(cuid())
+  ownerId                  String
+  owner                    User                     @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  name                     String
+  description              String?
+  vehicleId                String?
+  vehicleSnapshotJson      String
+  buildGoal                String
+  status                   BuildStatus              @default(DRAFT)
+  overallConfidenceScore   Int                      @default(0)
+  riskLevel                String                   @default("Medium")
+  compatibilityStatus      String                   @default("UNKNOWN")
+  buildHealthJson          String
+  warningsJson             String
+  requiredMissingPartsJson String
+  sourceSummaryJson        String
+  recipeTemplateId         String?
+  recipeTemplate           BuildRecipeTemplate?     @relation(fields: [recipeTemplateId], references: [id], onDelete: SetNull)
+  createdAt                DateTime                 @default(now())
+  updatedAt                DateTime                 @updatedAt
+  lastOpenedAt             DateTime?
+  parts                    BuildPart[]
+  versions                 BuildVersion[]
+  compatibilityRuns        CompatibilityRun[]
+  shareLinks               BuildShareLink[]
+  evidenceSources          EvidenceSource[]
+  fitmentClaims            FitmentClaim[]
+  maintenanceScans         MaintenanceScan[]
+  timelineItems            BuildTimelineItem[]
+  installPlans             BuildItemInstallPlan[]
+  budgetSettings           BuildBudgetSettings?
+  budgetEstimates          BudgetEstimate[]
+  itemBudgets              BuildItemBudget[]
+  dependencyFindings       BuildDependencyFinding[]
+  planningWarnings         BuildPlanningWarning[]
+  adminReviewItems         AdminReviewItem[]
+
+  @@map("SavedBuild")
+}
+
+model BuildPart {
+  id                  String         @id @default(cuid())
+  buildId             String
+  build               Build          @relation(fields: [buildId], references: [id], onDelete: Cascade)
+  partId              String?
+  partSnapshotJson    String
+  category            String
+  quantity            Int            @default(1)
+  installStatus       InstallStatus  @default(PLANNED)
+  compatibilityStatus String
+  confidenceScore     Int            @default(0)
+  notes               String?
+  createdAt           DateTime       @default(now())
+  updatedAt           DateTime       @updatedAt
+  fitmentClaims       FitmentClaim[]
+
+  @@map("SavedBuildPart")
+}
+
+model BuildVersion {
+  id            String   @id @default(cuid())
+  buildId       String
+  build         Build    @relation(fields: [buildId], references: [id], onDelete: Cascade)
+  versionNumber Int
+  snapshotJson  String
+  changeSummary String?
+  createdAt     DateTime @default(now())
+
+  @@unique([buildId, versionNumber])
+}
+
+model CompatibilityRun {
+  id              String   @id @default(cuid())
+  buildId         String
+  build           Build    @relation(fields: [buildId], references: [id], onDelete: Cascade)
+  inputJson       String
+  resultJson      String
+  confidenceScore Int
+  riskLevel       String
+  createdAt       DateTime @default(now())
+}
+
+model MaintenanceScan {
+  id                       String                     @id @default(cuid())
+  buildId                  String
+  build                    Build                      @relation(fields: [buildId], references: [id], onDelete: Cascade)
+  hasCheckEngineLight      Boolean?
+  hasOverheating           Boolean?
+  hasOilLeak               Boolean?
+  hasCoolantLeak           Boolean?
+  hasRoughIdle             Boolean?
+  hasMisfire               Boolean?
+  hasBrakeIssue            Boolean?
+  hasSuspensionNoise       Boolean?
+  hasTransmissionIssue     Boolean?
+  tireCondition            TireCondition              @default(UNSURE)
+  lastOilChangeStatus      MaintenanceServiceStatus   @default(UNKNOWN)
+  lastBrakeServiceStatus   MaintenanceServiceStatus   @default(UNKNOWN)
+  lastCoolantServiceStatus MaintenanceServiceStatus   @default(UNKNOWN)
+  hasRustConcern           Boolean?
+  hasElectricalIssue       Boolean?
+  resultStatus             MaintenanceReadinessStatus
+  summary                  String
+  keyIssuesJson            String
+  recommendedNextStepsJson String
+  answeredQuestionCount    Int                        @default(0)
+  skippedQuestionCount     Int                        @default(0)
+  createdAt                DateTime                   @default(now())
+  updatedAt                DateTime                   @updatedAt
+
+  @@index([buildId, createdAt])
+}
+
+model BuildRecipeTemplate {
+  id                 String             @id
+  name               String             @unique
+  description        String
+  difficulty         String
+  estimatedBudgetMin Int
+  estimatedBudgetMax Int
+  targetUseCase      String
+  createdAt          DateTime           @default(now())
+  updatedAt          DateTime           @updatedAt
+  stages             BuildRecipeStage[]
+  builds             Build[]
+
+  @@map("BuildRecipe")
+}
+
+model BuildRecipeStage {
+  id          String              @id @default(cuid())
+  recipeId    String
+  recipe      BuildRecipeTemplate @relation(fields: [recipeId], references: [id], onDelete: Cascade)
+  name        String
+  order       Int
+  description String
+  items       BuildRecipeItem[]
+
+  @@unique([recipeId, order])
+}
+
+model BuildRecipeItem {
+  id               String                      @id @default(cuid())
+  stageId          String
+  stage            BuildRecipeStage            @relation(fields: [stageId], references: [id], onDelete: Cascade)
+  title            String
+  itemType         BuildRecipeItemType
+  partCategory     String?
+  requirementLevel BuildRecipeRequirementLevel
+  notes            String?
+  estimatedCostMin Int?
+  estimatedCostMax Int?
+  order            Int
+  timelineItems    BuildTimelineItem[]
+
+  @@unique([stageId, order])
+}
+
+model BuildTimelineItem {
+  id                 String                   @id @default(cuid())
+  buildId            String
+  build              Build                    @relation(fields: [buildId], references: [id], onDelete: Cascade)
+  recipeItemId       String?
+  recipeItem         BuildRecipeItem?         @relation(fields: [recipeItemId], references: [id], onDelete: SetNull)
+  title              String
+  type               BuildRecipeItemType
+  stageName          String
+  partCategory       String?
+  status             BuildTimelineItemStatus  @default(NEEDED)
+  order              Int
+  estimatedCostMin   Int?
+  estimatedCostMax   Int?
+  notes              String?
+  installPlan        BuildItemInstallPlan?
+  budget             BuildItemBudget?
+  dependencyFindings BuildDependencyFinding[]
+  planningWarnings   BuildPlanningWarning[]
+  createdAt          DateTime                 @default(now())
+  updatedAt          DateTime                 @updatedAt
+
+  @@index([buildId, order])
+}
+
+model InstallProfile {
+  id                      String                 @id
+  partCategory            String                 @unique
+  difficulty              InstallDifficultyLabel
+  diyScore                Int
+  estimatedHoursMin       Int
+  estimatedHoursMax       Int
+  requiredToolsJson       String
+  requiredSkillsJson      String
+  commonProblemsJson      String
+  safetyNotesJson         String
+  shopRecommended         Boolean                @default(false)
+  postInstallServicesJson String
+  createdAt               DateTime               @default(now())
+  updatedAt               DateTime               @updatedAt
+  installPlans            BuildItemInstallPlan[]
+}
+
+model BuildItemInstallPlan {
+  id                  String            @id @default(cuid())
+  buildId             String
+  build               Build             @relation(fields: [buildId], references: [id], onDelete: Cascade)
+  buildTimelineItemId String            @unique
+  buildTimelineItem   BuildTimelineItem @relation(fields: [buildTimelineItemId], references: [id], onDelete: Cascade)
+  installProfileId    String
+  installProfile      InstallProfile    @relation(fields: [installProfileId], references: [id], onDelete: Restrict)
+  userInstallChoice   UserInstallChoice @default(NOT_SURE)
+  userNotes           String?
+  createdAt           DateTime          @default(now())
+  updatedAt           DateTime          @updatedAt
+
+  @@index([buildId])
+}
+
+model BuildBudgetSettings {
+  id                 String   @id @default(cuid())
+  buildId            String   @unique
+  build              Build    @relation(fields: [buildId], references: [id], onDelete: Cascade)
+  includeLabor       Boolean  @default(true)
+  includeTools       Boolean  @default(true)
+  includeConsumables Boolean  @default(true)
+  conservativeMode   Boolean  @default(false)
+  userOwnsTools      Boolean  @default(false)
+  hasFriendHelp      Boolean  @default(false)
+  worksAtShop        Boolean  @default(false)
+  notes              String?
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+}
+
+model BuildItemBudget {
+  id                  String            @id @default(cuid())
+  buildId             String
+  build               Build             @relation(fields: [buildId], references: [id], onDelete: Cascade)
+  buildTimelineItemId String            @unique
+  buildTimelineItem   BuildTimelineItem @relation(fields: [buildTimelineItemId], references: [id], onDelete: Cascade)
+  estimatedPartCost   Int?
+  actualPartCost      Int?
+  costStatus          BudgetCostStatus  @default(ESTIMATED)
+  notes               String?
+  createdAt           DateTime          @default(now())
+  updatedAt           DateTime          @updatedAt
+
+  @@index([buildId])
+}
+
+model BudgetEstimate {
+  id                     String   @id @default(cuid())
+  buildId                String
+  build                  Build    @relation(fields: [buildId], references: [id], onDelete: Cascade)
+  listedPartsTotal       Int
+  maintenanceFirstTotal  Int      @default(0)
+  supportPartsMin        Int
+  supportPartsMax        Int
+  toolsMin               Int
+  toolsMax               Int
+  consumablesMin         Int
+  consumablesMax         Int
+  laborMin               Int
+  laborMax               Int
+  serviceMin             Int
+  serviceMax             Int
+  bufferMin              Int
+  bufferMax              Int
+  realisticTotalMin      Int
+  realisticTotalMax      Int
+  biggestCostDriversJson String
+  missingCostsJson       String
+  breakdownJson          String
+  settingsSnapshotJson   String
+  createdAt              DateTime @default(now())
+
+  @@index([buildId, createdAt])
+}
+
+model DependencyRule {
+  id                 String                     @id
+  triggerCategory    String
+  dependencyTitle    String
+  dependencyCategory String
+  dependencyType     DependencyType
+  requirementLevel   DependencyRequirementLevel
+  conditionText      String?
+  reason             String
+  confidence         Int                        @default(60)
+  createdAt          DateTime                   @default(now())
+  updatedAt          DateTime                   @updatedAt
+  findings           BuildDependencyFinding[]
+
+  @@index([triggerCategory])
+}
+
+model WarningRule {
+  id              String                  @id
+  triggerCategory String
+  warningType     PlanningWarningType
+  severity        PlanningWarningSeverity
+  title           String
+  message         String
+  whatToCheck     String
+  confidence      Int                     @default(55)
+  createdAt       DateTime                @default(now())
+  updatedAt       DateTime                @updatedAt
+  warnings        BuildPlanningWarning[]
+
+  @@index([triggerCategory])
+}
+
+model BuildDependencyFinding {
+  id                  String                @id @default(cuid())
+  buildId             String
+  build               Build                 @relation(fields: [buildId], references: [id], onDelete: Cascade)
+  triggerBuildItemId  String
+  triggerBuildItem    BuildTimelineItem     @relation(fields: [triggerBuildItemId], references: [id], onDelete: Cascade)
+  dependencyRuleId    String
+  dependencyRule      DependencyRule        @relation(fields: [dependencyRuleId], references: [id], onDelete: Restrict)
+  status              BuildDependencyStatus @default(MISSING)
+  userDismissReason   FindingDismissReason?
+  notes               String?
+  addedTimelineItemId String?
+  createdAt           DateTime              @default(now())
+  updatedAt           DateTime              @updatedAt
+
+  @@unique([triggerBuildItemId, dependencyRuleId])
+  @@index([buildId, status])
+}
+
+model BuildPlanningWarning {
+  id                 String                @id @default(cuid())
+  buildId            String
+  build              Build                 @relation(fields: [buildId], references: [id], onDelete: Cascade)
+  triggerBuildItemId String
+  triggerBuildItem   BuildTimelineItem     @relation(fields: [triggerBuildItemId], references: [id], onDelete: Cascade)
+  warningRuleId      String
+  warningRule        WarningRule           @relation(fields: [warningRuleId], references: [id], onDelete: Restrict)
+  status             PlanningWarningStatus @default(ACTIVE)
+  userDismissReason  FindingDismissReason?
+  notes              String?
+  createdAt          DateTime              @default(now())
+  updatedAt          DateTime              @updatedAt
+
+  @@unique([triggerBuildItemId, warningRuleId])
+  @@index([buildId, status])
+}
+
+model UploadBatch {
+  id                    String                  @id @default(cuid())
+  uploadedById          String?
+  uploadedBy            User?                   @relation(fields: [uploadedById], references: [id])
+  uploadType            UploadType
+  originalFilename      String
+  storedFilename        String
+  storagePath           String
+  fileSizeBytes         Int
+  detectedMimeType      String
+  declaredMimeType      String?
+  sha256                String
+  status                UploadStatus            @default(RECEIVED)
+  validationSummaryJson String
+  sourceName            String?
+  sourceUrl             String?
+  uploaderRole          String                  @default("ADMIN")
+  licenseStatus         LicenseStatus
+  allowedUsage          String
+  attributionRequired   Boolean                 @default(false)
+  commercialUseAllowed  Boolean?
+  redistributionAllowed Boolean?
+  notes                 String?
+  createdAt             DateTime                @default(now())
+  updatedAt             DateTime                @updatedAt
+  issues                UploadValidationIssue[]
+  previewRecords        ImportPreviewRecord[]
+  importCommits         ImportCommit[]
+  manualAssets          ManualAsset[]
+  modelAssets           ModelAsset[]
+  acesMetadata          AcesImportMetadata?
+  piesMetadata          PiesImportMetadata?
+  uploadedAssets        UploadedAsset[]
+  adminReviewItems      AdminReviewItem[]
+}
+
+model UploadValidationIssue {
+  id            String              @id @default(cuid())
+  uploadBatchId String
+  uploadBatch   UploadBatch         @relation(fields: [uploadBatchId], references: [id], onDelete: Cascade)
+  severity      UploadIssueSeverity
+  code          String
+  message       String
+  path          String?
+  rowNumber     Int?
+  createdAt     DateTime            @default(now())
+}
+
+model ImportPreviewRecord {
+  id             String              @id @default(cuid())
+  uploadBatchId  String
+  uploadBatch    UploadBatch         @relation(fields: [uploadBatchId], references: [id], onDelete: Cascade)
+  recordType     String
+  externalId     String?
+  normalizedJson String
+  rawJson        String
+  mappingStatus  ImportMappingStatus
+  createdAt      DateTime            @default(now())
+}
+
+model ImportCommit {
+  id                String      @id @default(cuid())
+  uploadBatchId     String
+  uploadBatch       UploadBatch @relation(fields: [uploadBatchId], references: [id], onDelete: Cascade)
+  committedById     String?
+  committedBy       User?       @relation(fields: [committedById], references: [id])
+  recordsCreated    Int         @default(0)
+  recordsUpdated    Int         @default(0)
+  recordsSkipped    Int         @default(0)
+  commitSummaryJson String
+  createdAt         DateTime    @default(now())
+}
+
+model ManualAsset {
+  id                    String        @id @default(cuid())
+  uploadBatchId         String
+  uploadBatch           UploadBatch   @relation(fields: [uploadBatchId], references: [id], onDelete: Cascade)
+  title                 String
+  guideType             String
+  relatedVehicleId      String?
+  relatedPartId         String?
+  licenseStatus         LicenseStatus
+  allowedUsage          String
+  originalUrl           String?
+  pageCount             Int?
+  extractedMetadataJson String
+  safetyWarningsJson    String
+  createdAt             DateTime      @default(now())
+  updatedAt             DateTime      @updatedAt
+}
+
+model ModelAsset {
+  id                     String      @id @default(cuid())
+  uploadBatchId          String
+  uploadBatch            UploadBatch @relation(fields: [uploadBatchId], references: [id], onDelete: Cascade)
+  relatedPartId          String?
+  modelFormat            String
+  unitSystem             String?
+  boundingBoxJson        String?
+  triangleCount          Int?
+  materialCount          Int?
+  textureCount           Int?
+  externalReferenceCount Int         @default(0)
+  validationMetadataJson String
+  measurementConfidence  Int         @default(0)
+  createdAt              DateTime    @default(now())
+  updatedAt              DateTime    @updatedAt
+}
+
+model AcesImportMetadata {
+  id                   String      @id @default(cuid())
+  uploadBatchId        String      @unique
+  uploadBatch          UploadBatch @relation(fields: [uploadBatchId], references: [id], onDelete: Cascade)
+  acesVersion          String?
+  appCount             Int         @default(0)
+  mappedVehicleCount   Int         @default(0)
+  unmappedVehicleCount Int         @default(0)
+  qualifierCount       Int         @default(0)
+  partApplicationCount Int         @default(0)
+  createdAt            DateTime    @default(now())
+}
+
+model PiesImportMetadata {
+  id                String      @id @default(cuid())
+  uploadBatchId     String      @unique
+  uploadBatch       UploadBatch @relation(fields: [uploadBatchId], references: [id], onDelete: Cascade)
+  piesVersion       String?
+  productCount      Int         @default(0)
+  brandCount        Int         @default(0)
+  digitalAssetCount Int         @default(0)
+  kitCount          Int         @default(0)
+  interchangeCount  Int         @default(0)
+  createdAt         DateTime    @default(now())
+}
+
+model EvidenceSource {
+  id                 String             @id @default(cuid())
+  submittedById      String?
+  submittedBy        User?              @relation("EvidenceSubmittedBy", fields: [submittedById], references: [id], onDelete: SetNull)
+  reviewedById       String?
+  reviewedBy         User?              @relation("EvidenceReviewedBy", fields: [reviewedById], references: [id], onDelete: SetNull)
+  buildId            String?
+  build              Build?             @relation(fields: [buildId], references: [id], onDelete: SetNull)
+  vehicleId          String?
+  partId             String?
+  fitmentClaimId     String?
+  fitmentClaim       FitmentClaim?      @relation(fields: [fitmentClaimId], references: [id], onDelete: SetNull)
+  title              String
+  sourceType         EvidenceSourceType
+  confidenceLevel    ConfidenceLevel    @default(LOW)
+  whatItProves       String
+  whatItDoesNotProve String
+  evidenceCount      Int                @default(1)
+  lastVerifiedAt     DateTime?
+  conflictStatus     ConflictStatus     @default(NEEDS_REVIEW)
+  status             EvidenceStatus     @default(PENDING_REVIEW)
+  sourceUrl          String?
+  assetId            String?
+  asset              UploadedAsset?     @relation(fields: [assetId], references: [id], onDelete: SetNull)
+  adminNotes         String?
+  createdAt          DateTime           @default(now())
+  updatedAt          DateTime           @updatedAt
+}
+
+model UploadedAsset {
+  id                String               @id @default(cuid())
+  uploadBatchId     String?
+  uploadBatch       UploadBatch?         @relation(fields: [uploadBatchId], references: [id], onDelete: SetNull)
+  uploadedById      String?
+  uploadedBy        User?                @relation(fields: [uploadedById], references: [id], onDelete: SetNull)
+  assetType         UploadType
+  assetPurpose      UploadedAssetPurpose @default(OTHER)
+  status            UploadedAssetStatus  @default(QUARANTINED)
+  originalFilename  String
+  storagePath       String
+  sha256            String
+  fileSizeBytes     Int
+  detectedMimeType  String
+  licenseStatus     LicenseStatus
+  allowedUsage      String
+  trustedForFitment Boolean              @default(false)
+  downloadable      Boolean              @default(false)
+  reviewedById      String?
+  reviewedBy        User?                @relation("UploadedAssetReviewedBy", fields: [reviewedById], references: [id], onDelete: SetNull)
+  reviewedAt        DateTime?
+  reviewItem        AdminReviewItem?
+  evidenceSources   EvidenceSource[]
+  createdAt         DateTime             @default(now())
+  updatedAt         DateTime             @updatedAt
+}
+
+model AdminReviewItem {
+  id              String                 @id @default(cuid())
+  subjectType     AdminReviewSubjectType
+  subjectId       String
+  status          AdminReviewStatus      @default(PENDING)
+  title           String
+  summary         String
+  submittedById   String?
+  submittedBy     User?                  @relation("ReviewSubmittedBy", fields: [submittedById], references: [id], onDelete: SetNull)
+  reviewerId      String?
+  reviewer        User?                  @relation("ReviewReviewedBy", fields: [reviewerId], references: [id], onDelete: SetNull)
+  uploadBatchId   String?
+  uploadBatch     UploadBatch?           @relation(fields: [uploadBatchId], references: [id], onDelete: SetNull)
+  uploadedAssetId String?                @unique
+  uploadedAsset   UploadedAsset?         @relation(fields: [uploadedAssetId], references: [id], onDelete: SetNull)
+  buildId         String?
+  build           Build?                 @relation(fields: [buildId], references: [id], onDelete: SetNull)
+  vehicleId       String?
+  partId          String?
+  fitmentClaimId  String?
+  fitmentClaim    FitmentClaim?          @relation(fields: [fitmentClaimId], references: [id], onDelete: SetNull)
+  adminNotes      String?
+  decidedAt       DateTime?
+  createdAt       DateTime               @default(now())
+  updatedAt       DateTime               @updatedAt
+}
+
+model FitmentClaim {
+  id                       String                   @id @default(cuid())
+  buildId                  String
+  build                    Build                    @relation(fields: [buildId], references: [id], onDelete: Cascade)
+  buildPartId              String?
+  buildPart                BuildPart?               @relation(fields: [buildPartId], references: [id], onDelete: SetNull)
+  vehicleId                String?
+  partId                   String?
+  claimText                String
+  claimType                FitmentClaimType
+  confidenceLevel          ConfidenceLevel          @default(LOW)
+  sourceEvidenceCount      Int                      @default(0)
+  supportingEvidenceCount  Int                      @default(0)
+  conflictingEvidenceCount Int                      @default(0)
+  lastVerifiedAt           DateTime?
+  reviewerId               String?
+  reviewer                 User?                    @relation("FitmentClaimReviewedBy", fields: [reviewerId], references: [id], onDelete: SetNull)
+  reviewStatus             FitmentClaimReviewStatus @default(PENDING_REVIEW)
+  conflictStatus           ConflictStatus           @default(NEEDS_REVIEW)
+  whatItProves             String
+  whatItDoesNotProve       String
+  notes                    String?
+  createdAt                DateTime                 @default(now())
+  updatedAt                DateTime                 @updatedAt
+  evidenceSources          EvidenceSource[]
+  adminReviewItems         AdminReviewItem[]
+}
+
+model BuildShareLink {
+  id             String    @id @default(cuid())
+  buildId        String
+  build          Build     @relation(fields: [buildId], references: [id], onDelete: Cascade)
+  ownerId        String
+  owner          User      @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  shareId        String    @unique
+  isEnabled      Boolean   @default(true)
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+  expiresAt      DateTime?
+  lastAccessedAt DateTime?
+}
+
+model AuditLog {
+  id           String      @id @default(cuid())
+  actorId      String?
+  actor        User?       @relation(fields: [actorId], references: [id], onDelete: SetNull)
+  action       AuditAction
+  subjectType  String
+  subjectId    String?
+  metadataJson String
+  createdAt    DateTime    @default(now())
+}

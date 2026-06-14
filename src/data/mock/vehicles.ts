@@ -1,0 +1,14 @@
+import type { Vehicle } from "@/types/domain";
+
+const mock = { source: "MOCK_DEMO_DATA", label: "Mock Demo Data", confidence: 65, lastUpdated: "2026-05-01", evidenceCount: 1 } as const;
+
+export const vehicles: Vehicle[] = [
+  { id: "veh-1967-c10", year: 1967, make: "Chevrolet", model: "C10", trim: "Short Bed", generation: "1967-1972 C/K", drivetrain: "RWD", engine: "Small Block V8 placeholder", transmission: "Manual/automatic varies", bodyStyle: "Pickup", platform: "GM C/K truck", notes: "Classic truck platform often used for LS swaps. Trim, crossmember, tunnel, steering, and emissions requirements must be verified.", sources: [mock] },
+  { id: "veh-1990-foxbody", year: 1990, make: "Ford", model: "Mustang", trim: "LX 5.0", generation: "Fox Body", drivetrain: "RWD", engine: "5.0L V8", transmission: "T5 manual", bodyStyle: "Coupe/Hatchback", platform: "Fox", notes: "Popular performance platform with strong community evidence, but brake and wheel clearance varies by kit.", sources: [mock] },
+  { id: "veh-1995-miata", year: 1995, make: "Mazda", model: "Miata", trim: "NA", generation: "NA", drivetrain: "RWD", engine: "1.8L I4", transmission: "5-speed manual", bodyStyle: "Roadster", platform: "NA", notes: "Compact chassis with tight engine bay, steering, brake, and cooling constraints.", sources: [mock] },
+  { id: "veh-2001-civic", year: 2001, make: "Honda", model: "Civic", trim: "EX", generation: "7th generation", drivetrain: "FWD", engine: "1.7L I4", transmission: "Automatic/manual varies", bodyStyle: "Coupe/Sedan", platform: "EM/ES", notes: "Economy platform for OEM replacement and moderate swap scenarios.", sources: [mock] },
+  { id: "veh-2014-pilot", year: 2014, make: "Honda", model: "Pilot", trim: "EX-L AWD", generation: "2nd generation", drivetrain: "AWD", engine: "3.5L J-series V6", transmission: "5-speed automatic", bodyStyle: "SUV", platform: "YF4", notes: "Daily repair and OEM replacement scenario. Public datasets enrich vehicle identity, recalls, safety, and emissions context.", sources: [mock, { source: "FUELECONOMY_GOV", label: "FuelEconomy.gov enrichment", confidence: 80, lastUpdated: "2026-05-01", evidenceCount: 1 }], specs: { displacementLiters: 3.5, cylinders: 6, driveType: "AWD", transmissionType: "Automatic 5-spd", fuelType: "Regular gasoline", mpgCombined: 20, emissions: "Public emissions data available when synced", matchConfidence: 78, source: { source: "FUELECONOMY_GOV", label: "FuelEconomy.gov enrichment", confidence: 78, lastUpdated: "2026-05-01" } } },
+  { id: "veh-jeep-jk", year: 2015, make: "Jeep", model: "Wrangler", trim: "JK Unlimited Sport", generation: "JK", drivetrain: "4WD", engine: "3.6L V6", transmission: "Automatic/manual varies", bodyStyle: "SUV", platform: "JK", notes: "Off-road build scenario where lift, wheel, tire, brake, steering, and gearing interactions matter.", sources: [mock] },
+];
+
+export const defaultVehicle = vehicles[0];

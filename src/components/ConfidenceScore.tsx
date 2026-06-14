@@ -1,0 +1,5 @@
+import { cn } from "@/lib/utils/cn";
+export function ConfidenceScore({ score, explanation, compact = false }: { score: number; explanation?: string[]; compact?: boolean }) {
+  const color = score >= 82 ? "#32D583" : score >= 65 ? "#F4B740" : "#FF4D4F";
+  return <div className={cn("rounded-lg border border-[#263241] bg-[#111821] p-4", compact && "p-3")}><div className="flex items-end justify-between gap-4"><div><p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#66717F]">Confidence</p><p className="mt-1 text-4xl font-semibold tracking-normal" style={{ color }}>{score}%</p></div><div className="h-16 w-16 rounded-full border border-[#263241] p-1" aria-hidden="true"><div className="h-full rounded-full" style={{ background: `conic-gradient(${color} ${score * 3.6}deg, #263241 0deg)` }} /></div></div>{explanation?.length ? <ul className="mt-4 space-y-2 text-xs leading-5 text-[#9BA8B5]">{explanation.slice(0, compact ? 2 : 4).map((item) => <li key={item}>{item}</li>)}</ul> : null}</div>;
+}

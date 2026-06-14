@@ -1,0 +1,31 @@
+import { notFound } from "next/navigation";
+import { BuildReport } from "@/components/BuildReport";
+import { SectionHeader } from "@/components/SectionHeader";
+import { mapSavedBuild } from "@/lib/db/repositories/builds.repository";
+import { getSharedBuild } from "@/lib/services/shareLinks.service";
+import type { BuildGoal } from "@/types/domain";
+
+export default async function SharedBuildPage({ params }: { params: Promise<{ shareId: string }> }) {
+  const { shareId } = await params;
+  const shared = await getSharedBuild(shareId);
+  if (!shared) notFound();
+  const build = mapSavedBuild(shared.build);
+  if (!build.vehicle) notFound();
+  return (
+    <div className="space-y-6">
+      <SectionHeader
+        eyebrow="Read-only shared report"
+        title={build.name}
+        description={`Last updated ${new Date(build.updatedAt).toLocaleDateString()}. This report is view-only and does not guarantee fitment.`}
+      />
+      <BuildReport
+        vehicle={build.vehicle}
+        goal={build.buildGoal as BuildGoal}
+        selectedParts={build.parts.map((part) => part.partSnapshot)}
+        persistedClaims={build.fitmentClaims}
+        buildName={build.name}
+        updatedAt={build.updatedAt}
+      />
+    </div>
+  );
+}

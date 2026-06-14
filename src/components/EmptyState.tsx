@@ -1,0 +1,2 @@
+import type { LucideIcon } from "lucide-react";
+export function EmptyState({ title, description, icon: Icon }: { title: string; description: string; icon: LucideIcon }) { return <div className="rounded-lg border border-dashed border-[#263241] bg-[#111821]/60 p-8 text-center"><Icon className="mx-auto h-8 w-8 text-[#66717F]" aria-hidden="true" /><h3 className="mt-3 text-base font-semibold text-[#F4F7FA]">{title}</h3><p className="mt-2 text-sm leading-6 text-[#9BA8B5]">{description}</p></div>; }

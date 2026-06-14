@@ -1,0 +1,9 @@
+<?xml version="1.0"?>
+<!DOCTYPE ACES [
+  <!ENTITY xxe SYSTEM "file:///etc/passwd">
+]>
+<ACES>
+  <Apps>
+    <App><PartNumber>BAD</PartNumber></App>
+  </Apps>
+</ACES>

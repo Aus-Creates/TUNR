@@ -1,0 +1,2 @@
+export async function validateAcesXml(xml: string) { const count = Math.max(1, (xml.match(/<App\b/g) || []).length); return { applications: count, mappedVehicles: 0, unmappedVehicles: count, notes: ["Simplified ACES-like validation only.", "Full compliance requires official Auto Care documentation and licensed reference databases."] }; }
+export async function previewAcesImport(xml: string) { return validateAcesXml(xml); }

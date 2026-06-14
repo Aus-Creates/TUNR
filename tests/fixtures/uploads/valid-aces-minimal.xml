@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ACES version="4.2">
+  <Apps>
+    <App id="a1">
+      <BaseVehicle>
+        <Year>1967</Year>
+        <Make>Chevrolet</Make>
+        <Model>C10</Model>
+      </BaseVehicle>
+      <PartNumber>C10-LS-MNT</PartNumber>
+      <Qualifier>Short bed frame verification required</Qualifier>
+    </App>
+  </Apps>
+</ACES>

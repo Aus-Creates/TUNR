@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PIES version="7.2">
+  <Products>
+    <Product id="p1">
+      <Brand>Missing PN Brand</Brand>
+      <Description>No part number here.</Description>
+    </Product>
+  </Products>
+</PIES>
