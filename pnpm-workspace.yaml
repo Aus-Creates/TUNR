@@ -1,3 +1,12 @@
+allowBuilds:
+  '@ampproject/toolbox-optimizer': true
+  '@prisma/engines': true
+  better-sqlite3: true
+  es5-ext: false
+  esbuild: true
+  prisma: true
+  sharp: true
+  unrs-resolver: true
 ignoredBuiltDependencies:
   - sharp
   - unrs-resolver
