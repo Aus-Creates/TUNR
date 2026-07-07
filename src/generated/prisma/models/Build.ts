@@ -342,6 +342,7 @@ export type BuildWhereInput = {
   budgetSettings?: Prisma.XOR<Prisma.BuildBudgetSettingsNullableScalarRelationFilter, Prisma.BuildBudgetSettingsWhereInput> | null
   budgetEstimates?: Prisma.BudgetEstimateListRelationFilter
   itemBudgets?: Prisma.BuildItemBudgetListRelationFilter
+  toolInventory?: Prisma.XOR<Prisma.BuildToolInventoryNullableScalarRelationFilter, Prisma.BuildToolInventoryWhereInput> | null
   dependencyFindings?: Prisma.BuildDependencyFindingListRelationFilter
   planningWarnings?: Prisma.BuildPlanningWarningListRelationFilter
   adminReviewItems?: Prisma.AdminReviewItemListRelationFilter
@@ -381,6 +382,7 @@ export type BuildOrderByWithRelationInput = {
   budgetSettings?: Prisma.BuildBudgetSettingsOrderByWithRelationInput
   budgetEstimates?: Prisma.BudgetEstimateOrderByRelationAggregateInput
   itemBudgets?: Prisma.BuildItemBudgetOrderByRelationAggregateInput
+  toolInventory?: Prisma.BuildToolInventoryOrderByWithRelationInput
   dependencyFindings?: Prisma.BuildDependencyFindingOrderByRelationAggregateInput
   planningWarnings?: Prisma.BuildPlanningWarningOrderByRelationAggregateInput
   adminReviewItems?: Prisma.AdminReviewItemOrderByRelationAggregateInput
@@ -423,6 +425,7 @@ export type BuildWhereUniqueInput = Prisma.AtLeast<{
   budgetSettings?: Prisma.XOR<Prisma.BuildBudgetSettingsNullableScalarRelationFilter, Prisma.BuildBudgetSettingsWhereInput> | null
   budgetEstimates?: Prisma.BudgetEstimateListRelationFilter
   itemBudgets?: Prisma.BuildItemBudgetListRelationFilter
+  toolInventory?: Prisma.XOR<Prisma.BuildToolInventoryNullableScalarRelationFilter, Prisma.BuildToolInventoryWhereInput> | null
   dependencyFindings?: Prisma.BuildDependencyFindingListRelationFilter
   planningWarnings?: Prisma.BuildPlanningWarningListRelationFilter
   adminReviewItems?: Prisma.AdminReviewItemListRelationFilter
@@ -512,6 +515,7 @@ export type BuildCreateInput = {
   budgetSettings?: Prisma.BuildBudgetSettingsCreateNestedOneWithoutBuildInput
   budgetEstimates?: Prisma.BudgetEstimateCreateNestedManyWithoutBuildInput
   itemBudgets?: Prisma.BuildItemBudgetCreateNestedManyWithoutBuildInput
+  toolInventory?: Prisma.BuildToolInventoryCreateNestedOneWithoutBuildInput
   dependencyFindings?: Prisma.BuildDependencyFindingCreateNestedManyWithoutBuildInput
   planningWarnings?: Prisma.BuildPlanningWarningCreateNestedManyWithoutBuildInput
   adminReviewItems?: Prisma.AdminReviewItemCreateNestedManyWithoutBuildInput
@@ -549,6 +553,7 @@ export type BuildUncheckedCreateInput = {
   budgetSettings?: Prisma.BuildBudgetSettingsUncheckedCreateNestedOneWithoutBuildInput
   budgetEstimates?: Prisma.BudgetEstimateUncheckedCreateNestedManyWithoutBuildInput
   itemBudgets?: Prisma.BuildItemBudgetUncheckedCreateNestedManyWithoutBuildInput
+  toolInventory?: Prisma.BuildToolInventoryUncheckedCreateNestedOneWithoutBuildInput
   dependencyFindings?: Prisma.BuildDependencyFindingUncheckedCreateNestedManyWithoutBuildInput
   planningWarnings?: Prisma.BuildPlanningWarningUncheckedCreateNestedManyWithoutBuildInput
   adminReviewItems?: Prisma.AdminReviewItemUncheckedCreateNestedManyWithoutBuildInput
@@ -586,6 +591,7 @@ export type BuildUpdateInput = {
   budgetSettings?: Prisma.BuildBudgetSettingsUpdateOneWithoutBuildNestedInput
   budgetEstimates?: Prisma.BudgetEstimateUpdateManyWithoutBuildNestedInput
   itemBudgets?: Prisma.BuildItemBudgetUpdateManyWithoutBuildNestedInput
+  toolInventory?: Prisma.BuildToolInventoryUpdateOneWithoutBuildNestedInput
   dependencyFindings?: Prisma.BuildDependencyFindingUpdateManyWithoutBuildNestedInput
   planningWarnings?: Prisma.BuildPlanningWarningUpdateManyWithoutBuildNestedInput
   adminReviewItems?: Prisma.AdminReviewItemUpdateManyWithoutBuildNestedInput
@@ -623,6 +629,7 @@ export type BuildUncheckedUpdateInput = {
   budgetSettings?: Prisma.BuildBudgetSettingsUncheckedUpdateOneWithoutBuildNestedInput
   budgetEstimates?: Prisma.BudgetEstimateUncheckedUpdateManyWithoutBuildNestedInput
   itemBudgets?: Prisma.BuildItemBudgetUncheckedUpdateManyWithoutBuildNestedInput
+  toolInventory?: Prisma.BuildToolInventoryUncheckedUpdateOneWithoutBuildNestedInput
   dependencyFindings?: Prisma.BuildDependencyFindingUncheckedUpdateManyWithoutBuildNestedInput
   planningWarnings?: Prisma.BuildPlanningWarningUncheckedUpdateManyWithoutBuildNestedInput
   adminReviewItems?: Prisma.AdminReviewItemUncheckedUpdateManyWithoutBuildNestedInput
@@ -832,14 +839,6 @@ export type EnumBuildStatusFieldUpdateOperationsInput = {
   set?: $Enums.BuildStatus
 }
 
-export type IntFieldUpdateOperationsInput = {
-  set?: number
-  increment?: number
-  decrement?: number
-  multiply?: number
-  divide?: number
-}
-
 export type BuildCreateNestedOneWithoutPartsInput = {
   create?: Prisma.XOR<Prisma.BuildCreateWithoutPartsInput, Prisma.BuildUncheckedCreateWithoutPartsInput>
   connectOrCreate?: Prisma.BuildCreateOrConnectWithoutPartsInput
@@ -978,6 +977,20 @@ export type BuildUpdateOneRequiredWithoutBudgetSettingsNestedInput = {
   upsert?: Prisma.BuildUpsertWithoutBudgetSettingsInput
   connect?: Prisma.BuildWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.BuildUpdateToOneWithWhereWithoutBudgetSettingsInput, Prisma.BuildUpdateWithoutBudgetSettingsInput>, Prisma.BuildUncheckedUpdateWithoutBudgetSettingsInput>
+}
+
+export type BuildCreateNestedOneWithoutToolInventoryInput = {
+  create?: Prisma.XOR<Prisma.BuildCreateWithoutToolInventoryInput, Prisma.BuildUncheckedCreateWithoutToolInventoryInput>
+  connectOrCreate?: Prisma.BuildCreateOrConnectWithoutToolInventoryInput
+  connect?: Prisma.BuildWhereUniqueInput
+}
+
+export type BuildUpdateOneRequiredWithoutToolInventoryNestedInput = {
+  create?: Prisma.XOR<Prisma.BuildCreateWithoutToolInventoryInput, Prisma.BuildUncheckedCreateWithoutToolInventoryInput>
+  connectOrCreate?: Prisma.BuildCreateOrConnectWithoutToolInventoryInput
+  upsert?: Prisma.BuildUpsertWithoutToolInventoryInput
+  connect?: Prisma.BuildWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.BuildUpdateToOneWithWhereWithoutToolInventoryInput, Prisma.BuildUpdateWithoutToolInventoryInput>, Prisma.BuildUncheckedUpdateWithoutToolInventoryInput>
 }
 
 export type BuildCreateNestedOneWithoutItemBudgetsInput = {
@@ -1127,6 +1140,7 @@ export type BuildCreateWithoutOwnerInput = {
   budgetSettings?: Prisma.BuildBudgetSettingsCreateNestedOneWithoutBuildInput
   budgetEstimates?: Prisma.BudgetEstimateCreateNestedManyWithoutBuildInput
   itemBudgets?: Prisma.BuildItemBudgetCreateNestedManyWithoutBuildInput
+  toolInventory?: Prisma.BuildToolInventoryCreateNestedOneWithoutBuildInput
   dependencyFindings?: Prisma.BuildDependencyFindingCreateNestedManyWithoutBuildInput
   planningWarnings?: Prisma.BuildPlanningWarningCreateNestedManyWithoutBuildInput
   adminReviewItems?: Prisma.AdminReviewItemCreateNestedManyWithoutBuildInput
@@ -1163,6 +1177,7 @@ export type BuildUncheckedCreateWithoutOwnerInput = {
   budgetSettings?: Prisma.BuildBudgetSettingsUncheckedCreateNestedOneWithoutBuildInput
   budgetEstimates?: Prisma.BudgetEstimateUncheckedCreateNestedManyWithoutBuildInput
   itemBudgets?: Prisma.BuildItemBudgetUncheckedCreateNestedManyWithoutBuildInput
+  toolInventory?: Prisma.BuildToolInventoryUncheckedCreateNestedOneWithoutBuildInput
   dependencyFindings?: Prisma.BuildDependencyFindingUncheckedCreateNestedManyWithoutBuildInput
   planningWarnings?: Prisma.BuildPlanningWarningUncheckedCreateNestedManyWithoutBuildInput
   adminReviewItems?: Prisma.AdminReviewItemUncheckedCreateNestedManyWithoutBuildInput
@@ -1249,6 +1264,7 @@ export type BuildCreateWithoutPartsInput = {
   budgetSettings?: Prisma.BuildBudgetSettingsCreateNestedOneWithoutBuildInput
   budgetEstimates?: Prisma.BudgetEstimateCreateNestedManyWithoutBuildInput
   itemBudgets?: Prisma.BuildItemBudgetCreateNestedManyWithoutBuildInput
+  toolInventory?: Prisma.BuildToolInventoryCreateNestedOneWithoutBuildInput
   dependencyFindings?: Prisma.BuildDependencyFindingCreateNestedManyWithoutBuildInput
   planningWarnings?: Prisma.BuildPlanningWarningCreateNestedManyWithoutBuildInput
   adminReviewItems?: Prisma.AdminReviewItemCreateNestedManyWithoutBuildInput
@@ -1285,6 +1301,7 @@ export type BuildUncheckedCreateWithoutPartsInput = {
   budgetSettings?: Prisma.BuildBudgetSettingsUncheckedCreateNestedOneWithoutBuildInput
   budgetEstimates?: Prisma.BudgetEstimateUncheckedCreateNestedManyWithoutBuildInput
   itemBudgets?: Prisma.BuildItemBudgetUncheckedCreateNestedManyWithoutBuildInput
+  toolInventory?: Prisma.BuildToolInventoryUncheckedCreateNestedOneWithoutBuildInput
   dependencyFindings?: Prisma.BuildDependencyFindingUncheckedCreateNestedManyWithoutBuildInput
   planningWarnings?: Prisma.BuildPlanningWarningUncheckedCreateNestedManyWithoutBuildInput
   adminReviewItems?: Prisma.AdminReviewItemUncheckedCreateNestedManyWithoutBuildInput
@@ -1337,6 +1354,7 @@ export type BuildUpdateWithoutPartsInput = {
   budgetSettings?: Prisma.BuildBudgetSettingsUpdateOneWithoutBuildNestedInput
   budgetEstimates?: Prisma.BudgetEstimateUpdateManyWithoutBuildNestedInput
   itemBudgets?: Prisma.BuildItemBudgetUpdateManyWithoutBuildNestedInput
+  toolInventory?: Prisma.BuildToolInventoryUpdateOneWithoutBuildNestedInput
   dependencyFindings?: Prisma.BuildDependencyFindingUpdateManyWithoutBuildNestedInput
   planningWarnings?: Prisma.BuildPlanningWarningUpdateManyWithoutBuildNestedInput
   adminReviewItems?: Prisma.AdminReviewItemUpdateManyWithoutBuildNestedInput
@@ -1373,6 +1391,7 @@ export type BuildUncheckedUpdateWithoutPartsInput = {
   budgetSettings?: Prisma.BuildBudgetSettingsUncheckedUpdateOneWithoutBuildNestedInput
   budgetEstimates?: Prisma.BudgetEstimateUncheckedUpdateManyWithoutBuildNestedInput
   itemBudgets?: Prisma.BuildItemBudgetUncheckedUpdateManyWithoutBuildNestedInput
+  toolInventory?: Prisma.BuildToolInventoryUncheckedUpdateOneWithoutBuildNestedInput
   dependencyFindings?: Prisma.BuildDependencyFindingUncheckedUpdateManyWithoutBuildNestedInput
   planningWarnings?: Prisma.BuildPlanningWarningUncheckedUpdateManyWithoutBuildNestedInput
   adminReviewItems?: Prisma.AdminReviewItemUncheckedUpdateManyWithoutBuildNestedInput
@@ -1409,6 +1428,7 @@ export type BuildCreateWithoutVersionsInput = {
   budgetSettings?: Prisma.BuildBudgetSettingsCreateNestedOneWithoutBuildInput
   budgetEstimates?: Prisma.BudgetEstimateCreateNestedManyWithoutBuildInput
   itemBudgets?: Prisma.BuildItemBudgetCreateNestedManyWithoutBuildInput
+  toolInventory?: Prisma.BuildToolInventoryCreateNestedOneWithoutBuildInput
   dependencyFindings?: Prisma.BuildDependencyFindingCreateNestedManyWithoutBuildInput
   planningWarnings?: Prisma.BuildPlanningWarningCreateNestedManyWithoutBuildInput
   adminReviewItems?: Prisma.AdminReviewItemCreateNestedManyWithoutBuildInput
@@ -1445,6 +1465,7 @@ export type BuildUncheckedCreateWithoutVersionsInput = {
   budgetSettings?: Prisma.BuildBudgetSettingsUncheckedCreateNestedOneWithoutBuildInput
   budgetEstimates?: Prisma.BudgetEstimateUncheckedCreateNestedManyWithoutBuildInput
   itemBudgets?: Prisma.BuildItemBudgetUncheckedCreateNestedManyWithoutBuildInput
+  toolInventory?: Prisma.BuildToolInventoryUncheckedCreateNestedOneWithoutBuildInput
   dependencyFindings?: Prisma.BuildDependencyFindingUncheckedCreateNestedManyWithoutBuildInput
   planningWarnings?: Prisma.BuildPlanningWarningUncheckedCreateNestedManyWithoutBuildInput
   adminReviewItems?: Prisma.AdminReviewItemUncheckedCreateNestedManyWithoutBuildInput
@@ -1497,6 +1518,7 @@ export type BuildUpdateWithoutVersionsInput = {
   budgetSettings?: Prisma.BuildBudgetSettingsUpdateOneWithoutBuildNestedInput
   budgetEstimates?: Prisma.BudgetEstimateUpdateManyWithoutBuildNestedInput
   itemBudgets?: Prisma.BuildItemBudgetUpdateManyWithoutBuildNestedInput
+  toolInventory?: Prisma.BuildToolInventoryUpdateOneWithoutBuildNestedInput
   dependencyFindings?: Prisma.BuildDependencyFindingUpdateManyWithoutBuildNestedInput
   planningWarnings?: Prisma.BuildPlanningWarningUpdateManyWithoutBuildNestedInput
   adminReviewItems?: Prisma.AdminReviewItemUpdateManyWithoutBuildNestedInput
@@ -1533,6 +1555,7 @@ export type BuildUncheckedUpdateWithoutVersionsInput = {
   budgetSettings?: Prisma.BuildBudgetSettingsUncheckedUpdateOneWithoutBuildNestedInput
   budgetEstimates?: Prisma.BudgetEstimateUncheckedUpdateManyWithoutBuildNestedInput
   itemBudgets?: Prisma.BuildItemBudgetUncheckedUpdateManyWithoutBuildNestedInput
+  toolInventory?: Prisma.BuildToolInventoryUncheckedUpdateOneWithoutBuildNestedInput
   dependencyFindings?: Prisma.BuildDependencyFindingUncheckedUpdateManyWithoutBuildNestedInput
   planningWarnings?: Prisma.BuildPlanningWarningUncheckedUpdateManyWithoutBuildNestedInput
   adminReviewItems?: Prisma.AdminReviewItemUncheckedUpdateManyWithoutBuildNestedInput
@@ -1569,6 +1592,7 @@ export type BuildCreateWithoutCompatibilityRunsInput = {
   budgetSettings?: Prisma.BuildBudgetSettingsCreateNestedOneWithoutBuildInput
   budgetEstimates?: Prisma.BudgetEstimateCreateNestedManyWithoutBuildInput
   itemBudgets?: Prisma.BuildItemBudgetCreateNestedManyWithoutBuildInput
+  toolInventory?: Prisma.BuildToolInventoryCreateNestedOneWithoutBuildInput
   dependencyFindings?: Prisma.BuildDependencyFindingCreateNestedManyWithoutBuildInput
   planningWarnings?: Prisma.BuildPlanningWarningCreateNestedManyWithoutBuildInput
   adminReviewItems?: Prisma.AdminReviewItemCreateNestedManyWithoutBuildInput
@@ -1605,6 +1629,7 @@ export type BuildUncheckedCreateWithoutCompatibilityRunsInput = {
   budgetSettings?: Prisma.BuildBudgetSettingsUncheckedCreateNestedOneWithoutBuildInput
   budgetEstimates?: Prisma.BudgetEstimateUncheckedCreateNestedManyWithoutBuildInput
   itemBudgets?: Prisma.BuildItemBudgetUncheckedCreateNestedManyWithoutBuildInput
+  toolInventory?: Prisma.BuildToolInventoryUncheckedCreateNestedOneWithoutBuildInput
   dependencyFindings?: Prisma.BuildDependencyFindingUncheckedCreateNestedManyWithoutBuildInput
   planningWarnings?: Prisma.BuildPlanningWarningUncheckedCreateNestedManyWithoutBuildInput
   adminReviewItems?: Prisma.AdminReviewItemUncheckedCreateNestedManyWithoutBuildInput
@@ -1657,6 +1682,7 @@ export type BuildUpdateWithoutCompatibilityRunsInput = {
   budgetSettings?: Prisma.BuildBudgetSettingsUpdateOneWithoutBuildNestedInput
   budgetEstimates?: Prisma.BudgetEstimateUpdateManyWithoutBuildNestedInput
   itemBudgets?: Prisma.BuildItemBudgetUpdateManyWithoutBuildNestedInput
+  toolInventory?: Prisma.BuildToolInventoryUpdateOneWithoutBuildNestedInput
   dependencyFindings?: Prisma.BuildDependencyFindingUpdateManyWithoutBuildNestedInput
   planningWarnings?: Prisma.BuildPlanningWarningUpdateManyWithoutBuildNestedInput
   adminReviewItems?: Prisma.AdminReviewItemUpdateManyWithoutBuildNestedInput
@@ -1693,6 +1719,7 @@ export type BuildUncheckedUpdateWithoutCompatibilityRunsInput = {
   budgetSettings?: Prisma.BuildBudgetSettingsUncheckedUpdateOneWithoutBuildNestedInput
   budgetEstimates?: Prisma.BudgetEstimateUncheckedUpdateManyWithoutBuildNestedInput
   itemBudgets?: Prisma.BuildItemBudgetUncheckedUpdateManyWithoutBuildNestedInput
+  toolInventory?: Prisma.BuildToolInventoryUncheckedUpdateOneWithoutBuildNestedInput
   dependencyFindings?: Prisma.BuildDependencyFindingUncheckedUpdateManyWithoutBuildNestedInput
   planningWarnings?: Prisma.BuildPlanningWarningUncheckedUpdateManyWithoutBuildNestedInput
   adminReviewItems?: Prisma.AdminReviewItemUncheckedUpdateManyWithoutBuildNestedInput
@@ -1729,6 +1756,7 @@ export type BuildCreateWithoutMaintenanceScansInput = {
   budgetSettings?: Prisma.BuildBudgetSettingsCreateNestedOneWithoutBuildInput
   budgetEstimates?: Prisma.BudgetEstimateCreateNestedManyWithoutBuildInput
   itemBudgets?: Prisma.BuildItemBudgetCreateNestedManyWithoutBuildInput
+  toolInventory?: Prisma.BuildToolInventoryCreateNestedOneWithoutBuildInput
   dependencyFindings?: Prisma.BuildDependencyFindingCreateNestedManyWithoutBuildInput
   planningWarnings?: Prisma.BuildPlanningWarningCreateNestedManyWithoutBuildInput
   adminReviewItems?: Prisma.AdminReviewItemCreateNestedManyWithoutBuildInput
@@ -1765,6 +1793,7 @@ export type BuildUncheckedCreateWithoutMaintenanceScansInput = {
   budgetSettings?: Prisma.BuildBudgetSettingsUncheckedCreateNestedOneWithoutBuildInput
   budgetEstimates?: Prisma.BudgetEstimateUncheckedCreateNestedManyWithoutBuildInput
   itemBudgets?: Prisma.BuildItemBudgetUncheckedCreateNestedManyWithoutBuildInput
+  toolInventory?: Prisma.BuildToolInventoryUncheckedCreateNestedOneWithoutBuildInput
   dependencyFindings?: Prisma.BuildDependencyFindingUncheckedCreateNestedManyWithoutBuildInput
   planningWarnings?: Prisma.BuildPlanningWarningUncheckedCreateNestedManyWithoutBuildInput
   adminReviewItems?: Prisma.AdminReviewItemUncheckedCreateNestedManyWithoutBuildInput
@@ -1817,6 +1846,7 @@ export type BuildUpdateWithoutMaintenanceScansInput = {
   budgetSettings?: Prisma.BuildBudgetSettingsUpdateOneWithoutBuildNestedInput
   budgetEstimates?: Prisma.BudgetEstimateUpdateManyWithoutBuildNestedInput
   itemBudgets?: Prisma.BuildItemBudgetUpdateManyWithoutBuildNestedInput
+  toolInventory?: Prisma.BuildToolInventoryUpdateOneWithoutBuildNestedInput
   dependencyFindings?: Prisma.BuildDependencyFindingUpdateManyWithoutBuildNestedInput
   planningWarnings?: Prisma.BuildPlanningWarningUpdateManyWithoutBuildNestedInput
   adminReviewItems?: Prisma.AdminReviewItemUpdateManyWithoutBuildNestedInput
@@ -1853,6 +1883,7 @@ export type BuildUncheckedUpdateWithoutMaintenanceScansInput = {
   budgetSettings?: Prisma.BuildBudgetSettingsUncheckedUpdateOneWithoutBuildNestedInput
   budgetEstimates?: Prisma.BudgetEstimateUncheckedUpdateManyWithoutBuildNestedInput
   itemBudgets?: Prisma.BuildItemBudgetUncheckedUpdateManyWithoutBuildNestedInput
+  toolInventory?: Prisma.BuildToolInventoryUncheckedUpdateOneWithoutBuildNestedInput
   dependencyFindings?: Prisma.BuildDependencyFindingUncheckedUpdateManyWithoutBuildNestedInput
   planningWarnings?: Prisma.BuildPlanningWarningUncheckedUpdateManyWithoutBuildNestedInput
   adminReviewItems?: Prisma.AdminReviewItemUncheckedUpdateManyWithoutBuildNestedInput
@@ -1889,6 +1920,7 @@ export type BuildCreateWithoutRecipeTemplateInput = {
   budgetSettings?: Prisma.BuildBudgetSettingsCreateNestedOneWithoutBuildInput
   budgetEstimates?: Prisma.BudgetEstimateCreateNestedManyWithoutBuildInput
   itemBudgets?: Prisma.BuildItemBudgetCreateNestedManyWithoutBuildInput
+  toolInventory?: Prisma.BuildToolInventoryCreateNestedOneWithoutBuildInput
   dependencyFindings?: Prisma.BuildDependencyFindingCreateNestedManyWithoutBuildInput
   planningWarnings?: Prisma.BuildPlanningWarningCreateNestedManyWithoutBuildInput
   adminReviewItems?: Prisma.AdminReviewItemCreateNestedManyWithoutBuildInput
@@ -1925,6 +1957,7 @@ export type BuildUncheckedCreateWithoutRecipeTemplateInput = {
   budgetSettings?: Prisma.BuildBudgetSettingsUncheckedCreateNestedOneWithoutBuildInput
   budgetEstimates?: Prisma.BudgetEstimateUncheckedCreateNestedManyWithoutBuildInput
   itemBudgets?: Prisma.BuildItemBudgetUncheckedCreateNestedManyWithoutBuildInput
+  toolInventory?: Prisma.BuildToolInventoryUncheckedCreateNestedOneWithoutBuildInput
   dependencyFindings?: Prisma.BuildDependencyFindingUncheckedCreateNestedManyWithoutBuildInput
   planningWarnings?: Prisma.BuildPlanningWarningUncheckedCreateNestedManyWithoutBuildInput
   adminReviewItems?: Prisma.AdminReviewItemUncheckedCreateNestedManyWithoutBuildInput
@@ -1986,6 +2019,7 @@ export type BuildCreateWithoutTimelineItemsInput = {
   budgetSettings?: Prisma.BuildBudgetSettingsCreateNestedOneWithoutBuildInput
   budgetEstimates?: Prisma.BudgetEstimateCreateNestedManyWithoutBuildInput
   itemBudgets?: Prisma.BuildItemBudgetCreateNestedManyWithoutBuildInput
+  toolInventory?: Prisma.BuildToolInventoryCreateNestedOneWithoutBuildInput
   dependencyFindings?: Prisma.BuildDependencyFindingCreateNestedManyWithoutBuildInput
   planningWarnings?: Prisma.BuildPlanningWarningCreateNestedManyWithoutBuildInput
   adminReviewItems?: Prisma.AdminReviewItemCreateNestedManyWithoutBuildInput
@@ -2022,6 +2056,7 @@ export type BuildUncheckedCreateWithoutTimelineItemsInput = {
   budgetSettings?: Prisma.BuildBudgetSettingsUncheckedCreateNestedOneWithoutBuildInput
   budgetEstimates?: Prisma.BudgetEstimateUncheckedCreateNestedManyWithoutBuildInput
   itemBudgets?: Prisma.BuildItemBudgetUncheckedCreateNestedManyWithoutBuildInput
+  toolInventory?: Prisma.BuildToolInventoryUncheckedCreateNestedOneWithoutBuildInput
   dependencyFindings?: Prisma.BuildDependencyFindingUncheckedCreateNestedManyWithoutBuildInput
   planningWarnings?: Prisma.BuildPlanningWarningUncheckedCreateNestedManyWithoutBuildInput
   adminReviewItems?: Prisma.AdminReviewItemUncheckedCreateNestedManyWithoutBuildInput
@@ -2074,6 +2109,7 @@ export type BuildUpdateWithoutTimelineItemsInput = {
   budgetSettings?: Prisma.BuildBudgetSettingsUpdateOneWithoutBuildNestedInput
   budgetEstimates?: Prisma.BudgetEstimateUpdateManyWithoutBuildNestedInput
   itemBudgets?: Prisma.BuildItemBudgetUpdateManyWithoutBuildNestedInput
+  toolInventory?: Prisma.BuildToolInventoryUpdateOneWithoutBuildNestedInput
   dependencyFindings?: Prisma.BuildDependencyFindingUpdateManyWithoutBuildNestedInput
   planningWarnings?: Prisma.BuildPlanningWarningUpdateManyWithoutBuildNestedInput
   adminReviewItems?: Prisma.AdminReviewItemUpdateManyWithoutBuildNestedInput
@@ -2110,6 +2146,7 @@ export type BuildUncheckedUpdateWithoutTimelineItemsInput = {
   budgetSettings?: Prisma.BuildBudgetSettingsUncheckedUpdateOneWithoutBuildNestedInput
   budgetEstimates?: Prisma.BudgetEstimateUncheckedUpdateManyWithoutBuildNestedInput
   itemBudgets?: Prisma.BuildItemBudgetUncheckedUpdateManyWithoutBuildNestedInput
+  toolInventory?: Prisma.BuildToolInventoryUncheckedUpdateOneWithoutBuildNestedInput
   dependencyFindings?: Prisma.BuildDependencyFindingUncheckedUpdateManyWithoutBuildNestedInput
   planningWarnings?: Prisma.BuildPlanningWarningUncheckedUpdateManyWithoutBuildNestedInput
   adminReviewItems?: Prisma.AdminReviewItemUncheckedUpdateManyWithoutBuildNestedInput
@@ -2146,6 +2183,7 @@ export type BuildCreateWithoutInstallPlansInput = {
   budgetSettings?: Prisma.BuildBudgetSettingsCreateNestedOneWithoutBuildInput
   budgetEstimates?: Prisma.BudgetEstimateCreateNestedManyWithoutBuildInput
   itemBudgets?: Prisma.BuildItemBudgetCreateNestedManyWithoutBuildInput
+  toolInventory?: Prisma.BuildToolInventoryCreateNestedOneWithoutBuildInput
   dependencyFindings?: Prisma.BuildDependencyFindingCreateNestedManyWithoutBuildInput
   planningWarnings?: Prisma.BuildPlanningWarningCreateNestedManyWithoutBuildInput
   adminReviewItems?: Prisma.AdminReviewItemCreateNestedManyWithoutBuildInput
@@ -2182,6 +2220,7 @@ export type BuildUncheckedCreateWithoutInstallPlansInput = {
   budgetSettings?: Prisma.BuildBudgetSettingsUncheckedCreateNestedOneWithoutBuildInput
   budgetEstimates?: Prisma.BudgetEstimateUncheckedCreateNestedManyWithoutBuildInput
   itemBudgets?: Prisma.BuildItemBudgetUncheckedCreateNestedManyWithoutBuildInput
+  toolInventory?: Prisma.BuildToolInventoryUncheckedCreateNestedOneWithoutBuildInput
   dependencyFindings?: Prisma.BuildDependencyFindingUncheckedCreateNestedManyWithoutBuildInput
   planningWarnings?: Prisma.BuildPlanningWarningUncheckedCreateNestedManyWithoutBuildInput
   adminReviewItems?: Prisma.AdminReviewItemUncheckedCreateNestedManyWithoutBuildInput
@@ -2234,6 +2273,7 @@ export type BuildUpdateWithoutInstallPlansInput = {
   budgetSettings?: Prisma.BuildBudgetSettingsUpdateOneWithoutBuildNestedInput
   budgetEstimates?: Prisma.BudgetEstimateUpdateManyWithoutBuildNestedInput
   itemBudgets?: Prisma.BuildItemBudgetUpdateManyWithoutBuildNestedInput
+  toolInventory?: Prisma.BuildToolInventoryUpdateOneWithoutBuildNestedInput
   dependencyFindings?: Prisma.BuildDependencyFindingUpdateManyWithoutBuildNestedInput
   planningWarnings?: Prisma.BuildPlanningWarningUpdateManyWithoutBuildNestedInput
   adminReviewItems?: Prisma.AdminReviewItemUpdateManyWithoutBuildNestedInput
@@ -2270,6 +2310,7 @@ export type BuildUncheckedUpdateWithoutInstallPlansInput = {
   budgetSettings?: Prisma.BuildBudgetSettingsUncheckedUpdateOneWithoutBuildNestedInput
   budgetEstimates?: Prisma.BudgetEstimateUncheckedUpdateManyWithoutBuildNestedInput
   itemBudgets?: Prisma.BuildItemBudgetUncheckedUpdateManyWithoutBuildNestedInput
+  toolInventory?: Prisma.BuildToolInventoryUncheckedUpdateOneWithoutBuildNestedInput
   dependencyFindings?: Prisma.BuildDependencyFindingUncheckedUpdateManyWithoutBuildNestedInput
   planningWarnings?: Prisma.BuildPlanningWarningUncheckedUpdateManyWithoutBuildNestedInput
   adminReviewItems?: Prisma.AdminReviewItemUncheckedUpdateManyWithoutBuildNestedInput
@@ -2306,6 +2347,7 @@ export type BuildCreateWithoutBudgetSettingsInput = {
   installPlans?: Prisma.BuildItemInstallPlanCreateNestedManyWithoutBuildInput
   budgetEstimates?: Prisma.BudgetEstimateCreateNestedManyWithoutBuildInput
   itemBudgets?: Prisma.BuildItemBudgetCreateNestedManyWithoutBuildInput
+  toolInventory?: Prisma.BuildToolInventoryCreateNestedOneWithoutBuildInput
   dependencyFindings?: Prisma.BuildDependencyFindingCreateNestedManyWithoutBuildInput
   planningWarnings?: Prisma.BuildPlanningWarningCreateNestedManyWithoutBuildInput
   adminReviewItems?: Prisma.AdminReviewItemCreateNestedManyWithoutBuildInput
@@ -2342,6 +2384,7 @@ export type BuildUncheckedCreateWithoutBudgetSettingsInput = {
   installPlans?: Prisma.BuildItemInstallPlanUncheckedCreateNestedManyWithoutBuildInput
   budgetEstimates?: Prisma.BudgetEstimateUncheckedCreateNestedManyWithoutBuildInput
   itemBudgets?: Prisma.BuildItemBudgetUncheckedCreateNestedManyWithoutBuildInput
+  toolInventory?: Prisma.BuildToolInventoryUncheckedCreateNestedOneWithoutBuildInput
   dependencyFindings?: Prisma.BuildDependencyFindingUncheckedCreateNestedManyWithoutBuildInput
   planningWarnings?: Prisma.BuildPlanningWarningUncheckedCreateNestedManyWithoutBuildInput
   adminReviewItems?: Prisma.AdminReviewItemUncheckedCreateNestedManyWithoutBuildInput
@@ -2394,6 +2437,7 @@ export type BuildUpdateWithoutBudgetSettingsInput = {
   installPlans?: Prisma.BuildItemInstallPlanUpdateManyWithoutBuildNestedInput
   budgetEstimates?: Prisma.BudgetEstimateUpdateManyWithoutBuildNestedInput
   itemBudgets?: Prisma.BuildItemBudgetUpdateManyWithoutBuildNestedInput
+  toolInventory?: Prisma.BuildToolInventoryUpdateOneWithoutBuildNestedInput
   dependencyFindings?: Prisma.BuildDependencyFindingUpdateManyWithoutBuildNestedInput
   planningWarnings?: Prisma.BuildPlanningWarningUpdateManyWithoutBuildNestedInput
   adminReviewItems?: Prisma.AdminReviewItemUpdateManyWithoutBuildNestedInput
@@ -2428,6 +2472,171 @@ export type BuildUncheckedUpdateWithoutBudgetSettingsInput = {
   maintenanceScans?: Prisma.MaintenanceScanUncheckedUpdateManyWithoutBuildNestedInput
   timelineItems?: Prisma.BuildTimelineItemUncheckedUpdateManyWithoutBuildNestedInput
   installPlans?: Prisma.BuildItemInstallPlanUncheckedUpdateManyWithoutBuildNestedInput
+  budgetEstimates?: Prisma.BudgetEstimateUncheckedUpdateManyWithoutBuildNestedInput
+  itemBudgets?: Prisma.BuildItemBudgetUncheckedUpdateManyWithoutBuildNestedInput
+  toolInventory?: Prisma.BuildToolInventoryUncheckedUpdateOneWithoutBuildNestedInput
+  dependencyFindings?: Prisma.BuildDependencyFindingUncheckedUpdateManyWithoutBuildNestedInput
+  planningWarnings?: Prisma.BuildPlanningWarningUncheckedUpdateManyWithoutBuildNestedInput
+  adminReviewItems?: Prisma.AdminReviewItemUncheckedUpdateManyWithoutBuildNestedInput
+}
+
+export type BuildCreateWithoutToolInventoryInput = {
+  id?: string
+  name: string
+  description?: string | null
+  vehicleId?: string | null
+  vehicleSnapshotJson: string
+  buildGoal: string
+  status?: $Enums.BuildStatus
+  overallConfidenceScore?: number
+  riskLevel?: string
+  compatibilityStatus?: string
+  buildHealthJson: string
+  warningsJson: string
+  requiredMissingPartsJson: string
+  sourceSummaryJson: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  lastOpenedAt?: Date | string | null
+  owner: Prisma.UserCreateNestedOneWithoutBuildsInput
+  recipeTemplate?: Prisma.BuildRecipeTemplateCreateNestedOneWithoutBuildsInput
+  parts?: Prisma.BuildPartCreateNestedManyWithoutBuildInput
+  versions?: Prisma.BuildVersionCreateNestedManyWithoutBuildInput
+  compatibilityRuns?: Prisma.CompatibilityRunCreateNestedManyWithoutBuildInput
+  shareLinks?: Prisma.BuildShareLinkCreateNestedManyWithoutBuildInput
+  evidenceSources?: Prisma.EvidenceSourceCreateNestedManyWithoutBuildInput
+  fitmentClaims?: Prisma.FitmentClaimCreateNestedManyWithoutBuildInput
+  maintenanceScans?: Prisma.MaintenanceScanCreateNestedManyWithoutBuildInput
+  timelineItems?: Prisma.BuildTimelineItemCreateNestedManyWithoutBuildInput
+  installPlans?: Prisma.BuildItemInstallPlanCreateNestedManyWithoutBuildInput
+  budgetSettings?: Prisma.BuildBudgetSettingsCreateNestedOneWithoutBuildInput
+  budgetEstimates?: Prisma.BudgetEstimateCreateNestedManyWithoutBuildInput
+  itemBudgets?: Prisma.BuildItemBudgetCreateNestedManyWithoutBuildInput
+  dependencyFindings?: Prisma.BuildDependencyFindingCreateNestedManyWithoutBuildInput
+  planningWarnings?: Prisma.BuildPlanningWarningCreateNestedManyWithoutBuildInput
+  adminReviewItems?: Prisma.AdminReviewItemCreateNestedManyWithoutBuildInput
+}
+
+export type BuildUncheckedCreateWithoutToolInventoryInput = {
+  id?: string
+  ownerId: string
+  name: string
+  description?: string | null
+  vehicleId?: string | null
+  vehicleSnapshotJson: string
+  buildGoal: string
+  status?: $Enums.BuildStatus
+  overallConfidenceScore?: number
+  riskLevel?: string
+  compatibilityStatus?: string
+  buildHealthJson: string
+  warningsJson: string
+  requiredMissingPartsJson: string
+  sourceSummaryJson: string
+  recipeTemplateId?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  lastOpenedAt?: Date | string | null
+  parts?: Prisma.BuildPartUncheckedCreateNestedManyWithoutBuildInput
+  versions?: Prisma.BuildVersionUncheckedCreateNestedManyWithoutBuildInput
+  compatibilityRuns?: Prisma.CompatibilityRunUncheckedCreateNestedManyWithoutBuildInput
+  shareLinks?: Prisma.BuildShareLinkUncheckedCreateNestedManyWithoutBuildInput
+  evidenceSources?: Prisma.EvidenceSourceUncheckedCreateNestedManyWithoutBuildInput
+  fitmentClaims?: Prisma.FitmentClaimUncheckedCreateNestedManyWithoutBuildInput
+  maintenanceScans?: Prisma.MaintenanceScanUncheckedCreateNestedManyWithoutBuildInput
+  timelineItems?: Prisma.BuildTimelineItemUncheckedCreateNestedManyWithoutBuildInput
+  installPlans?: Prisma.BuildItemInstallPlanUncheckedCreateNestedManyWithoutBuildInput
+  budgetSettings?: Prisma.BuildBudgetSettingsUncheckedCreateNestedOneWithoutBuildInput
+  budgetEstimates?: Prisma.BudgetEstimateUncheckedCreateNestedManyWithoutBuildInput
+  itemBudgets?: Prisma.BuildItemBudgetUncheckedCreateNestedManyWithoutBuildInput
+  dependencyFindings?: Prisma.BuildDependencyFindingUncheckedCreateNestedManyWithoutBuildInput
+  planningWarnings?: Prisma.BuildPlanningWarningUncheckedCreateNestedManyWithoutBuildInput
+  adminReviewItems?: Prisma.AdminReviewItemUncheckedCreateNestedManyWithoutBuildInput
+}
+
+export type BuildCreateOrConnectWithoutToolInventoryInput = {
+  where: Prisma.BuildWhereUniqueInput
+  create: Prisma.XOR<Prisma.BuildCreateWithoutToolInventoryInput, Prisma.BuildUncheckedCreateWithoutToolInventoryInput>
+}
+
+export type BuildUpsertWithoutToolInventoryInput = {
+  update: Prisma.XOR<Prisma.BuildUpdateWithoutToolInventoryInput, Prisma.BuildUncheckedUpdateWithoutToolInventoryInput>
+  create: Prisma.XOR<Prisma.BuildCreateWithoutToolInventoryInput, Prisma.BuildUncheckedCreateWithoutToolInventoryInput>
+  where?: Prisma.BuildWhereInput
+}
+
+export type BuildUpdateToOneWithWhereWithoutToolInventoryInput = {
+  where?: Prisma.BuildWhereInput
+  data: Prisma.XOR<Prisma.BuildUpdateWithoutToolInventoryInput, Prisma.BuildUncheckedUpdateWithoutToolInventoryInput>
+}
+
+export type BuildUpdateWithoutToolInventoryInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  vehicleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  vehicleSnapshotJson?: Prisma.StringFieldUpdateOperationsInput | string
+  buildGoal?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumBuildStatusFieldUpdateOperationsInput | $Enums.BuildStatus
+  overallConfidenceScore?: Prisma.IntFieldUpdateOperationsInput | number
+  riskLevel?: Prisma.StringFieldUpdateOperationsInput | string
+  compatibilityStatus?: Prisma.StringFieldUpdateOperationsInput | string
+  buildHealthJson?: Prisma.StringFieldUpdateOperationsInput | string
+  warningsJson?: Prisma.StringFieldUpdateOperationsInput | string
+  requiredMissingPartsJson?: Prisma.StringFieldUpdateOperationsInput | string
+  sourceSummaryJson?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  lastOpenedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  owner?: Prisma.UserUpdateOneRequiredWithoutBuildsNestedInput
+  recipeTemplate?: Prisma.BuildRecipeTemplateUpdateOneWithoutBuildsNestedInput
+  parts?: Prisma.BuildPartUpdateManyWithoutBuildNestedInput
+  versions?: Prisma.BuildVersionUpdateManyWithoutBuildNestedInput
+  compatibilityRuns?: Prisma.CompatibilityRunUpdateManyWithoutBuildNestedInput
+  shareLinks?: Prisma.BuildShareLinkUpdateManyWithoutBuildNestedInput
+  evidenceSources?: Prisma.EvidenceSourceUpdateManyWithoutBuildNestedInput
+  fitmentClaims?: Prisma.FitmentClaimUpdateManyWithoutBuildNestedInput
+  maintenanceScans?: Prisma.MaintenanceScanUpdateManyWithoutBuildNestedInput
+  timelineItems?: Prisma.BuildTimelineItemUpdateManyWithoutBuildNestedInput
+  installPlans?: Prisma.BuildItemInstallPlanUpdateManyWithoutBuildNestedInput
+  budgetSettings?: Prisma.BuildBudgetSettingsUpdateOneWithoutBuildNestedInput
+  budgetEstimates?: Prisma.BudgetEstimateUpdateManyWithoutBuildNestedInput
+  itemBudgets?: Prisma.BuildItemBudgetUpdateManyWithoutBuildNestedInput
+  dependencyFindings?: Prisma.BuildDependencyFindingUpdateManyWithoutBuildNestedInput
+  planningWarnings?: Prisma.BuildPlanningWarningUpdateManyWithoutBuildNestedInput
+  adminReviewItems?: Prisma.AdminReviewItemUpdateManyWithoutBuildNestedInput
+}
+
+export type BuildUncheckedUpdateWithoutToolInventoryInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  ownerId?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  vehicleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  vehicleSnapshotJson?: Prisma.StringFieldUpdateOperationsInput | string
+  buildGoal?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumBuildStatusFieldUpdateOperationsInput | $Enums.BuildStatus
+  overallConfidenceScore?: Prisma.IntFieldUpdateOperationsInput | number
+  riskLevel?: Prisma.StringFieldUpdateOperationsInput | string
+  compatibilityStatus?: Prisma.StringFieldUpdateOperationsInput | string
+  buildHealthJson?: Prisma.StringFieldUpdateOperationsInput | string
+  warningsJson?: Prisma.StringFieldUpdateOperationsInput | string
+  requiredMissingPartsJson?: Prisma.StringFieldUpdateOperationsInput | string
+  sourceSummaryJson?: Prisma.StringFieldUpdateOperationsInput | string
+  recipeTemplateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  lastOpenedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  parts?: Prisma.BuildPartUncheckedUpdateManyWithoutBuildNestedInput
+  versions?: Prisma.BuildVersionUncheckedUpdateManyWithoutBuildNestedInput
+  compatibilityRuns?: Prisma.CompatibilityRunUncheckedUpdateManyWithoutBuildNestedInput
+  shareLinks?: Prisma.BuildShareLinkUncheckedUpdateManyWithoutBuildNestedInput
+  evidenceSources?: Prisma.EvidenceSourceUncheckedUpdateManyWithoutBuildNestedInput
+  fitmentClaims?: Prisma.FitmentClaimUncheckedUpdateManyWithoutBuildNestedInput
+  maintenanceScans?: Prisma.MaintenanceScanUncheckedUpdateManyWithoutBuildNestedInput
+  timelineItems?: Prisma.BuildTimelineItemUncheckedUpdateManyWithoutBuildNestedInput
+  installPlans?: Prisma.BuildItemInstallPlanUncheckedUpdateManyWithoutBuildNestedInput
+  budgetSettings?: Prisma.BuildBudgetSettingsUncheckedUpdateOneWithoutBuildNestedInput
   budgetEstimates?: Prisma.BudgetEstimateUncheckedUpdateManyWithoutBuildNestedInput
   itemBudgets?: Prisma.BuildItemBudgetUncheckedUpdateManyWithoutBuildNestedInput
   dependencyFindings?: Prisma.BuildDependencyFindingUncheckedUpdateManyWithoutBuildNestedInput
@@ -2466,6 +2675,7 @@ export type BuildCreateWithoutItemBudgetsInput = {
   installPlans?: Prisma.BuildItemInstallPlanCreateNestedManyWithoutBuildInput
   budgetSettings?: Prisma.BuildBudgetSettingsCreateNestedOneWithoutBuildInput
   budgetEstimates?: Prisma.BudgetEstimateCreateNestedManyWithoutBuildInput
+  toolInventory?: Prisma.BuildToolInventoryCreateNestedOneWithoutBuildInput
   dependencyFindings?: Prisma.BuildDependencyFindingCreateNestedManyWithoutBuildInput
   planningWarnings?: Prisma.BuildPlanningWarningCreateNestedManyWithoutBuildInput
   adminReviewItems?: Prisma.AdminReviewItemCreateNestedManyWithoutBuildInput
@@ -2502,6 +2712,7 @@ export type BuildUncheckedCreateWithoutItemBudgetsInput = {
   installPlans?: Prisma.BuildItemInstallPlanUncheckedCreateNestedManyWithoutBuildInput
   budgetSettings?: Prisma.BuildBudgetSettingsUncheckedCreateNestedOneWithoutBuildInput
   budgetEstimates?: Prisma.BudgetEstimateUncheckedCreateNestedManyWithoutBuildInput
+  toolInventory?: Prisma.BuildToolInventoryUncheckedCreateNestedOneWithoutBuildInput
   dependencyFindings?: Prisma.BuildDependencyFindingUncheckedCreateNestedManyWithoutBuildInput
   planningWarnings?: Prisma.BuildPlanningWarningUncheckedCreateNestedManyWithoutBuildInput
   adminReviewItems?: Prisma.AdminReviewItemUncheckedCreateNestedManyWithoutBuildInput
@@ -2554,6 +2765,7 @@ export type BuildUpdateWithoutItemBudgetsInput = {
   installPlans?: Prisma.BuildItemInstallPlanUpdateManyWithoutBuildNestedInput
   budgetSettings?: Prisma.BuildBudgetSettingsUpdateOneWithoutBuildNestedInput
   budgetEstimates?: Prisma.BudgetEstimateUpdateManyWithoutBuildNestedInput
+  toolInventory?: Prisma.BuildToolInventoryUpdateOneWithoutBuildNestedInput
   dependencyFindings?: Prisma.BuildDependencyFindingUpdateManyWithoutBuildNestedInput
   planningWarnings?: Prisma.BuildPlanningWarningUpdateManyWithoutBuildNestedInput
   adminReviewItems?: Prisma.AdminReviewItemUpdateManyWithoutBuildNestedInput
@@ -2590,6 +2802,7 @@ export type BuildUncheckedUpdateWithoutItemBudgetsInput = {
   installPlans?: Prisma.BuildItemInstallPlanUncheckedUpdateManyWithoutBuildNestedInput
   budgetSettings?: Prisma.BuildBudgetSettingsUncheckedUpdateOneWithoutBuildNestedInput
   budgetEstimates?: Prisma.BudgetEstimateUncheckedUpdateManyWithoutBuildNestedInput
+  toolInventory?: Prisma.BuildToolInventoryUncheckedUpdateOneWithoutBuildNestedInput
   dependencyFindings?: Prisma.BuildDependencyFindingUncheckedUpdateManyWithoutBuildNestedInput
   planningWarnings?: Prisma.BuildPlanningWarningUncheckedUpdateManyWithoutBuildNestedInput
   adminReviewItems?: Prisma.AdminReviewItemUncheckedUpdateManyWithoutBuildNestedInput
@@ -2626,6 +2839,7 @@ export type BuildCreateWithoutBudgetEstimatesInput = {
   installPlans?: Prisma.BuildItemInstallPlanCreateNestedManyWithoutBuildInput
   budgetSettings?: Prisma.BuildBudgetSettingsCreateNestedOneWithoutBuildInput
   itemBudgets?: Prisma.BuildItemBudgetCreateNestedManyWithoutBuildInput
+  toolInventory?: Prisma.BuildToolInventoryCreateNestedOneWithoutBuildInput
   dependencyFindings?: Prisma.BuildDependencyFindingCreateNestedManyWithoutBuildInput
   planningWarnings?: Prisma.BuildPlanningWarningCreateNestedManyWithoutBuildInput
   adminReviewItems?: Prisma.AdminReviewItemCreateNestedManyWithoutBuildInput
@@ -2662,6 +2876,7 @@ export type BuildUncheckedCreateWithoutBudgetEstimatesInput = {
   installPlans?: Prisma.BuildItemInstallPlanUncheckedCreateNestedManyWithoutBuildInput
   budgetSettings?: Prisma.BuildBudgetSettingsUncheckedCreateNestedOneWithoutBuildInput
   itemBudgets?: Prisma.BuildItemBudgetUncheckedCreateNestedManyWithoutBuildInput
+  toolInventory?: Prisma.BuildToolInventoryUncheckedCreateNestedOneWithoutBuildInput
   dependencyFindings?: Prisma.BuildDependencyFindingUncheckedCreateNestedManyWithoutBuildInput
   planningWarnings?: Prisma.BuildPlanningWarningUncheckedCreateNestedManyWithoutBuildInput
   adminReviewItems?: Prisma.AdminReviewItemUncheckedCreateNestedManyWithoutBuildInput
@@ -2714,6 +2929,7 @@ export type BuildUpdateWithoutBudgetEstimatesInput = {
   installPlans?: Prisma.BuildItemInstallPlanUpdateManyWithoutBuildNestedInput
   budgetSettings?: Prisma.BuildBudgetSettingsUpdateOneWithoutBuildNestedInput
   itemBudgets?: Prisma.BuildItemBudgetUpdateManyWithoutBuildNestedInput
+  toolInventory?: Prisma.BuildToolInventoryUpdateOneWithoutBuildNestedInput
   dependencyFindings?: Prisma.BuildDependencyFindingUpdateManyWithoutBuildNestedInput
   planningWarnings?: Prisma.BuildPlanningWarningUpdateManyWithoutBuildNestedInput
   adminReviewItems?: Prisma.AdminReviewItemUpdateManyWithoutBuildNestedInput
@@ -2750,6 +2966,7 @@ export type BuildUncheckedUpdateWithoutBudgetEstimatesInput = {
   installPlans?: Prisma.BuildItemInstallPlanUncheckedUpdateManyWithoutBuildNestedInput
   budgetSettings?: Prisma.BuildBudgetSettingsUncheckedUpdateOneWithoutBuildNestedInput
   itemBudgets?: Prisma.BuildItemBudgetUncheckedUpdateManyWithoutBuildNestedInput
+  toolInventory?: Prisma.BuildToolInventoryUncheckedUpdateOneWithoutBuildNestedInput
   dependencyFindings?: Prisma.BuildDependencyFindingUncheckedUpdateManyWithoutBuildNestedInput
   planningWarnings?: Prisma.BuildPlanningWarningUncheckedUpdateManyWithoutBuildNestedInput
   adminReviewItems?: Prisma.AdminReviewItemUncheckedUpdateManyWithoutBuildNestedInput
@@ -2787,6 +3004,7 @@ export type BuildCreateWithoutDependencyFindingsInput = {
   budgetSettings?: Prisma.BuildBudgetSettingsCreateNestedOneWithoutBuildInput
   budgetEstimates?: Prisma.BudgetEstimateCreateNestedManyWithoutBuildInput
   itemBudgets?: Prisma.BuildItemBudgetCreateNestedManyWithoutBuildInput
+  toolInventory?: Prisma.BuildToolInventoryCreateNestedOneWithoutBuildInput
   planningWarnings?: Prisma.BuildPlanningWarningCreateNestedManyWithoutBuildInput
   adminReviewItems?: Prisma.AdminReviewItemCreateNestedManyWithoutBuildInput
 }
@@ -2823,6 +3041,7 @@ export type BuildUncheckedCreateWithoutDependencyFindingsInput = {
   budgetSettings?: Prisma.BuildBudgetSettingsUncheckedCreateNestedOneWithoutBuildInput
   budgetEstimates?: Prisma.BudgetEstimateUncheckedCreateNestedManyWithoutBuildInput
   itemBudgets?: Prisma.BuildItemBudgetUncheckedCreateNestedManyWithoutBuildInput
+  toolInventory?: Prisma.BuildToolInventoryUncheckedCreateNestedOneWithoutBuildInput
   planningWarnings?: Prisma.BuildPlanningWarningUncheckedCreateNestedManyWithoutBuildInput
   adminReviewItems?: Prisma.AdminReviewItemUncheckedCreateNestedManyWithoutBuildInput
 }
@@ -2875,6 +3094,7 @@ export type BuildUpdateWithoutDependencyFindingsInput = {
   budgetSettings?: Prisma.BuildBudgetSettingsUpdateOneWithoutBuildNestedInput
   budgetEstimates?: Prisma.BudgetEstimateUpdateManyWithoutBuildNestedInput
   itemBudgets?: Prisma.BuildItemBudgetUpdateManyWithoutBuildNestedInput
+  toolInventory?: Prisma.BuildToolInventoryUpdateOneWithoutBuildNestedInput
   planningWarnings?: Prisma.BuildPlanningWarningUpdateManyWithoutBuildNestedInput
   adminReviewItems?: Prisma.AdminReviewItemUpdateManyWithoutBuildNestedInput
 }
@@ -2911,6 +3131,7 @@ export type BuildUncheckedUpdateWithoutDependencyFindingsInput = {
   budgetSettings?: Prisma.BuildBudgetSettingsUncheckedUpdateOneWithoutBuildNestedInput
   budgetEstimates?: Prisma.BudgetEstimateUncheckedUpdateManyWithoutBuildNestedInput
   itemBudgets?: Prisma.BuildItemBudgetUncheckedUpdateManyWithoutBuildNestedInput
+  toolInventory?: Prisma.BuildToolInventoryUncheckedUpdateOneWithoutBuildNestedInput
   planningWarnings?: Prisma.BuildPlanningWarningUncheckedUpdateManyWithoutBuildNestedInput
   adminReviewItems?: Prisma.AdminReviewItemUncheckedUpdateManyWithoutBuildNestedInput
 }
@@ -2947,6 +3168,7 @@ export type BuildCreateWithoutPlanningWarningsInput = {
   budgetSettings?: Prisma.BuildBudgetSettingsCreateNestedOneWithoutBuildInput
   budgetEstimates?: Prisma.BudgetEstimateCreateNestedManyWithoutBuildInput
   itemBudgets?: Prisma.BuildItemBudgetCreateNestedManyWithoutBuildInput
+  toolInventory?: Prisma.BuildToolInventoryCreateNestedOneWithoutBuildInput
   dependencyFindings?: Prisma.BuildDependencyFindingCreateNestedManyWithoutBuildInput
   adminReviewItems?: Prisma.AdminReviewItemCreateNestedManyWithoutBuildInput
 }
@@ -2983,6 +3205,7 @@ export type BuildUncheckedCreateWithoutPlanningWarningsInput = {
   budgetSettings?: Prisma.BuildBudgetSettingsUncheckedCreateNestedOneWithoutBuildInput
   budgetEstimates?: Prisma.BudgetEstimateUncheckedCreateNestedManyWithoutBuildInput
   itemBudgets?: Prisma.BuildItemBudgetUncheckedCreateNestedManyWithoutBuildInput
+  toolInventory?: Prisma.BuildToolInventoryUncheckedCreateNestedOneWithoutBuildInput
   dependencyFindings?: Prisma.BuildDependencyFindingUncheckedCreateNestedManyWithoutBuildInput
   adminReviewItems?: Prisma.AdminReviewItemUncheckedCreateNestedManyWithoutBuildInput
 }
@@ -3035,6 +3258,7 @@ export type BuildUpdateWithoutPlanningWarningsInput = {
   budgetSettings?: Prisma.BuildBudgetSettingsUpdateOneWithoutBuildNestedInput
   budgetEstimates?: Prisma.BudgetEstimateUpdateManyWithoutBuildNestedInput
   itemBudgets?: Prisma.BuildItemBudgetUpdateManyWithoutBuildNestedInput
+  toolInventory?: Prisma.BuildToolInventoryUpdateOneWithoutBuildNestedInput
   dependencyFindings?: Prisma.BuildDependencyFindingUpdateManyWithoutBuildNestedInput
   adminReviewItems?: Prisma.AdminReviewItemUpdateManyWithoutBuildNestedInput
 }
@@ -3071,6 +3295,7 @@ export type BuildUncheckedUpdateWithoutPlanningWarningsInput = {
   budgetSettings?: Prisma.BuildBudgetSettingsUncheckedUpdateOneWithoutBuildNestedInput
   budgetEstimates?: Prisma.BudgetEstimateUncheckedUpdateManyWithoutBuildNestedInput
   itemBudgets?: Prisma.BuildItemBudgetUncheckedUpdateManyWithoutBuildNestedInput
+  toolInventory?: Prisma.BuildToolInventoryUncheckedUpdateOneWithoutBuildNestedInput
   dependencyFindings?: Prisma.BuildDependencyFindingUncheckedUpdateManyWithoutBuildNestedInput
   adminReviewItems?: Prisma.AdminReviewItemUncheckedUpdateManyWithoutBuildNestedInput
 }
@@ -3106,6 +3331,7 @@ export type BuildCreateWithoutEvidenceSourcesInput = {
   budgetSettings?: Prisma.BuildBudgetSettingsCreateNestedOneWithoutBuildInput
   budgetEstimates?: Prisma.BudgetEstimateCreateNestedManyWithoutBuildInput
   itemBudgets?: Prisma.BuildItemBudgetCreateNestedManyWithoutBuildInput
+  toolInventory?: Prisma.BuildToolInventoryCreateNestedOneWithoutBuildInput
   dependencyFindings?: Prisma.BuildDependencyFindingCreateNestedManyWithoutBuildInput
   planningWarnings?: Prisma.BuildPlanningWarningCreateNestedManyWithoutBuildInput
   adminReviewItems?: Prisma.AdminReviewItemCreateNestedManyWithoutBuildInput
@@ -3142,6 +3368,7 @@ export type BuildUncheckedCreateWithoutEvidenceSourcesInput = {
   budgetSettings?: Prisma.BuildBudgetSettingsUncheckedCreateNestedOneWithoutBuildInput
   budgetEstimates?: Prisma.BudgetEstimateUncheckedCreateNestedManyWithoutBuildInput
   itemBudgets?: Prisma.BuildItemBudgetUncheckedCreateNestedManyWithoutBuildInput
+  toolInventory?: Prisma.BuildToolInventoryUncheckedCreateNestedOneWithoutBuildInput
   dependencyFindings?: Prisma.BuildDependencyFindingUncheckedCreateNestedManyWithoutBuildInput
   planningWarnings?: Prisma.BuildPlanningWarningUncheckedCreateNestedManyWithoutBuildInput
   adminReviewItems?: Prisma.AdminReviewItemUncheckedCreateNestedManyWithoutBuildInput
@@ -3194,6 +3421,7 @@ export type BuildUpdateWithoutEvidenceSourcesInput = {
   budgetSettings?: Prisma.BuildBudgetSettingsUpdateOneWithoutBuildNestedInput
   budgetEstimates?: Prisma.BudgetEstimateUpdateManyWithoutBuildNestedInput
   itemBudgets?: Prisma.BuildItemBudgetUpdateManyWithoutBuildNestedInput
+  toolInventory?: Prisma.BuildToolInventoryUpdateOneWithoutBuildNestedInput
   dependencyFindings?: Prisma.BuildDependencyFindingUpdateManyWithoutBuildNestedInput
   planningWarnings?: Prisma.BuildPlanningWarningUpdateManyWithoutBuildNestedInput
   adminReviewItems?: Prisma.AdminReviewItemUpdateManyWithoutBuildNestedInput
@@ -3230,6 +3458,7 @@ export type BuildUncheckedUpdateWithoutEvidenceSourcesInput = {
   budgetSettings?: Prisma.BuildBudgetSettingsUncheckedUpdateOneWithoutBuildNestedInput
   budgetEstimates?: Prisma.BudgetEstimateUncheckedUpdateManyWithoutBuildNestedInput
   itemBudgets?: Prisma.BuildItemBudgetUncheckedUpdateManyWithoutBuildNestedInput
+  toolInventory?: Prisma.BuildToolInventoryUncheckedUpdateOneWithoutBuildNestedInput
   dependencyFindings?: Prisma.BuildDependencyFindingUncheckedUpdateManyWithoutBuildNestedInput
   planningWarnings?: Prisma.BuildPlanningWarningUncheckedUpdateManyWithoutBuildNestedInput
   adminReviewItems?: Prisma.AdminReviewItemUncheckedUpdateManyWithoutBuildNestedInput
@@ -3267,6 +3496,7 @@ export type BuildCreateWithoutAdminReviewItemsInput = {
   budgetSettings?: Prisma.BuildBudgetSettingsCreateNestedOneWithoutBuildInput
   budgetEstimates?: Prisma.BudgetEstimateCreateNestedManyWithoutBuildInput
   itemBudgets?: Prisma.BuildItemBudgetCreateNestedManyWithoutBuildInput
+  toolInventory?: Prisma.BuildToolInventoryCreateNestedOneWithoutBuildInput
   dependencyFindings?: Prisma.BuildDependencyFindingCreateNestedManyWithoutBuildInput
   planningWarnings?: Prisma.BuildPlanningWarningCreateNestedManyWithoutBuildInput
 }
@@ -3303,6 +3533,7 @@ export type BuildUncheckedCreateWithoutAdminReviewItemsInput = {
   budgetSettings?: Prisma.BuildBudgetSettingsUncheckedCreateNestedOneWithoutBuildInput
   budgetEstimates?: Prisma.BudgetEstimateUncheckedCreateNestedManyWithoutBuildInput
   itemBudgets?: Prisma.BuildItemBudgetUncheckedCreateNestedManyWithoutBuildInput
+  toolInventory?: Prisma.BuildToolInventoryUncheckedCreateNestedOneWithoutBuildInput
   dependencyFindings?: Prisma.BuildDependencyFindingUncheckedCreateNestedManyWithoutBuildInput
   planningWarnings?: Prisma.BuildPlanningWarningUncheckedCreateNestedManyWithoutBuildInput
 }
@@ -3355,6 +3586,7 @@ export type BuildUpdateWithoutAdminReviewItemsInput = {
   budgetSettings?: Prisma.BuildBudgetSettingsUpdateOneWithoutBuildNestedInput
   budgetEstimates?: Prisma.BudgetEstimateUpdateManyWithoutBuildNestedInput
   itemBudgets?: Prisma.BuildItemBudgetUpdateManyWithoutBuildNestedInput
+  toolInventory?: Prisma.BuildToolInventoryUpdateOneWithoutBuildNestedInput
   dependencyFindings?: Prisma.BuildDependencyFindingUpdateManyWithoutBuildNestedInput
   planningWarnings?: Prisma.BuildPlanningWarningUpdateManyWithoutBuildNestedInput
 }
@@ -3391,6 +3623,7 @@ export type BuildUncheckedUpdateWithoutAdminReviewItemsInput = {
   budgetSettings?: Prisma.BuildBudgetSettingsUncheckedUpdateOneWithoutBuildNestedInput
   budgetEstimates?: Prisma.BudgetEstimateUncheckedUpdateManyWithoutBuildNestedInput
   itemBudgets?: Prisma.BuildItemBudgetUncheckedUpdateManyWithoutBuildNestedInput
+  toolInventory?: Prisma.BuildToolInventoryUncheckedUpdateOneWithoutBuildNestedInput
   dependencyFindings?: Prisma.BuildDependencyFindingUncheckedUpdateManyWithoutBuildNestedInput
   planningWarnings?: Prisma.BuildPlanningWarningUncheckedUpdateManyWithoutBuildNestedInput
 }
@@ -3426,6 +3659,7 @@ export type BuildCreateWithoutFitmentClaimsInput = {
   budgetSettings?: Prisma.BuildBudgetSettingsCreateNestedOneWithoutBuildInput
   budgetEstimates?: Prisma.BudgetEstimateCreateNestedManyWithoutBuildInput
   itemBudgets?: Prisma.BuildItemBudgetCreateNestedManyWithoutBuildInput
+  toolInventory?: Prisma.BuildToolInventoryCreateNestedOneWithoutBuildInput
   dependencyFindings?: Prisma.BuildDependencyFindingCreateNestedManyWithoutBuildInput
   planningWarnings?: Prisma.BuildPlanningWarningCreateNestedManyWithoutBuildInput
   adminReviewItems?: Prisma.AdminReviewItemCreateNestedManyWithoutBuildInput
@@ -3462,6 +3696,7 @@ export type BuildUncheckedCreateWithoutFitmentClaimsInput = {
   budgetSettings?: Prisma.BuildBudgetSettingsUncheckedCreateNestedOneWithoutBuildInput
   budgetEstimates?: Prisma.BudgetEstimateUncheckedCreateNestedManyWithoutBuildInput
   itemBudgets?: Prisma.BuildItemBudgetUncheckedCreateNestedManyWithoutBuildInput
+  toolInventory?: Prisma.BuildToolInventoryUncheckedCreateNestedOneWithoutBuildInput
   dependencyFindings?: Prisma.BuildDependencyFindingUncheckedCreateNestedManyWithoutBuildInput
   planningWarnings?: Prisma.BuildPlanningWarningUncheckedCreateNestedManyWithoutBuildInput
   adminReviewItems?: Prisma.AdminReviewItemUncheckedCreateNestedManyWithoutBuildInput
@@ -3514,6 +3749,7 @@ export type BuildUpdateWithoutFitmentClaimsInput = {
   budgetSettings?: Prisma.BuildBudgetSettingsUpdateOneWithoutBuildNestedInput
   budgetEstimates?: Prisma.BudgetEstimateUpdateManyWithoutBuildNestedInput
   itemBudgets?: Prisma.BuildItemBudgetUpdateManyWithoutBuildNestedInput
+  toolInventory?: Prisma.BuildToolInventoryUpdateOneWithoutBuildNestedInput
   dependencyFindings?: Prisma.BuildDependencyFindingUpdateManyWithoutBuildNestedInput
   planningWarnings?: Prisma.BuildPlanningWarningUpdateManyWithoutBuildNestedInput
   adminReviewItems?: Prisma.AdminReviewItemUpdateManyWithoutBuildNestedInput
@@ -3550,6 +3786,7 @@ export type BuildUncheckedUpdateWithoutFitmentClaimsInput = {
   budgetSettings?: Prisma.BuildBudgetSettingsUncheckedUpdateOneWithoutBuildNestedInput
   budgetEstimates?: Prisma.BudgetEstimateUncheckedUpdateManyWithoutBuildNestedInput
   itemBudgets?: Prisma.BuildItemBudgetUncheckedUpdateManyWithoutBuildNestedInput
+  toolInventory?: Prisma.BuildToolInventoryUncheckedUpdateOneWithoutBuildNestedInput
   dependencyFindings?: Prisma.BuildDependencyFindingUncheckedUpdateManyWithoutBuildNestedInput
   planningWarnings?: Prisma.BuildPlanningWarningUncheckedUpdateManyWithoutBuildNestedInput
   adminReviewItems?: Prisma.AdminReviewItemUncheckedUpdateManyWithoutBuildNestedInput
@@ -3586,6 +3823,7 @@ export type BuildCreateWithoutShareLinksInput = {
   budgetSettings?: Prisma.BuildBudgetSettingsCreateNestedOneWithoutBuildInput
   budgetEstimates?: Prisma.BudgetEstimateCreateNestedManyWithoutBuildInput
   itemBudgets?: Prisma.BuildItemBudgetCreateNestedManyWithoutBuildInput
+  toolInventory?: Prisma.BuildToolInventoryCreateNestedOneWithoutBuildInput
   dependencyFindings?: Prisma.BuildDependencyFindingCreateNestedManyWithoutBuildInput
   planningWarnings?: Prisma.BuildPlanningWarningCreateNestedManyWithoutBuildInput
   adminReviewItems?: Prisma.AdminReviewItemCreateNestedManyWithoutBuildInput
@@ -3622,6 +3860,7 @@ export type BuildUncheckedCreateWithoutShareLinksInput = {
   budgetSettings?: Prisma.BuildBudgetSettingsUncheckedCreateNestedOneWithoutBuildInput
   budgetEstimates?: Prisma.BudgetEstimateUncheckedCreateNestedManyWithoutBuildInput
   itemBudgets?: Prisma.BuildItemBudgetUncheckedCreateNestedManyWithoutBuildInput
+  toolInventory?: Prisma.BuildToolInventoryUncheckedCreateNestedOneWithoutBuildInput
   dependencyFindings?: Prisma.BuildDependencyFindingUncheckedCreateNestedManyWithoutBuildInput
   planningWarnings?: Prisma.BuildPlanningWarningUncheckedCreateNestedManyWithoutBuildInput
   adminReviewItems?: Prisma.AdminReviewItemUncheckedCreateNestedManyWithoutBuildInput
@@ -3674,6 +3913,7 @@ export type BuildUpdateWithoutShareLinksInput = {
   budgetSettings?: Prisma.BuildBudgetSettingsUpdateOneWithoutBuildNestedInput
   budgetEstimates?: Prisma.BudgetEstimateUpdateManyWithoutBuildNestedInput
   itemBudgets?: Prisma.BuildItemBudgetUpdateManyWithoutBuildNestedInput
+  toolInventory?: Prisma.BuildToolInventoryUpdateOneWithoutBuildNestedInput
   dependencyFindings?: Prisma.BuildDependencyFindingUpdateManyWithoutBuildNestedInput
   planningWarnings?: Prisma.BuildPlanningWarningUpdateManyWithoutBuildNestedInput
   adminReviewItems?: Prisma.AdminReviewItemUpdateManyWithoutBuildNestedInput
@@ -3710,6 +3950,7 @@ export type BuildUncheckedUpdateWithoutShareLinksInput = {
   budgetSettings?: Prisma.BuildBudgetSettingsUncheckedUpdateOneWithoutBuildNestedInput
   budgetEstimates?: Prisma.BudgetEstimateUncheckedUpdateManyWithoutBuildNestedInput
   itemBudgets?: Prisma.BuildItemBudgetUncheckedUpdateManyWithoutBuildNestedInput
+  toolInventory?: Prisma.BuildToolInventoryUncheckedUpdateOneWithoutBuildNestedInput
   dependencyFindings?: Prisma.BuildDependencyFindingUncheckedUpdateManyWithoutBuildNestedInput
   planningWarnings?: Prisma.BuildPlanningWarningUncheckedUpdateManyWithoutBuildNestedInput
   adminReviewItems?: Prisma.AdminReviewItemUncheckedUpdateManyWithoutBuildNestedInput
@@ -3767,6 +4008,7 @@ export type BuildUpdateWithoutOwnerInput = {
   budgetSettings?: Prisma.BuildBudgetSettingsUpdateOneWithoutBuildNestedInput
   budgetEstimates?: Prisma.BudgetEstimateUpdateManyWithoutBuildNestedInput
   itemBudgets?: Prisma.BuildItemBudgetUpdateManyWithoutBuildNestedInput
+  toolInventory?: Prisma.BuildToolInventoryUpdateOneWithoutBuildNestedInput
   dependencyFindings?: Prisma.BuildDependencyFindingUpdateManyWithoutBuildNestedInput
   planningWarnings?: Prisma.BuildPlanningWarningUpdateManyWithoutBuildNestedInput
   adminReviewItems?: Prisma.AdminReviewItemUpdateManyWithoutBuildNestedInput
@@ -3803,6 +4045,7 @@ export type BuildUncheckedUpdateWithoutOwnerInput = {
   budgetSettings?: Prisma.BuildBudgetSettingsUncheckedUpdateOneWithoutBuildNestedInput
   budgetEstimates?: Prisma.BudgetEstimateUncheckedUpdateManyWithoutBuildNestedInput
   itemBudgets?: Prisma.BuildItemBudgetUncheckedUpdateManyWithoutBuildNestedInput
+  toolInventory?: Prisma.BuildToolInventoryUncheckedUpdateOneWithoutBuildNestedInput
   dependencyFindings?: Prisma.BuildDependencyFindingUncheckedUpdateManyWithoutBuildNestedInput
   planningWarnings?: Prisma.BuildPlanningWarningUncheckedUpdateManyWithoutBuildNestedInput
   adminReviewItems?: Prisma.AdminReviewItemUncheckedUpdateManyWithoutBuildNestedInput
@@ -3881,6 +4124,7 @@ export type BuildUpdateWithoutRecipeTemplateInput = {
   budgetSettings?: Prisma.BuildBudgetSettingsUpdateOneWithoutBuildNestedInput
   budgetEstimates?: Prisma.BudgetEstimateUpdateManyWithoutBuildNestedInput
   itemBudgets?: Prisma.BuildItemBudgetUpdateManyWithoutBuildNestedInput
+  toolInventory?: Prisma.BuildToolInventoryUpdateOneWithoutBuildNestedInput
   dependencyFindings?: Prisma.BuildDependencyFindingUpdateManyWithoutBuildNestedInput
   planningWarnings?: Prisma.BuildPlanningWarningUpdateManyWithoutBuildNestedInput
   adminReviewItems?: Prisma.AdminReviewItemUpdateManyWithoutBuildNestedInput
@@ -3917,6 +4161,7 @@ export type BuildUncheckedUpdateWithoutRecipeTemplateInput = {
   budgetSettings?: Prisma.BuildBudgetSettingsUncheckedUpdateOneWithoutBuildNestedInput
   budgetEstimates?: Prisma.BudgetEstimateUncheckedUpdateManyWithoutBuildNestedInput
   itemBudgets?: Prisma.BuildItemBudgetUncheckedUpdateManyWithoutBuildNestedInput
+  toolInventory?: Prisma.BuildToolInventoryUncheckedUpdateOneWithoutBuildNestedInput
   dependencyFindings?: Prisma.BuildDependencyFindingUncheckedUpdateManyWithoutBuildNestedInput
   planningWarnings?: Prisma.BuildPlanningWarningUncheckedUpdateManyWithoutBuildNestedInput
   adminReviewItems?: Prisma.AdminReviewItemUncheckedUpdateManyWithoutBuildNestedInput
@@ -4125,6 +4370,7 @@ export type BuildSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   budgetSettings?: boolean | Prisma.Build$budgetSettingsArgs<ExtArgs>
   budgetEstimates?: boolean | Prisma.Build$budgetEstimatesArgs<ExtArgs>
   itemBudgets?: boolean | Prisma.Build$itemBudgetsArgs<ExtArgs>
+  toolInventory?: boolean | Prisma.Build$toolInventoryArgs<ExtArgs>
   dependencyFindings?: boolean | Prisma.Build$dependencyFindingsArgs<ExtArgs>
   planningWarnings?: boolean | Prisma.Build$planningWarningsArgs<ExtArgs>
   adminReviewItems?: boolean | Prisma.Build$adminReviewItemsArgs<ExtArgs>
@@ -4217,6 +4463,7 @@ export type BuildInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   budgetSettings?: boolean | Prisma.Build$budgetSettingsArgs<ExtArgs>
   budgetEstimates?: boolean | Prisma.Build$budgetEstimatesArgs<ExtArgs>
   itemBudgets?: boolean | Prisma.Build$itemBudgetsArgs<ExtArgs>
+  toolInventory?: boolean | Prisma.Build$toolInventoryArgs<ExtArgs>
   dependencyFindings?: boolean | Prisma.Build$dependencyFindingsArgs<ExtArgs>
   planningWarnings?: boolean | Prisma.Build$planningWarningsArgs<ExtArgs>
   adminReviewItems?: boolean | Prisma.Build$adminReviewItemsArgs<ExtArgs>
@@ -4248,6 +4495,7 @@ export type $BuildPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     budgetSettings: Prisma.$BuildBudgetSettingsPayload<ExtArgs> | null
     budgetEstimates: Prisma.$BudgetEstimatePayload<ExtArgs>[]
     itemBudgets: Prisma.$BuildItemBudgetPayload<ExtArgs>[]
+    toolInventory: Prisma.$BuildToolInventoryPayload<ExtArgs> | null
     dependencyFindings: Prisma.$BuildDependencyFindingPayload<ExtArgs>[]
     planningWarnings: Prisma.$BuildPlanningWarningPayload<ExtArgs>[]
     adminReviewItems: Prisma.$AdminReviewItemPayload<ExtArgs>[]
@@ -4680,6 +4928,7 @@ export interface Prisma__BuildClient<T, Null = never, ExtArgs extends runtime.Ty
   budgetSettings<T extends Prisma.Build$budgetSettingsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Build$budgetSettingsArgs<ExtArgs>>): Prisma.Prisma__BuildBudgetSettingsClient<runtime.Types.Result.GetResult<Prisma.$BuildBudgetSettingsPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   budgetEstimates<T extends Prisma.Build$budgetEstimatesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Build$budgetEstimatesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BudgetEstimatePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   itemBudgets<T extends Prisma.Build$itemBudgetsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Build$itemBudgetsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BuildItemBudgetPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  toolInventory<T extends Prisma.Build$toolInventoryArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Build$toolInventoryArgs<ExtArgs>>): Prisma.Prisma__BuildToolInventoryClient<runtime.Types.Result.GetResult<Prisma.$BuildToolInventoryPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   dependencyFindings<T extends Prisma.Build$dependencyFindingsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Build$dependencyFindingsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BuildDependencyFindingPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   planningWarnings<T extends Prisma.Build$planningWarningsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Build$planningWarningsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BuildPlanningWarningPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   adminReviewItems<T extends Prisma.Build$adminReviewItemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Build$adminReviewItemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AdminReviewItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -5429,6 +5678,25 @@ export type Build$itemBudgetsArgs<ExtArgs extends runtime.Types.Extensions.Inter
   take?: number
   skip?: number
   distinct?: Prisma.BuildItemBudgetScalarFieldEnum | Prisma.BuildItemBudgetScalarFieldEnum[]
+}
+
+/**
+ * Build.toolInventory
+ */
+export type Build$toolInventoryArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the BuildToolInventory
+   */
+  select?: Prisma.BuildToolInventorySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the BuildToolInventory
+   */
+  omit?: Prisma.BuildToolInventoryOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BuildToolInventoryInclude<ExtArgs> | null
+  where?: Prisma.BuildToolInventoryWhereInput
 }
 
 /**

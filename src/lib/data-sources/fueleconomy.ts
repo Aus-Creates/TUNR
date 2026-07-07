@@ -13,5 +13,5 @@ export async function getFuelEconomyModels(year: number, make: string) { return 
 export async function getFuelEconomyOptions(year: number, make: string, model: string) { return fuelMenu(`${FUEL_BASE}/vehicle/menu/options?year=${year}&make=${encodeURIComponent(make)}&model=${encodeURIComponent(model)}`); }
 export async function getVehicleRecord(vehicleId: string) { const raw = await fetchJson<FuelEconomyVehicleRecord>(`${FUEL_BASE}/vehicle/${encodeURIComponent(vehicleId)}`, "FuelEconomy.gov"); return { raw, specs: normalizeFuelEconomyRecord(raw) }; }
 export async function getVehicleEmissions(vehicleId: string) { return fetchXml<Record<string, unknown>>(`${FUEL_BASE}/vehicle/emissions/${encodeURIComponent(vehicleId)}`, "FuelEconomy.gov"); }
-export async function downloadVehicleCsv() { return fetch("https://www.fueleconomy.gov/feg/epadata/vehicles.csv", { headers: { "User-Agent": "GraphiteGaragePrototype/0.1" } }); }
+export async function downloadVehicleCsv() { return fetch("https://www.fueleconomy.gov/feg/epadata/vehicles.csv", { headers: { "User-Agent": "TUNRPrototype/0.1" } }); }
 export async function importVehicleCsv() { return { status: "placeholder", message: "CSV importer architecture is present." }; }

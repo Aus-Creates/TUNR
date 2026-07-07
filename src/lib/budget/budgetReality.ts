@@ -1,6 +1,22 @@
+import {
+  estimateToolAwareDifficulty,
+  getMissingRecommendedTools,
+  getMissingRequiredTools,
+  normalizeToolName,
+} from "@/lib/toolAwareDifficulty";
+
 export type BudgetCostStatus = "ESTIMATED" | "PURCHASED" | "INSTALLED" | "SKIPPED";
 export type BudgetInstallChoice = "DIY" | "GET_HELP" | "SHOP" | "ALREADY_INSTALLED" | "NOT_SURE";
 export type BudgetDifficulty = "EASY" | "MODERATE" | "HARD" | "EXPERT";
+export type ToolCostStrategy = "DEFAULT" | "BUY" | "RENT" | "BORROW" | "OWNED" | "SHOP_HANDLED";
+
+export interface ToolCostOverride {
+  tool: string;
+  strategy: ToolCostStrategy;
+  costMin: number | null;
+  costMax: number | null;
+  notes: string | null;
+}
 
 export interface BudgetSettingsInput {
   includeLabor: boolean;
@@ -10,6 +26,7 @@ export interface BudgetSettingsInput {
   userOwnsTools: boolean;
   hasFriendHelp: boolean;
   worksAtShop: boolean;
+  toolCostOverrides: ToolCostOverride[];
   notes: string | null;
 }
 
@@ -34,6 +51,9 @@ export interface BudgetCalculationItem {
     difficulty: BudgetDifficulty;
     estimatedHoursMin: number;
     estimatedHoursMax: number;
+    requiredTools: string[];
+    commonProblems: string[];
+    safetyNotes: string[];
     shopRecommended: boolean;
     postInstallServices: string[];
   } | null;
@@ -92,6 +112,18 @@ export interface BudgetCalculationResult {
   realisticTotalMax: number;
   biggestCostDrivers: Array<{ label: string; min: number; max: number }>;
   missingCosts: string[];
+  toolInventory: {
+    selectedTools: string[];
+    missingRequiredTools: string[];
+    missingRecommendedTools: string[];
+    assumptions: Array<{
+      tool: string;
+      strategy: ToolCostStrategy;
+      min: number;
+      max: number;
+      source: "DEFAULT" | "USER_OVERRIDE";
+    }>;
+  };
   breakdown: {
     byStage: BudgetBreakdownRow[];
     byCategory: BudgetBreakdownRow[];
@@ -109,6 +141,7 @@ export const defaultBudgetSettings: BudgetSettingsInput = {
   userOwnsTools: false,
   hasFriendHelp: false,
   worksAtShop: false,
+  toolCostOverrides: [],
   notes: null,
 };
 
@@ -134,20 +167,139 @@ function supportBuffer(item: BudgetCalculationItem, buildGoal: string) {
   return [0.1, 0.2] as const;
 }
 
-function toolRange(item: BudgetCalculationItem, settings: BudgetSettingsInput) {
-  if (!settings.includeTools || settings.userOwnsTools || settings.worksAtShop || !item.installProfile) return [0, 0] as const;
-  const choice = item.installPlan?.userInstallChoice ?? "NOT_SURE";
-  if (choice === "SHOP" || choice === "ALREADY_INSTALLED") return [0, 0] as const;
-  const ranges: Record<BudgetDifficulty, readonly [number, number]> = {
-    EASY: [15, 75],
-    MODERATE: [40, 180],
-    HARD: [90, 350],
-    EXPERT: [180, 750],
+function missingToolRange(tool: string) {
+  const normalized = normalizeToolName(tool);
+  if (normalized.includes("torque wrench")) return [45, 180] as const;
+  if (normalized.includes("jack stands")) return [50, 180] as const;
+  if (normalized.includes("lift")) return [0, 0] as const;
+  if (normalized.includes("brake caliper")) return [15, 80] as const;
+  if (normalized.includes("spring compressor")) return [35, 180] as const;
+  if (normalized.includes("transmission jack")) return [60, 320] as const;
+  if (normalized.includes("engine hoist")) return [75, 450] as const;
+  if (normalized.includes("full mechanic")) return [200, 900] as const;
+  if (normalized.includes("fabrication")) return [100, 700] as const;
+  if (normalized.includes("diagnostic") || normalized.includes("obd") || normalized.includes("wideband")) return [50, 350] as const;
+  if (normalized.includes("impact wrench")) return [70, 300] as const;
+  if (normalized.includes("puller")) return [25, 150] as const;
+  if (normalized.includes("socket")) return [35, 160] as const;
+  if (normalized.includes("screwdriver") || normalized.includes("plier") || normalized.includes("pry bar")) return [10, 80] as const;
+  if (normalized.includes("fluid") || normalized.includes("bleed") || normalized.includes("drain pan")) return [15, 120] as const;
+  return [20, 140] as const;
+}
+
+export function normalizeToolCostOverrides(overrides: ToolCostOverride[]) {
+  const byTool = new Map<string, ToolCostOverride>();
+  for (const override of overrides) {
+    const normalized = normalizeToolName(override.tool);
+    if (!normalized) continue;
+    const costMin = override.costMin === null || override.costMin === undefined ? null : clampMoney(override.costMin);
+    const costMax = override.costMax === null || override.costMax === undefined ? null : clampMoney(override.costMax);
+    byTool.set(normalized, {
+      tool: override.tool.trim(),
+      strategy: override.strategy,
+      costMin,
+      costMax,
+      notes: override.notes?.trim() || null,
+    });
+  }
+  return [...byTool.values()].slice(0, 80);
+}
+
+function overrideRange(tool: string, override?: ToolCostOverride | null) {
+  const [defaultMin, defaultMax] = missingToolRange(tool);
+  if (!override || override.strategy === "DEFAULT") {
+    return { min: defaultMin, max: defaultMax, strategy: "DEFAULT" as const, source: "DEFAULT" as const };
+  }
+  if (override.strategy === "BORROW" || override.strategy === "OWNED" || override.strategy === "SHOP_HANDLED") {
+    return {
+      min: override.costMin ?? 0,
+      max: override.costMax ?? 0,
+      strategy: override.strategy,
+      source: "USER_OVERRIDE" as const,
+    };
+  }
+  const rentMultiplier = override.strategy === "RENT" ? 0.35 : 1;
+  const fallbackMin = clampMoney(defaultMin * rentMultiplier);
+  const fallbackMax = clampMoney(defaultMax * rentMultiplier);
+  const min = override.costMin ?? fallbackMin;
+  const max = override.costMax ?? fallbackMax;
+  return {
+    min: Math.min(min, max),
+    max: Math.max(min, max),
+    strategy: override.strategy,
+    source: "USER_OVERRIDE" as const,
   };
-  const [min, max] = ranges[item.installProfile.difficulty];
-  if (choice === "GET_HELP") return [Math.round(min * 0.5), Math.round(max * 0.75)] as const;
-  if (choice === "NOT_SURE") return [0, max] as const;
-  return [min, max] as const;
+}
+
+function toolRange(
+  item: BudgetCalculationItem,
+  settings: BudgetSettingsInput,
+  ownedTools: string[],
+  pricedMissingTools: Set<string>,
+  appliedToolAssumptions: BudgetCalculationResult["toolInventory"]["assumptions"],
+) {
+  const empty = {
+    min: 0,
+    max: 0,
+    missingRequiredTools: [] as string[],
+    missingRecommendedTools: [] as string[],
+  };
+  if (!settings.includeTools || settings.userOwnsTools || settings.worksAtShop || !item.installProfile) return empty;
+  const choice = item.installPlan?.userInstallChoice ?? "NOT_SURE";
+  if (choice === "SHOP" || choice === "ALREADY_INSTALLED") return empty;
+  const result = estimateToolAwareDifficulty({
+    profile: {
+      partCategory: item.installProfile.partCategory,
+      difficulty: item.installProfile.difficulty,
+      diyScore: 5,
+      estimatedHoursMin: item.installProfile.estimatedHoursMin,
+      estimatedHoursMax: item.installProfile.estimatedHoursMax,
+      requiredTools: item.installProfile.requiredTools,
+      commonProblems: item.installProfile.commonProblems,
+      safetyNotes: item.installProfile.safetyNotes,
+      shopRecommended: item.installProfile.shopRecommended,
+    },
+    ownedTools,
+  });
+  const missingRequiredTools = getMissingRequiredTools(result);
+  const missingRecommendedTools = getMissingRecommendedTools(result);
+  const missingTools = [
+    ...missingRequiredTools.map((tool) => ({ tool, multiplier: 1 })),
+    ...missingRecommendedTools.map((tool) => ({ tool, multiplier: 0.6 })),
+  ];
+  if (missingTools.length === 0) return empty;
+
+  let min = 0;
+  let max = 0;
+  const overrides = new Map(normalizeToolCostOverrides(settings.toolCostOverrides).map((override) => [normalizeToolName(override.tool), override]));
+  for (const missing of missingTools) {
+    const key = normalizeToolName(missing.tool);
+    if (!key || pricedMissingTools.has(key)) continue;
+    pricedMissingTools.add(key);
+    const range = overrideRange(missing.tool, overrides.get(key));
+    min += range.min * missing.multiplier;
+    max += range.max * missing.multiplier;
+    appliedToolAssumptions.push({
+      tool: missing.tool,
+      strategy: range.strategy,
+      min: clampMoney(range.min * missing.multiplier),
+      max: clampMoney(range.max * missing.multiplier),
+      source: range.source,
+    });
+  }
+
+  if (choice === "GET_HELP") {
+    min *= 0.4;
+    max *= 0.75;
+  }
+  if (choice === "NOT_SURE") min = 0;
+
+  return {
+    min,
+    max,
+    missingRequiredTools,
+    missingRecommendedTools,
+  };
 }
 
 function laborRange(item: BudgetCalculationItem, settings: BudgetSettingsInput) {
@@ -209,9 +361,14 @@ export function calculateBudgetReality(
   items: BudgetCalculationItem[],
   buildGoal: string,
   settings: BudgetSettingsInput = defaultBudgetSettings,
+  ownedTools: string[] = [],
 ): BudgetCalculationResult {
   const missingCosts = new Set<string>();
   const seenServices = new Set<string>();
+  const pricedMissingTools = new Set<string>();
+  const appliedToolAssumptions: BudgetCalculationResult["toolInventory"]["assumptions"] = [];
+  const allMissingRequiredTools = new Set<string>();
+  const allMissingRecommendedTools = new Set<string>();
   const itemBreakdowns: BudgetItemBreakdown[] = [];
 
   for (const item of items) {
@@ -239,9 +396,17 @@ export function calculateBudgetReality(
     const conservativeExtra = settings.conservativeMode ? 1.2 : 1;
     const supportMin = listedCost * supportPercentMin;
     const supportMax = listedCost * supportPercentMax * conservativeExtra;
-    const [rawToolsMin, rawToolsMax] = toolRange(item, settings);
-    const toolsMin = rawToolsMin;
-    const toolsMax = rawToolsMax * (settings.conservativeMode ? 1.15 : 1);
+    const toolEstimate = toolRange(item, settings, ownedTools, pricedMissingTools, appliedToolAssumptions);
+    for (const tool of toolEstimate.missingRequiredTools) allMissingRequiredTools.add(tool);
+    for (const tool of toolEstimate.missingRecommendedTools) allMissingRecommendedTools.add(tool);
+    if (toolEstimate.missingRequiredTools.length > 0) {
+      missingCosts.add(`${item.title}: missing tools budgeted: ${toolEstimate.missingRequiredTools.slice(0, 4).join(", ")}.`);
+    }
+    if (toolEstimate.missingRecommendedTools.length > 0) {
+      missingCosts.add(`${item.title}: optional or setup-dependent tools may still be needed: ${toolEstimate.missingRecommendedTools.slice(0, 4).join(", ")}.`);
+    }
+    const toolsMin = toolEstimate.min;
+    const toolsMax = toolEstimate.max * (settings.conservativeMode ? 1.15 : 1);
     const consumablesMin = settings.includeConsumables && listedCost > 0 ? Math.max(8, listedCost * 0.02) : 0;
     const consumablesMax = settings.includeConsumables && listedCost > 0 ? Math.max(25, listedCost * (settings.conservativeMode ? 0.1 : 0.06)) : 0;
     const [rawLaborMin, rawLaborMax] = laborRange(item, settings);
@@ -348,6 +513,12 @@ export function calculateBudgetReality(
     realisticTotalMax: listedPartsTotal + extraCostMax,
     biggestCostDrivers: costDrivers,
     missingCosts: [...missingCosts],
+    toolInventory: {
+      selectedTools: ownedTools,
+      missingRequiredTools: [...allMissingRequiredTools],
+      missingRecommendedTools: [...allMissingRecommendedTools],
+      assumptions: appliedToolAssumptions,
+    },
     breakdown: {
       byStage: aggregateRows(itemBreakdowns, (item) => item.stageName),
       byCategory: aggregateRows(itemBreakdowns, (item) => item.category),

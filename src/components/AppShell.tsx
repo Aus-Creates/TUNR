@@ -1,6 +1,7 @@
-import { BarChart3, BookOpenText, Building2, CarFront, Database, FileText, Gauge, Home, LogIn, PackageSearch, ShieldCheck, UserCircle, Wrench } from "lucide-react";
+import { BarChart3, BookOpenText, Building2, CarFront, Database, FileText, Home, LogIn, PackageSearch, ShieldCheck, UserCircle, Wrench } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { BrandLogo } from "@/components/BrandLogo";
 import { getCurrentUser } from "@/lib/auth/session";
 
 const nav = [
@@ -22,14 +23,10 @@ export async function NavBar() {
   return (
     <header className="sticky top-0 z-40 border-b border-[#263241] bg-[#0B0F14]/92 backdrop-blur-xl">
       <div className="mx-auto flex max-w-[1500px] items-center gap-4 px-4 py-3 md:px-6">
-        <Link href="/" className="flex min-w-fit items-center gap-3 rounded-md">
-          <span className="flex h-9 w-9 items-center justify-center rounded-md border border-[#2F8CFF]/40 bg-[#10233a]">
-            <Gauge className="h-5 w-5 text-[#35D3FF]" aria-hidden="true" />
-          </span>
-          <span>
-            <span className="block text-sm font-semibold uppercase tracking-[0.12em] text-[#F4F7FA]">Graphite Garage</span>
-            <span className="block text-xs text-[#66717F]">Build before you buy</span>
-          </span>
+        <Link href="/" className="flex min-w-fit items-center gap-3 rounded-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#51B655]">
+          <BrandLogo variant="icon" size="md" className="sm:hidden" />
+          <BrandLogo variant="dark-background" size="md" className="hidden sm:block" />
+          <span className="sr-only">TUNR Automotive Systems & Tuning</span>
         </Link>
         <nav className="ml-auto hidden items-center gap-1 overflow-x-auto lg:flex" aria-label="Primary navigation">
           {fullNav.map((item) => (
@@ -70,9 +67,21 @@ export async function NavBar() {
 export async function AppShell({ children }: { children: ReactNode }) {
   return (
     <div className="min-h-screen bg-[#0B0F14] text-[#F4F7FA]">
-      <div className="pointer-events-none fixed inset-0 -z-0 bg-[linear-gradient(rgba(47,140,255,0.08)_1px,transparent_1px),linear-gradient(90deg,rgba(47,140,255,0.06)_1px,transparent_1px)] bg-[size:42px_42px] opacity-20" />
+      <div className="pointer-events-none fixed inset-0 -z-0 bg-[linear-gradient(rgba(81,182,85,0.06)_1px,transparent_1px),linear-gradient(90deg,rgba(36,107,129,0.08)_1px,transparent_1px)] bg-[size:42px_42px] opacity-20" />
       <NavBar />
       <main className="relative z-10 mx-auto w-full max-w-[1500px] px-4 py-6 md:px-6 md:py-8">{children}</main>
+      <footer className="relative z-10 border-t border-[#263241] bg-[#0B0F14]/80">
+        <div className="mx-auto flex max-w-[1500px] flex-col gap-4 px-4 py-6 text-sm text-[#9BA8B5] md:flex-row md:items-center md:justify-between md:px-6">
+          <div className="flex items-center gap-3">
+            <BrandLogo variant="icon" size="sm" />
+            <div>
+              <p className="font-semibold text-[#F4F7FA]">TUNR</p>
+              <p className="text-xs uppercase tracking-[0.14em] text-[#66717F]">Automotive Systems & Tuning</p>
+            </div>
+          </div>
+          <p className="max-w-2xl leading-6">TUNR helps drivers and builders plan smarter repairs, custom mods, and compatibility decisions.</p>
+        </div>
+      </footer>
     </div>
   );
 }

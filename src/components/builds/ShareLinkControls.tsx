@@ -10,10 +10,11 @@ interface ShareLink {
   createdAt: string;
 }
 
-export function ShareLinkControls({ buildId }: { buildId: string }) {
-  const [links, setLinks] = useState<ShareLink[]>([]);
+export function ShareLinkControls({ buildId, initialLinks }: { buildId: string; initialLinks?: ShareLink[] }) {
+  const [localLinks, setLocalLinks] = useState<ShareLink[] | null>(null);
   const [busy, setBusy] = useState(false);
   const [copied, setCopied] = useState(false);
+  const links = useMemo(() => localLinks ?? initialLinks ?? [], [initialLinks, localLinks]);
 
   const active = useMemo(() => links.find((link) => link.isEnabled), [links]);
   const url = active && typeof window !== "undefined" ? `${window.location.origin}/share/build/${active.shareId}` : "";
@@ -22,7 +23,7 @@ export function ShareLinkControls({ buildId }: { buildId: string }) {
     const response = await fetch(`/api/builds/${buildId}/share`);
     if (response.ok) {
       const data = await response.json();
-      setLinks(data.links);
+      setLocalLinks(data.links);
     }
   }, [buildId]);
 
@@ -48,11 +49,12 @@ export function ShareLinkControls({ buildId }: { buildId: string }) {
   }
 
   useEffect(() => {
+    if (initialLinks) return;
     const timeout = window.setTimeout(() => {
       void loadLinks();
     }, 0);
     return () => window.clearTimeout(timeout);
-  }, [loadLinks]);
+  }, [initialLinks, loadLinks]);
 
   return (
     <div className="rounded-lg border border-[#263241] bg-[#0B0F14] p-3">

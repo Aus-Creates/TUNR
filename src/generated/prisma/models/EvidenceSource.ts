@@ -851,10 +851,6 @@ export type EnumEvidenceSourceTypeFieldUpdateOperationsInput = {
   set?: $Enums.EvidenceSourceType
 }
 
-export type EnumConfidenceLevelFieldUpdateOperationsInput = {
-  set?: $Enums.ConfidenceLevel
-}
-
 export type EnumConflictStatusFieldUpdateOperationsInput = {
   set?: $Enums.ConflictStatus
 }

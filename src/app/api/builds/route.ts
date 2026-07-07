@@ -1,15 +1,19 @@
 import { NextResponse } from "next/server";
 import { requireCurrentUser } from "@/lib/auth/session";
 import { captureError, logEvent } from "@/lib/observability/logger";
-import { createBuild, listBuilds, savedBuildInputSchema } from "@/lib/services/builds.service";
+import { createBuild, savedBuildInputSchema } from "@/lib/services/builds.service";
+import { listGarageBuilds } from "@/lib/services/garage.service";
 
 export const runtime = "nodejs";
 
 export async function GET() {
   try {
     const user = await requireCurrentUser();
-    const builds = await listBuilds(user.id);
-    return NextResponse.json({ builds });
+    const garageBuilds = await listGarageBuilds(user.id);
+    return NextResponse.json({
+      builds: garageBuilds.map((item) => item.build),
+      garageBuilds,
+    });
   } catch (error) {
     captureError("builds.list_failed", error);
     return NextResponse.json({ error: "Authentication required." }, { status: 401 });

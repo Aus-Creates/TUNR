@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title desc">
+  <title id="title">TUNR logo icon</title>
+  <desc id="desc">Placeholder TUNR icon using the brand blue and blue-green accent.</desc>
+  <defs>
+    <linearGradient id="tunr-a" x1="14" y1="10" x2="111" y2="118" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#1A427F"/>
+      <stop offset="0.52" stop-color="#246B81"/>
+      <stop offset="1" stop-color="#51B655"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="24" fill="#0B0F14"/>
+  <path d="M24 25h80l-9 24H71L55 103H31l16-54H16l8-24Z" fill="url(#tunr-a)"/>
+  <path d="M79 51c-17 7-31 20-42 39h22c7-10 17-18 31-24l22-15H79Z" fill="#51B655" opacity=".92"/>
+  <path d="M23 25h80l-4 10H28l-5-10Z" fill="#F4F7FA" opacity=".08"/>
+</svg>

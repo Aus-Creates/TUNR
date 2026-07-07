@@ -228,6 +228,8 @@ export type UserWhereInput = {
   submittedReviews?: Prisma.AdminReviewItemListRelationFilter
   reviewedItems?: Prisma.AdminReviewItemListRelationFilter
   auditLogs?: Prisma.AuditLogListRelationFilter
+  toolInventory?: Prisma.XOR<Prisma.UserToolInventoryNullableScalarRelationFilter, Prisma.UserToolInventoryWhereInput> | null
+  buildToolInventories?: Prisma.BuildToolInventoryListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -254,6 +256,8 @@ export type UserOrderByWithRelationInput = {
   submittedReviews?: Prisma.AdminReviewItemOrderByRelationAggregateInput
   reviewedItems?: Prisma.AdminReviewItemOrderByRelationAggregateInput
   auditLogs?: Prisma.AuditLogOrderByRelationAggregateInput
+  toolInventory?: Prisma.UserToolInventoryOrderByWithRelationInput
+  buildToolInventories?: Prisma.BuildToolInventoryOrderByRelationAggregateInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -283,6 +287,8 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   submittedReviews?: Prisma.AdminReviewItemListRelationFilter
   reviewedItems?: Prisma.AdminReviewItemListRelationFilter
   auditLogs?: Prisma.AuditLogListRelationFilter
+  toolInventory?: Prisma.XOR<Prisma.UserToolInventoryNullableScalarRelationFilter, Prisma.UserToolInventoryWhereInput> | null
+  buildToolInventories?: Prisma.BuildToolInventoryListRelationFilter
 }, "id" | "email">
 
 export type UserOrderByWithAggregationInput = {
@@ -339,6 +345,8 @@ export type UserCreateInput = {
   submittedReviews?: Prisma.AdminReviewItemCreateNestedManyWithoutSubmittedByInput
   reviewedItems?: Prisma.AdminReviewItemCreateNestedManyWithoutReviewerInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  toolInventory?: Prisma.UserToolInventoryCreateNestedOneWithoutOwnerInput
+  buildToolInventories?: Prisma.BuildToolInventoryCreateNestedManyWithoutOwnerInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -365,6 +373,8 @@ export type UserUncheckedCreateInput = {
   submittedReviews?: Prisma.AdminReviewItemUncheckedCreateNestedManyWithoutSubmittedByInput
   reviewedItems?: Prisma.AdminReviewItemUncheckedCreateNestedManyWithoutReviewerInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  toolInventory?: Prisma.UserToolInventoryUncheckedCreateNestedOneWithoutOwnerInput
+  buildToolInventories?: Prisma.BuildToolInventoryUncheckedCreateNestedManyWithoutOwnerInput
 }
 
 export type UserUpdateInput = {
@@ -391,6 +401,8 @@ export type UserUpdateInput = {
   submittedReviews?: Prisma.AdminReviewItemUpdateManyWithoutSubmittedByNestedInput
   reviewedItems?: Prisma.AdminReviewItemUpdateManyWithoutReviewerNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  toolInventory?: Prisma.UserToolInventoryUpdateOneWithoutOwnerNestedInput
+  buildToolInventories?: Prisma.BuildToolInventoryUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -417,6 +429,8 @@ export type UserUncheckedUpdateInput = {
   submittedReviews?: Prisma.AdminReviewItemUncheckedUpdateManyWithoutSubmittedByNestedInput
   reviewedItems?: Prisma.AdminReviewItemUncheckedUpdateManyWithoutReviewerNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  toolInventory?: Prisma.UserToolInventoryUncheckedUpdateOneWithoutOwnerNestedInput
+  buildToolInventories?: Prisma.BuildToolInventoryUncheckedUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -563,6 +577,34 @@ export type UserUpdateOneRequiredWithoutBuildsNestedInput = {
   upsert?: Prisma.UserUpsertWithoutBuildsInput
   connect?: Prisma.UserWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutBuildsInput, Prisma.UserUpdateWithoutBuildsInput>, Prisma.UserUncheckedUpdateWithoutBuildsInput>
+}
+
+export type UserCreateNestedOneWithoutToolInventoryInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutToolInventoryInput, Prisma.UserUncheckedCreateWithoutToolInventoryInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutToolInventoryInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutToolInventoryNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutToolInventoryInput, Prisma.UserUncheckedCreateWithoutToolInventoryInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutToolInventoryInput
+  upsert?: Prisma.UserUpsertWithoutToolInventoryInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutToolInventoryInput, Prisma.UserUpdateWithoutToolInventoryInput>, Prisma.UserUncheckedUpdateWithoutToolInventoryInput>
+}
+
+export type UserCreateNestedOneWithoutBuildToolInventoriesInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutBuildToolInventoriesInput, Prisma.UserUncheckedCreateWithoutBuildToolInventoriesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutBuildToolInventoriesInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutBuildToolInventoriesNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutBuildToolInventoriesInput, Prisma.UserUncheckedCreateWithoutBuildToolInventoriesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutBuildToolInventoriesInput
+  upsert?: Prisma.UserUpsertWithoutBuildToolInventoriesInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutBuildToolInventoriesInput, Prisma.UserUpdateWithoutBuildToolInventoriesInput>, Prisma.UserUncheckedUpdateWithoutBuildToolInventoriesInput>
 }
 
 export type UserCreateNestedOneWithoutUploadsInput = {
@@ -762,6 +804,8 @@ export type UserCreateWithoutSessionsInput = {
   submittedReviews?: Prisma.AdminReviewItemCreateNestedManyWithoutSubmittedByInput
   reviewedItems?: Prisma.AdminReviewItemCreateNestedManyWithoutReviewerInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  toolInventory?: Prisma.UserToolInventoryCreateNestedOneWithoutOwnerInput
+  buildToolInventories?: Prisma.BuildToolInventoryCreateNestedManyWithoutOwnerInput
 }
 
 export type UserUncheckedCreateWithoutSessionsInput = {
@@ -787,6 +831,8 @@ export type UserUncheckedCreateWithoutSessionsInput = {
   submittedReviews?: Prisma.AdminReviewItemUncheckedCreateNestedManyWithoutSubmittedByInput
   reviewedItems?: Prisma.AdminReviewItemUncheckedCreateNestedManyWithoutReviewerInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  toolInventory?: Prisma.UserToolInventoryUncheckedCreateNestedOneWithoutOwnerInput
+  buildToolInventories?: Prisma.BuildToolInventoryUncheckedCreateNestedManyWithoutOwnerInput
 }
 
 export type UserCreateOrConnectWithoutSessionsInput = {
@@ -828,6 +874,8 @@ export type UserUpdateWithoutSessionsInput = {
   submittedReviews?: Prisma.AdminReviewItemUpdateManyWithoutSubmittedByNestedInput
   reviewedItems?: Prisma.AdminReviewItemUpdateManyWithoutReviewerNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  toolInventory?: Prisma.UserToolInventoryUpdateOneWithoutOwnerNestedInput
+  buildToolInventories?: Prisma.BuildToolInventoryUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSessionsInput = {
@@ -853,6 +901,8 @@ export type UserUncheckedUpdateWithoutSessionsInput = {
   submittedReviews?: Prisma.AdminReviewItemUncheckedUpdateManyWithoutSubmittedByNestedInput
   reviewedItems?: Prisma.AdminReviewItemUncheckedUpdateManyWithoutReviewerNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  toolInventory?: Prisma.UserToolInventoryUncheckedUpdateOneWithoutOwnerNestedInput
+  buildToolInventories?: Prisma.BuildToolInventoryUncheckedUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserCreateWithoutMagicLinkTokensInput = {
@@ -878,6 +928,8 @@ export type UserCreateWithoutMagicLinkTokensInput = {
   submittedReviews?: Prisma.AdminReviewItemCreateNestedManyWithoutSubmittedByInput
   reviewedItems?: Prisma.AdminReviewItemCreateNestedManyWithoutReviewerInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  toolInventory?: Prisma.UserToolInventoryCreateNestedOneWithoutOwnerInput
+  buildToolInventories?: Prisma.BuildToolInventoryCreateNestedManyWithoutOwnerInput
 }
 
 export type UserUncheckedCreateWithoutMagicLinkTokensInput = {
@@ -903,6 +955,8 @@ export type UserUncheckedCreateWithoutMagicLinkTokensInput = {
   submittedReviews?: Prisma.AdminReviewItemUncheckedCreateNestedManyWithoutSubmittedByInput
   reviewedItems?: Prisma.AdminReviewItemUncheckedCreateNestedManyWithoutReviewerInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  toolInventory?: Prisma.UserToolInventoryUncheckedCreateNestedOneWithoutOwnerInput
+  buildToolInventories?: Prisma.BuildToolInventoryUncheckedCreateNestedManyWithoutOwnerInput
 }
 
 export type UserCreateOrConnectWithoutMagicLinkTokensInput = {
@@ -944,6 +998,8 @@ export type UserUpdateWithoutMagicLinkTokensInput = {
   submittedReviews?: Prisma.AdminReviewItemUpdateManyWithoutSubmittedByNestedInput
   reviewedItems?: Prisma.AdminReviewItemUpdateManyWithoutReviewerNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  toolInventory?: Prisma.UserToolInventoryUpdateOneWithoutOwnerNestedInput
+  buildToolInventories?: Prisma.BuildToolInventoryUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserUncheckedUpdateWithoutMagicLinkTokensInput = {
@@ -969,6 +1025,8 @@ export type UserUncheckedUpdateWithoutMagicLinkTokensInput = {
   submittedReviews?: Prisma.AdminReviewItemUncheckedUpdateManyWithoutSubmittedByNestedInput
   reviewedItems?: Prisma.AdminReviewItemUncheckedUpdateManyWithoutReviewerNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  toolInventory?: Prisma.UserToolInventoryUncheckedUpdateOneWithoutOwnerNestedInput
+  buildToolInventories?: Prisma.BuildToolInventoryUncheckedUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserCreateWithoutBuildsInput = {
@@ -994,6 +1052,8 @@ export type UserCreateWithoutBuildsInput = {
   submittedReviews?: Prisma.AdminReviewItemCreateNestedManyWithoutSubmittedByInput
   reviewedItems?: Prisma.AdminReviewItemCreateNestedManyWithoutReviewerInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  toolInventory?: Prisma.UserToolInventoryCreateNestedOneWithoutOwnerInput
+  buildToolInventories?: Prisma.BuildToolInventoryCreateNestedManyWithoutOwnerInput
 }
 
 export type UserUncheckedCreateWithoutBuildsInput = {
@@ -1019,6 +1079,8 @@ export type UserUncheckedCreateWithoutBuildsInput = {
   submittedReviews?: Prisma.AdminReviewItemUncheckedCreateNestedManyWithoutSubmittedByInput
   reviewedItems?: Prisma.AdminReviewItemUncheckedCreateNestedManyWithoutReviewerInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  toolInventory?: Prisma.UserToolInventoryUncheckedCreateNestedOneWithoutOwnerInput
+  buildToolInventories?: Prisma.BuildToolInventoryUncheckedCreateNestedManyWithoutOwnerInput
 }
 
 export type UserCreateOrConnectWithoutBuildsInput = {
@@ -1060,6 +1122,8 @@ export type UserUpdateWithoutBuildsInput = {
   submittedReviews?: Prisma.AdminReviewItemUpdateManyWithoutSubmittedByNestedInput
   reviewedItems?: Prisma.AdminReviewItemUpdateManyWithoutReviewerNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  toolInventory?: Prisma.UserToolInventoryUpdateOneWithoutOwnerNestedInput
+  buildToolInventories?: Prisma.BuildToolInventoryUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserUncheckedUpdateWithoutBuildsInput = {
@@ -1085,6 +1149,256 @@ export type UserUncheckedUpdateWithoutBuildsInput = {
   submittedReviews?: Prisma.AdminReviewItemUncheckedUpdateManyWithoutSubmittedByNestedInput
   reviewedItems?: Prisma.AdminReviewItemUncheckedUpdateManyWithoutReviewerNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  toolInventory?: Prisma.UserToolInventoryUncheckedUpdateOneWithoutOwnerNestedInput
+  buildToolInventories?: Prisma.BuildToolInventoryUncheckedUpdateManyWithoutOwnerNestedInput
+}
+
+export type UserCreateWithoutToolInventoryInput = {
+  id?: string
+  email: string
+  name?: string | null
+  passwordHash?: string | null
+  emailVerifiedAt?: Date | string | null
+  role?: $Enums.UserRole
+  lastLoginAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  builds?: Prisma.BuildCreateNestedManyWithoutOwnerInput
+  sessions?: Prisma.AuthSessionCreateNestedManyWithoutUserInput
+  magicLinkTokens?: Prisma.MagicLinkTokenCreateNestedManyWithoutUserInput
+  uploads?: Prisma.UploadBatchCreateNestedManyWithoutUploadedByInput
+  importCommits?: Prisma.ImportCommitCreateNestedManyWithoutCommittedByInput
+  shareLinks?: Prisma.BuildShareLinkCreateNestedManyWithoutOwnerInput
+  submittedEvidence?: Prisma.EvidenceSourceCreateNestedManyWithoutSubmittedByInput
+  reviewedEvidence?: Prisma.EvidenceSourceCreateNestedManyWithoutReviewedByInput
+  reviewedFitmentClaims?: Prisma.FitmentClaimCreateNestedManyWithoutReviewerInput
+  uploadedAssets?: Prisma.UploadedAssetCreateNestedManyWithoutUploadedByInput
+  reviewedAssets?: Prisma.UploadedAssetCreateNestedManyWithoutReviewedByInput
+  submittedReviews?: Prisma.AdminReviewItemCreateNestedManyWithoutSubmittedByInput
+  reviewedItems?: Prisma.AdminReviewItemCreateNestedManyWithoutReviewerInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  buildToolInventories?: Prisma.BuildToolInventoryCreateNestedManyWithoutOwnerInput
+}
+
+export type UserUncheckedCreateWithoutToolInventoryInput = {
+  id?: string
+  email: string
+  name?: string | null
+  passwordHash?: string | null
+  emailVerifiedAt?: Date | string | null
+  role?: $Enums.UserRole
+  lastLoginAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  builds?: Prisma.BuildUncheckedCreateNestedManyWithoutOwnerInput
+  sessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutUserInput
+  magicLinkTokens?: Prisma.MagicLinkTokenUncheckedCreateNestedManyWithoutUserInput
+  uploads?: Prisma.UploadBatchUncheckedCreateNestedManyWithoutUploadedByInput
+  importCommits?: Prisma.ImportCommitUncheckedCreateNestedManyWithoutCommittedByInput
+  shareLinks?: Prisma.BuildShareLinkUncheckedCreateNestedManyWithoutOwnerInput
+  submittedEvidence?: Prisma.EvidenceSourceUncheckedCreateNestedManyWithoutSubmittedByInput
+  reviewedEvidence?: Prisma.EvidenceSourceUncheckedCreateNestedManyWithoutReviewedByInput
+  reviewedFitmentClaims?: Prisma.FitmentClaimUncheckedCreateNestedManyWithoutReviewerInput
+  uploadedAssets?: Prisma.UploadedAssetUncheckedCreateNestedManyWithoutUploadedByInput
+  reviewedAssets?: Prisma.UploadedAssetUncheckedCreateNestedManyWithoutReviewedByInput
+  submittedReviews?: Prisma.AdminReviewItemUncheckedCreateNestedManyWithoutSubmittedByInput
+  reviewedItems?: Prisma.AdminReviewItemUncheckedCreateNestedManyWithoutReviewerInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  buildToolInventories?: Prisma.BuildToolInventoryUncheckedCreateNestedManyWithoutOwnerInput
+}
+
+export type UserCreateOrConnectWithoutToolInventoryInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutToolInventoryInput, Prisma.UserUncheckedCreateWithoutToolInventoryInput>
+}
+
+export type UserUpsertWithoutToolInventoryInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutToolInventoryInput, Prisma.UserUncheckedUpdateWithoutToolInventoryInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutToolInventoryInput, Prisma.UserUncheckedCreateWithoutToolInventoryInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutToolInventoryInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutToolInventoryInput, Prisma.UserUncheckedUpdateWithoutToolInventoryInput>
+}
+
+export type UserUpdateWithoutToolInventoryInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  builds?: Prisma.BuildUpdateManyWithoutOwnerNestedInput
+  sessions?: Prisma.AuthSessionUpdateManyWithoutUserNestedInput
+  magicLinkTokens?: Prisma.MagicLinkTokenUpdateManyWithoutUserNestedInput
+  uploads?: Prisma.UploadBatchUpdateManyWithoutUploadedByNestedInput
+  importCommits?: Prisma.ImportCommitUpdateManyWithoutCommittedByNestedInput
+  shareLinks?: Prisma.BuildShareLinkUpdateManyWithoutOwnerNestedInput
+  submittedEvidence?: Prisma.EvidenceSourceUpdateManyWithoutSubmittedByNestedInput
+  reviewedEvidence?: Prisma.EvidenceSourceUpdateManyWithoutReviewedByNestedInput
+  reviewedFitmentClaims?: Prisma.FitmentClaimUpdateManyWithoutReviewerNestedInput
+  uploadedAssets?: Prisma.UploadedAssetUpdateManyWithoutUploadedByNestedInput
+  reviewedAssets?: Prisma.UploadedAssetUpdateManyWithoutReviewedByNestedInput
+  submittedReviews?: Prisma.AdminReviewItemUpdateManyWithoutSubmittedByNestedInput
+  reviewedItems?: Prisma.AdminReviewItemUpdateManyWithoutReviewerNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  buildToolInventories?: Prisma.BuildToolInventoryUpdateManyWithoutOwnerNestedInput
+}
+
+export type UserUncheckedUpdateWithoutToolInventoryInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  builds?: Prisma.BuildUncheckedUpdateManyWithoutOwnerNestedInput
+  sessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutUserNestedInput
+  magicLinkTokens?: Prisma.MagicLinkTokenUncheckedUpdateManyWithoutUserNestedInput
+  uploads?: Prisma.UploadBatchUncheckedUpdateManyWithoutUploadedByNestedInput
+  importCommits?: Prisma.ImportCommitUncheckedUpdateManyWithoutCommittedByNestedInput
+  shareLinks?: Prisma.BuildShareLinkUncheckedUpdateManyWithoutOwnerNestedInput
+  submittedEvidence?: Prisma.EvidenceSourceUncheckedUpdateManyWithoutSubmittedByNestedInput
+  reviewedEvidence?: Prisma.EvidenceSourceUncheckedUpdateManyWithoutReviewedByNestedInput
+  reviewedFitmentClaims?: Prisma.FitmentClaimUncheckedUpdateManyWithoutReviewerNestedInput
+  uploadedAssets?: Prisma.UploadedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
+  reviewedAssets?: Prisma.UploadedAssetUncheckedUpdateManyWithoutReviewedByNestedInput
+  submittedReviews?: Prisma.AdminReviewItemUncheckedUpdateManyWithoutSubmittedByNestedInput
+  reviewedItems?: Prisma.AdminReviewItemUncheckedUpdateManyWithoutReviewerNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  buildToolInventories?: Prisma.BuildToolInventoryUncheckedUpdateManyWithoutOwnerNestedInput
+}
+
+export type UserCreateWithoutBuildToolInventoriesInput = {
+  id?: string
+  email: string
+  name?: string | null
+  passwordHash?: string | null
+  emailVerifiedAt?: Date | string | null
+  role?: $Enums.UserRole
+  lastLoginAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  builds?: Prisma.BuildCreateNestedManyWithoutOwnerInput
+  sessions?: Prisma.AuthSessionCreateNestedManyWithoutUserInput
+  magicLinkTokens?: Prisma.MagicLinkTokenCreateNestedManyWithoutUserInput
+  uploads?: Prisma.UploadBatchCreateNestedManyWithoutUploadedByInput
+  importCommits?: Prisma.ImportCommitCreateNestedManyWithoutCommittedByInput
+  shareLinks?: Prisma.BuildShareLinkCreateNestedManyWithoutOwnerInput
+  submittedEvidence?: Prisma.EvidenceSourceCreateNestedManyWithoutSubmittedByInput
+  reviewedEvidence?: Prisma.EvidenceSourceCreateNestedManyWithoutReviewedByInput
+  reviewedFitmentClaims?: Prisma.FitmentClaimCreateNestedManyWithoutReviewerInput
+  uploadedAssets?: Prisma.UploadedAssetCreateNestedManyWithoutUploadedByInput
+  reviewedAssets?: Prisma.UploadedAssetCreateNestedManyWithoutReviewedByInput
+  submittedReviews?: Prisma.AdminReviewItemCreateNestedManyWithoutSubmittedByInput
+  reviewedItems?: Prisma.AdminReviewItemCreateNestedManyWithoutReviewerInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  toolInventory?: Prisma.UserToolInventoryCreateNestedOneWithoutOwnerInput
+}
+
+export type UserUncheckedCreateWithoutBuildToolInventoriesInput = {
+  id?: string
+  email: string
+  name?: string | null
+  passwordHash?: string | null
+  emailVerifiedAt?: Date | string | null
+  role?: $Enums.UserRole
+  lastLoginAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  builds?: Prisma.BuildUncheckedCreateNestedManyWithoutOwnerInput
+  sessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutUserInput
+  magicLinkTokens?: Prisma.MagicLinkTokenUncheckedCreateNestedManyWithoutUserInput
+  uploads?: Prisma.UploadBatchUncheckedCreateNestedManyWithoutUploadedByInput
+  importCommits?: Prisma.ImportCommitUncheckedCreateNestedManyWithoutCommittedByInput
+  shareLinks?: Prisma.BuildShareLinkUncheckedCreateNestedManyWithoutOwnerInput
+  submittedEvidence?: Prisma.EvidenceSourceUncheckedCreateNestedManyWithoutSubmittedByInput
+  reviewedEvidence?: Prisma.EvidenceSourceUncheckedCreateNestedManyWithoutReviewedByInput
+  reviewedFitmentClaims?: Prisma.FitmentClaimUncheckedCreateNestedManyWithoutReviewerInput
+  uploadedAssets?: Prisma.UploadedAssetUncheckedCreateNestedManyWithoutUploadedByInput
+  reviewedAssets?: Prisma.UploadedAssetUncheckedCreateNestedManyWithoutReviewedByInput
+  submittedReviews?: Prisma.AdminReviewItemUncheckedCreateNestedManyWithoutSubmittedByInput
+  reviewedItems?: Prisma.AdminReviewItemUncheckedCreateNestedManyWithoutReviewerInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  toolInventory?: Prisma.UserToolInventoryUncheckedCreateNestedOneWithoutOwnerInput
+}
+
+export type UserCreateOrConnectWithoutBuildToolInventoriesInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutBuildToolInventoriesInput, Prisma.UserUncheckedCreateWithoutBuildToolInventoriesInput>
+}
+
+export type UserUpsertWithoutBuildToolInventoriesInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutBuildToolInventoriesInput, Prisma.UserUncheckedUpdateWithoutBuildToolInventoriesInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutBuildToolInventoriesInput, Prisma.UserUncheckedCreateWithoutBuildToolInventoriesInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutBuildToolInventoriesInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutBuildToolInventoriesInput, Prisma.UserUncheckedUpdateWithoutBuildToolInventoriesInput>
+}
+
+export type UserUpdateWithoutBuildToolInventoriesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  builds?: Prisma.BuildUpdateManyWithoutOwnerNestedInput
+  sessions?: Prisma.AuthSessionUpdateManyWithoutUserNestedInput
+  magicLinkTokens?: Prisma.MagicLinkTokenUpdateManyWithoutUserNestedInput
+  uploads?: Prisma.UploadBatchUpdateManyWithoutUploadedByNestedInput
+  importCommits?: Prisma.ImportCommitUpdateManyWithoutCommittedByNestedInput
+  shareLinks?: Prisma.BuildShareLinkUpdateManyWithoutOwnerNestedInput
+  submittedEvidence?: Prisma.EvidenceSourceUpdateManyWithoutSubmittedByNestedInput
+  reviewedEvidence?: Prisma.EvidenceSourceUpdateManyWithoutReviewedByNestedInput
+  reviewedFitmentClaims?: Prisma.FitmentClaimUpdateManyWithoutReviewerNestedInput
+  uploadedAssets?: Prisma.UploadedAssetUpdateManyWithoutUploadedByNestedInput
+  reviewedAssets?: Prisma.UploadedAssetUpdateManyWithoutReviewedByNestedInput
+  submittedReviews?: Prisma.AdminReviewItemUpdateManyWithoutSubmittedByNestedInput
+  reviewedItems?: Prisma.AdminReviewItemUpdateManyWithoutReviewerNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  toolInventory?: Prisma.UserToolInventoryUpdateOneWithoutOwnerNestedInput
+}
+
+export type UserUncheckedUpdateWithoutBuildToolInventoriesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  builds?: Prisma.BuildUncheckedUpdateManyWithoutOwnerNestedInput
+  sessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutUserNestedInput
+  magicLinkTokens?: Prisma.MagicLinkTokenUncheckedUpdateManyWithoutUserNestedInput
+  uploads?: Prisma.UploadBatchUncheckedUpdateManyWithoutUploadedByNestedInput
+  importCommits?: Prisma.ImportCommitUncheckedUpdateManyWithoutCommittedByNestedInput
+  shareLinks?: Prisma.BuildShareLinkUncheckedUpdateManyWithoutOwnerNestedInput
+  submittedEvidence?: Prisma.EvidenceSourceUncheckedUpdateManyWithoutSubmittedByNestedInput
+  reviewedEvidence?: Prisma.EvidenceSourceUncheckedUpdateManyWithoutReviewedByNestedInput
+  reviewedFitmentClaims?: Prisma.FitmentClaimUncheckedUpdateManyWithoutReviewerNestedInput
+  uploadedAssets?: Prisma.UploadedAssetUncheckedUpdateManyWithoutUploadedByNestedInput
+  reviewedAssets?: Prisma.UploadedAssetUncheckedUpdateManyWithoutReviewedByNestedInput
+  submittedReviews?: Prisma.AdminReviewItemUncheckedUpdateManyWithoutSubmittedByNestedInput
+  reviewedItems?: Prisma.AdminReviewItemUncheckedUpdateManyWithoutReviewerNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  toolInventory?: Prisma.UserToolInventoryUncheckedUpdateOneWithoutOwnerNestedInput
 }
 
 export type UserCreateWithoutUploadsInput = {
@@ -1110,6 +1424,8 @@ export type UserCreateWithoutUploadsInput = {
   submittedReviews?: Prisma.AdminReviewItemCreateNestedManyWithoutSubmittedByInput
   reviewedItems?: Prisma.AdminReviewItemCreateNestedManyWithoutReviewerInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  toolInventory?: Prisma.UserToolInventoryCreateNestedOneWithoutOwnerInput
+  buildToolInventories?: Prisma.BuildToolInventoryCreateNestedManyWithoutOwnerInput
 }
 
 export type UserUncheckedCreateWithoutUploadsInput = {
@@ -1135,6 +1451,8 @@ export type UserUncheckedCreateWithoutUploadsInput = {
   submittedReviews?: Prisma.AdminReviewItemUncheckedCreateNestedManyWithoutSubmittedByInput
   reviewedItems?: Prisma.AdminReviewItemUncheckedCreateNestedManyWithoutReviewerInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  toolInventory?: Prisma.UserToolInventoryUncheckedCreateNestedOneWithoutOwnerInput
+  buildToolInventories?: Prisma.BuildToolInventoryUncheckedCreateNestedManyWithoutOwnerInput
 }
 
 export type UserCreateOrConnectWithoutUploadsInput = {
@@ -1176,6 +1494,8 @@ export type UserUpdateWithoutUploadsInput = {
   submittedReviews?: Prisma.AdminReviewItemUpdateManyWithoutSubmittedByNestedInput
   reviewedItems?: Prisma.AdminReviewItemUpdateManyWithoutReviewerNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  toolInventory?: Prisma.UserToolInventoryUpdateOneWithoutOwnerNestedInput
+  buildToolInventories?: Prisma.BuildToolInventoryUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserUncheckedUpdateWithoutUploadsInput = {
@@ -1201,6 +1521,8 @@ export type UserUncheckedUpdateWithoutUploadsInput = {
   submittedReviews?: Prisma.AdminReviewItemUncheckedUpdateManyWithoutSubmittedByNestedInput
   reviewedItems?: Prisma.AdminReviewItemUncheckedUpdateManyWithoutReviewerNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  toolInventory?: Prisma.UserToolInventoryUncheckedUpdateOneWithoutOwnerNestedInput
+  buildToolInventories?: Prisma.BuildToolInventoryUncheckedUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserCreateWithoutImportCommitsInput = {
@@ -1226,6 +1548,8 @@ export type UserCreateWithoutImportCommitsInput = {
   submittedReviews?: Prisma.AdminReviewItemCreateNestedManyWithoutSubmittedByInput
   reviewedItems?: Prisma.AdminReviewItemCreateNestedManyWithoutReviewerInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  toolInventory?: Prisma.UserToolInventoryCreateNestedOneWithoutOwnerInput
+  buildToolInventories?: Prisma.BuildToolInventoryCreateNestedManyWithoutOwnerInput
 }
 
 export type UserUncheckedCreateWithoutImportCommitsInput = {
@@ -1251,6 +1575,8 @@ export type UserUncheckedCreateWithoutImportCommitsInput = {
   submittedReviews?: Prisma.AdminReviewItemUncheckedCreateNestedManyWithoutSubmittedByInput
   reviewedItems?: Prisma.AdminReviewItemUncheckedCreateNestedManyWithoutReviewerInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  toolInventory?: Prisma.UserToolInventoryUncheckedCreateNestedOneWithoutOwnerInput
+  buildToolInventories?: Prisma.BuildToolInventoryUncheckedCreateNestedManyWithoutOwnerInput
 }
 
 export type UserCreateOrConnectWithoutImportCommitsInput = {
@@ -1292,6 +1618,8 @@ export type UserUpdateWithoutImportCommitsInput = {
   submittedReviews?: Prisma.AdminReviewItemUpdateManyWithoutSubmittedByNestedInput
   reviewedItems?: Prisma.AdminReviewItemUpdateManyWithoutReviewerNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  toolInventory?: Prisma.UserToolInventoryUpdateOneWithoutOwnerNestedInput
+  buildToolInventories?: Prisma.BuildToolInventoryUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserUncheckedUpdateWithoutImportCommitsInput = {
@@ -1317,6 +1645,8 @@ export type UserUncheckedUpdateWithoutImportCommitsInput = {
   submittedReviews?: Prisma.AdminReviewItemUncheckedUpdateManyWithoutSubmittedByNestedInput
   reviewedItems?: Prisma.AdminReviewItemUncheckedUpdateManyWithoutReviewerNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  toolInventory?: Prisma.UserToolInventoryUncheckedUpdateOneWithoutOwnerNestedInput
+  buildToolInventories?: Prisma.BuildToolInventoryUncheckedUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserCreateWithoutSubmittedEvidenceInput = {
@@ -1342,6 +1672,8 @@ export type UserCreateWithoutSubmittedEvidenceInput = {
   submittedReviews?: Prisma.AdminReviewItemCreateNestedManyWithoutSubmittedByInput
   reviewedItems?: Prisma.AdminReviewItemCreateNestedManyWithoutReviewerInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  toolInventory?: Prisma.UserToolInventoryCreateNestedOneWithoutOwnerInput
+  buildToolInventories?: Prisma.BuildToolInventoryCreateNestedManyWithoutOwnerInput
 }
 
 export type UserUncheckedCreateWithoutSubmittedEvidenceInput = {
@@ -1367,6 +1699,8 @@ export type UserUncheckedCreateWithoutSubmittedEvidenceInput = {
   submittedReviews?: Prisma.AdminReviewItemUncheckedCreateNestedManyWithoutSubmittedByInput
   reviewedItems?: Prisma.AdminReviewItemUncheckedCreateNestedManyWithoutReviewerInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  toolInventory?: Prisma.UserToolInventoryUncheckedCreateNestedOneWithoutOwnerInput
+  buildToolInventories?: Prisma.BuildToolInventoryUncheckedCreateNestedManyWithoutOwnerInput
 }
 
 export type UserCreateOrConnectWithoutSubmittedEvidenceInput = {
@@ -1397,6 +1731,8 @@ export type UserCreateWithoutReviewedEvidenceInput = {
   submittedReviews?: Prisma.AdminReviewItemCreateNestedManyWithoutSubmittedByInput
   reviewedItems?: Prisma.AdminReviewItemCreateNestedManyWithoutReviewerInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  toolInventory?: Prisma.UserToolInventoryCreateNestedOneWithoutOwnerInput
+  buildToolInventories?: Prisma.BuildToolInventoryCreateNestedManyWithoutOwnerInput
 }
 
 export type UserUncheckedCreateWithoutReviewedEvidenceInput = {
@@ -1422,6 +1758,8 @@ export type UserUncheckedCreateWithoutReviewedEvidenceInput = {
   submittedReviews?: Prisma.AdminReviewItemUncheckedCreateNestedManyWithoutSubmittedByInput
   reviewedItems?: Prisma.AdminReviewItemUncheckedCreateNestedManyWithoutReviewerInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  toolInventory?: Prisma.UserToolInventoryUncheckedCreateNestedOneWithoutOwnerInput
+  buildToolInventories?: Prisma.BuildToolInventoryUncheckedCreateNestedManyWithoutOwnerInput
 }
 
 export type UserCreateOrConnectWithoutReviewedEvidenceInput = {
@@ -1463,6 +1801,8 @@ export type UserUpdateWithoutSubmittedEvidenceInput = {
   submittedReviews?: Prisma.AdminReviewItemUpdateManyWithoutSubmittedByNestedInput
   reviewedItems?: Prisma.AdminReviewItemUpdateManyWithoutReviewerNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  toolInventory?: Prisma.UserToolInventoryUpdateOneWithoutOwnerNestedInput
+  buildToolInventories?: Prisma.BuildToolInventoryUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSubmittedEvidenceInput = {
@@ -1488,6 +1828,8 @@ export type UserUncheckedUpdateWithoutSubmittedEvidenceInput = {
   submittedReviews?: Prisma.AdminReviewItemUncheckedUpdateManyWithoutSubmittedByNestedInput
   reviewedItems?: Prisma.AdminReviewItemUncheckedUpdateManyWithoutReviewerNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  toolInventory?: Prisma.UserToolInventoryUncheckedUpdateOneWithoutOwnerNestedInput
+  buildToolInventories?: Prisma.BuildToolInventoryUncheckedUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserUpsertWithoutReviewedEvidenceInput = {
@@ -1524,6 +1866,8 @@ export type UserUpdateWithoutReviewedEvidenceInput = {
   submittedReviews?: Prisma.AdminReviewItemUpdateManyWithoutSubmittedByNestedInput
   reviewedItems?: Prisma.AdminReviewItemUpdateManyWithoutReviewerNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  toolInventory?: Prisma.UserToolInventoryUpdateOneWithoutOwnerNestedInput
+  buildToolInventories?: Prisma.BuildToolInventoryUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserUncheckedUpdateWithoutReviewedEvidenceInput = {
@@ -1549,6 +1893,8 @@ export type UserUncheckedUpdateWithoutReviewedEvidenceInput = {
   submittedReviews?: Prisma.AdminReviewItemUncheckedUpdateManyWithoutSubmittedByNestedInput
   reviewedItems?: Prisma.AdminReviewItemUncheckedUpdateManyWithoutReviewerNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  toolInventory?: Prisma.UserToolInventoryUncheckedUpdateOneWithoutOwnerNestedInput
+  buildToolInventories?: Prisma.BuildToolInventoryUncheckedUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserCreateWithoutUploadedAssetsInput = {
@@ -1574,6 +1920,8 @@ export type UserCreateWithoutUploadedAssetsInput = {
   submittedReviews?: Prisma.AdminReviewItemCreateNestedManyWithoutSubmittedByInput
   reviewedItems?: Prisma.AdminReviewItemCreateNestedManyWithoutReviewerInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  toolInventory?: Prisma.UserToolInventoryCreateNestedOneWithoutOwnerInput
+  buildToolInventories?: Prisma.BuildToolInventoryCreateNestedManyWithoutOwnerInput
 }
 
 export type UserUncheckedCreateWithoutUploadedAssetsInput = {
@@ -1599,6 +1947,8 @@ export type UserUncheckedCreateWithoutUploadedAssetsInput = {
   submittedReviews?: Prisma.AdminReviewItemUncheckedCreateNestedManyWithoutSubmittedByInput
   reviewedItems?: Prisma.AdminReviewItemUncheckedCreateNestedManyWithoutReviewerInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  toolInventory?: Prisma.UserToolInventoryUncheckedCreateNestedOneWithoutOwnerInput
+  buildToolInventories?: Prisma.BuildToolInventoryUncheckedCreateNestedManyWithoutOwnerInput
 }
 
 export type UserCreateOrConnectWithoutUploadedAssetsInput = {
@@ -1629,6 +1979,8 @@ export type UserCreateWithoutReviewedAssetsInput = {
   submittedReviews?: Prisma.AdminReviewItemCreateNestedManyWithoutSubmittedByInput
   reviewedItems?: Prisma.AdminReviewItemCreateNestedManyWithoutReviewerInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  toolInventory?: Prisma.UserToolInventoryCreateNestedOneWithoutOwnerInput
+  buildToolInventories?: Prisma.BuildToolInventoryCreateNestedManyWithoutOwnerInput
 }
 
 export type UserUncheckedCreateWithoutReviewedAssetsInput = {
@@ -1654,6 +2006,8 @@ export type UserUncheckedCreateWithoutReviewedAssetsInput = {
   submittedReviews?: Prisma.AdminReviewItemUncheckedCreateNestedManyWithoutSubmittedByInput
   reviewedItems?: Prisma.AdminReviewItemUncheckedCreateNestedManyWithoutReviewerInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  toolInventory?: Prisma.UserToolInventoryUncheckedCreateNestedOneWithoutOwnerInput
+  buildToolInventories?: Prisma.BuildToolInventoryUncheckedCreateNestedManyWithoutOwnerInput
 }
 
 export type UserCreateOrConnectWithoutReviewedAssetsInput = {
@@ -1695,6 +2049,8 @@ export type UserUpdateWithoutUploadedAssetsInput = {
   submittedReviews?: Prisma.AdminReviewItemUpdateManyWithoutSubmittedByNestedInput
   reviewedItems?: Prisma.AdminReviewItemUpdateManyWithoutReviewerNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  toolInventory?: Prisma.UserToolInventoryUpdateOneWithoutOwnerNestedInput
+  buildToolInventories?: Prisma.BuildToolInventoryUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserUncheckedUpdateWithoutUploadedAssetsInput = {
@@ -1720,6 +2076,8 @@ export type UserUncheckedUpdateWithoutUploadedAssetsInput = {
   submittedReviews?: Prisma.AdminReviewItemUncheckedUpdateManyWithoutSubmittedByNestedInput
   reviewedItems?: Prisma.AdminReviewItemUncheckedUpdateManyWithoutReviewerNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  toolInventory?: Prisma.UserToolInventoryUncheckedUpdateOneWithoutOwnerNestedInput
+  buildToolInventories?: Prisma.BuildToolInventoryUncheckedUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserUpsertWithoutReviewedAssetsInput = {
@@ -1756,6 +2114,8 @@ export type UserUpdateWithoutReviewedAssetsInput = {
   submittedReviews?: Prisma.AdminReviewItemUpdateManyWithoutSubmittedByNestedInput
   reviewedItems?: Prisma.AdminReviewItemUpdateManyWithoutReviewerNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  toolInventory?: Prisma.UserToolInventoryUpdateOneWithoutOwnerNestedInput
+  buildToolInventories?: Prisma.BuildToolInventoryUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserUncheckedUpdateWithoutReviewedAssetsInput = {
@@ -1781,6 +2141,8 @@ export type UserUncheckedUpdateWithoutReviewedAssetsInput = {
   submittedReviews?: Prisma.AdminReviewItemUncheckedUpdateManyWithoutSubmittedByNestedInput
   reviewedItems?: Prisma.AdminReviewItemUncheckedUpdateManyWithoutReviewerNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  toolInventory?: Prisma.UserToolInventoryUncheckedUpdateOneWithoutOwnerNestedInput
+  buildToolInventories?: Prisma.BuildToolInventoryUncheckedUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserCreateWithoutSubmittedReviewsInput = {
@@ -1806,6 +2168,8 @@ export type UserCreateWithoutSubmittedReviewsInput = {
   reviewedAssets?: Prisma.UploadedAssetCreateNestedManyWithoutReviewedByInput
   reviewedItems?: Prisma.AdminReviewItemCreateNestedManyWithoutReviewerInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  toolInventory?: Prisma.UserToolInventoryCreateNestedOneWithoutOwnerInput
+  buildToolInventories?: Prisma.BuildToolInventoryCreateNestedManyWithoutOwnerInput
 }
 
 export type UserUncheckedCreateWithoutSubmittedReviewsInput = {
@@ -1831,6 +2195,8 @@ export type UserUncheckedCreateWithoutSubmittedReviewsInput = {
   reviewedAssets?: Prisma.UploadedAssetUncheckedCreateNestedManyWithoutReviewedByInput
   reviewedItems?: Prisma.AdminReviewItemUncheckedCreateNestedManyWithoutReviewerInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  toolInventory?: Prisma.UserToolInventoryUncheckedCreateNestedOneWithoutOwnerInput
+  buildToolInventories?: Prisma.BuildToolInventoryUncheckedCreateNestedManyWithoutOwnerInput
 }
 
 export type UserCreateOrConnectWithoutSubmittedReviewsInput = {
@@ -1861,6 +2227,8 @@ export type UserCreateWithoutReviewedItemsInput = {
   reviewedAssets?: Prisma.UploadedAssetCreateNestedManyWithoutReviewedByInput
   submittedReviews?: Prisma.AdminReviewItemCreateNestedManyWithoutSubmittedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  toolInventory?: Prisma.UserToolInventoryCreateNestedOneWithoutOwnerInput
+  buildToolInventories?: Prisma.BuildToolInventoryCreateNestedManyWithoutOwnerInput
 }
 
 export type UserUncheckedCreateWithoutReviewedItemsInput = {
@@ -1886,6 +2254,8 @@ export type UserUncheckedCreateWithoutReviewedItemsInput = {
   reviewedAssets?: Prisma.UploadedAssetUncheckedCreateNestedManyWithoutReviewedByInput
   submittedReviews?: Prisma.AdminReviewItemUncheckedCreateNestedManyWithoutSubmittedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  toolInventory?: Prisma.UserToolInventoryUncheckedCreateNestedOneWithoutOwnerInput
+  buildToolInventories?: Prisma.BuildToolInventoryUncheckedCreateNestedManyWithoutOwnerInput
 }
 
 export type UserCreateOrConnectWithoutReviewedItemsInput = {
@@ -1927,6 +2297,8 @@ export type UserUpdateWithoutSubmittedReviewsInput = {
   reviewedAssets?: Prisma.UploadedAssetUpdateManyWithoutReviewedByNestedInput
   reviewedItems?: Prisma.AdminReviewItemUpdateManyWithoutReviewerNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  toolInventory?: Prisma.UserToolInventoryUpdateOneWithoutOwnerNestedInput
+  buildToolInventories?: Prisma.BuildToolInventoryUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSubmittedReviewsInput = {
@@ -1952,6 +2324,8 @@ export type UserUncheckedUpdateWithoutSubmittedReviewsInput = {
   reviewedAssets?: Prisma.UploadedAssetUncheckedUpdateManyWithoutReviewedByNestedInput
   reviewedItems?: Prisma.AdminReviewItemUncheckedUpdateManyWithoutReviewerNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  toolInventory?: Prisma.UserToolInventoryUncheckedUpdateOneWithoutOwnerNestedInput
+  buildToolInventories?: Prisma.BuildToolInventoryUncheckedUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserUpsertWithoutReviewedItemsInput = {
@@ -1988,6 +2362,8 @@ export type UserUpdateWithoutReviewedItemsInput = {
   reviewedAssets?: Prisma.UploadedAssetUpdateManyWithoutReviewedByNestedInput
   submittedReviews?: Prisma.AdminReviewItemUpdateManyWithoutSubmittedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  toolInventory?: Prisma.UserToolInventoryUpdateOneWithoutOwnerNestedInput
+  buildToolInventories?: Prisma.BuildToolInventoryUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserUncheckedUpdateWithoutReviewedItemsInput = {
@@ -2013,6 +2389,8 @@ export type UserUncheckedUpdateWithoutReviewedItemsInput = {
   reviewedAssets?: Prisma.UploadedAssetUncheckedUpdateManyWithoutReviewedByNestedInput
   submittedReviews?: Prisma.AdminReviewItemUncheckedUpdateManyWithoutSubmittedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  toolInventory?: Prisma.UserToolInventoryUncheckedUpdateOneWithoutOwnerNestedInput
+  buildToolInventories?: Prisma.BuildToolInventoryUncheckedUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserCreateWithoutReviewedFitmentClaimsInput = {
@@ -2038,6 +2416,8 @@ export type UserCreateWithoutReviewedFitmentClaimsInput = {
   submittedReviews?: Prisma.AdminReviewItemCreateNestedManyWithoutSubmittedByInput
   reviewedItems?: Prisma.AdminReviewItemCreateNestedManyWithoutReviewerInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  toolInventory?: Prisma.UserToolInventoryCreateNestedOneWithoutOwnerInput
+  buildToolInventories?: Prisma.BuildToolInventoryCreateNestedManyWithoutOwnerInput
 }
 
 export type UserUncheckedCreateWithoutReviewedFitmentClaimsInput = {
@@ -2063,6 +2443,8 @@ export type UserUncheckedCreateWithoutReviewedFitmentClaimsInput = {
   submittedReviews?: Prisma.AdminReviewItemUncheckedCreateNestedManyWithoutSubmittedByInput
   reviewedItems?: Prisma.AdminReviewItemUncheckedCreateNestedManyWithoutReviewerInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  toolInventory?: Prisma.UserToolInventoryUncheckedCreateNestedOneWithoutOwnerInput
+  buildToolInventories?: Prisma.BuildToolInventoryUncheckedCreateNestedManyWithoutOwnerInput
 }
 
 export type UserCreateOrConnectWithoutReviewedFitmentClaimsInput = {
@@ -2104,6 +2486,8 @@ export type UserUpdateWithoutReviewedFitmentClaimsInput = {
   submittedReviews?: Prisma.AdminReviewItemUpdateManyWithoutSubmittedByNestedInput
   reviewedItems?: Prisma.AdminReviewItemUpdateManyWithoutReviewerNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  toolInventory?: Prisma.UserToolInventoryUpdateOneWithoutOwnerNestedInput
+  buildToolInventories?: Prisma.BuildToolInventoryUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserUncheckedUpdateWithoutReviewedFitmentClaimsInput = {
@@ -2129,6 +2513,8 @@ export type UserUncheckedUpdateWithoutReviewedFitmentClaimsInput = {
   submittedReviews?: Prisma.AdminReviewItemUncheckedUpdateManyWithoutSubmittedByNestedInput
   reviewedItems?: Prisma.AdminReviewItemUncheckedUpdateManyWithoutReviewerNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  toolInventory?: Prisma.UserToolInventoryUncheckedUpdateOneWithoutOwnerNestedInput
+  buildToolInventories?: Prisma.BuildToolInventoryUncheckedUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserCreateWithoutShareLinksInput = {
@@ -2154,6 +2540,8 @@ export type UserCreateWithoutShareLinksInput = {
   submittedReviews?: Prisma.AdminReviewItemCreateNestedManyWithoutSubmittedByInput
   reviewedItems?: Prisma.AdminReviewItemCreateNestedManyWithoutReviewerInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  toolInventory?: Prisma.UserToolInventoryCreateNestedOneWithoutOwnerInput
+  buildToolInventories?: Prisma.BuildToolInventoryCreateNestedManyWithoutOwnerInput
 }
 
 export type UserUncheckedCreateWithoutShareLinksInput = {
@@ -2179,6 +2567,8 @@ export type UserUncheckedCreateWithoutShareLinksInput = {
   submittedReviews?: Prisma.AdminReviewItemUncheckedCreateNestedManyWithoutSubmittedByInput
   reviewedItems?: Prisma.AdminReviewItemUncheckedCreateNestedManyWithoutReviewerInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  toolInventory?: Prisma.UserToolInventoryUncheckedCreateNestedOneWithoutOwnerInput
+  buildToolInventories?: Prisma.BuildToolInventoryUncheckedCreateNestedManyWithoutOwnerInput
 }
 
 export type UserCreateOrConnectWithoutShareLinksInput = {
@@ -2220,6 +2610,8 @@ export type UserUpdateWithoutShareLinksInput = {
   submittedReviews?: Prisma.AdminReviewItemUpdateManyWithoutSubmittedByNestedInput
   reviewedItems?: Prisma.AdminReviewItemUpdateManyWithoutReviewerNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  toolInventory?: Prisma.UserToolInventoryUpdateOneWithoutOwnerNestedInput
+  buildToolInventories?: Prisma.BuildToolInventoryUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserUncheckedUpdateWithoutShareLinksInput = {
@@ -2245,6 +2637,8 @@ export type UserUncheckedUpdateWithoutShareLinksInput = {
   submittedReviews?: Prisma.AdminReviewItemUncheckedUpdateManyWithoutSubmittedByNestedInput
   reviewedItems?: Prisma.AdminReviewItemUncheckedUpdateManyWithoutReviewerNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  toolInventory?: Prisma.UserToolInventoryUncheckedUpdateOneWithoutOwnerNestedInput
+  buildToolInventories?: Prisma.BuildToolInventoryUncheckedUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserCreateWithoutAuditLogsInput = {
@@ -2270,6 +2664,8 @@ export type UserCreateWithoutAuditLogsInput = {
   reviewedAssets?: Prisma.UploadedAssetCreateNestedManyWithoutReviewedByInput
   submittedReviews?: Prisma.AdminReviewItemCreateNestedManyWithoutSubmittedByInput
   reviewedItems?: Prisma.AdminReviewItemCreateNestedManyWithoutReviewerInput
+  toolInventory?: Prisma.UserToolInventoryCreateNestedOneWithoutOwnerInput
+  buildToolInventories?: Prisma.BuildToolInventoryCreateNestedManyWithoutOwnerInput
 }
 
 export type UserUncheckedCreateWithoutAuditLogsInput = {
@@ -2295,6 +2691,8 @@ export type UserUncheckedCreateWithoutAuditLogsInput = {
   reviewedAssets?: Prisma.UploadedAssetUncheckedCreateNestedManyWithoutReviewedByInput
   submittedReviews?: Prisma.AdminReviewItemUncheckedCreateNestedManyWithoutSubmittedByInput
   reviewedItems?: Prisma.AdminReviewItemUncheckedCreateNestedManyWithoutReviewerInput
+  toolInventory?: Prisma.UserToolInventoryUncheckedCreateNestedOneWithoutOwnerInput
+  buildToolInventories?: Prisma.BuildToolInventoryUncheckedCreateNestedManyWithoutOwnerInput
 }
 
 export type UserCreateOrConnectWithoutAuditLogsInput = {
@@ -2336,6 +2734,8 @@ export type UserUpdateWithoutAuditLogsInput = {
   reviewedAssets?: Prisma.UploadedAssetUpdateManyWithoutReviewedByNestedInput
   submittedReviews?: Prisma.AdminReviewItemUpdateManyWithoutSubmittedByNestedInput
   reviewedItems?: Prisma.AdminReviewItemUpdateManyWithoutReviewerNestedInput
+  toolInventory?: Prisma.UserToolInventoryUpdateOneWithoutOwnerNestedInput
+  buildToolInventories?: Prisma.BuildToolInventoryUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAuditLogsInput = {
@@ -2361,6 +2761,8 @@ export type UserUncheckedUpdateWithoutAuditLogsInput = {
   reviewedAssets?: Prisma.UploadedAssetUncheckedUpdateManyWithoutReviewedByNestedInput
   submittedReviews?: Prisma.AdminReviewItemUncheckedUpdateManyWithoutSubmittedByNestedInput
   reviewedItems?: Prisma.AdminReviewItemUncheckedUpdateManyWithoutReviewerNestedInput
+  toolInventory?: Prisma.UserToolInventoryUncheckedUpdateOneWithoutOwnerNestedInput
+  buildToolInventories?: Prisma.BuildToolInventoryUncheckedUpdateManyWithoutOwnerNestedInput
 }
 
 
@@ -2383,6 +2785,7 @@ export type UserCountOutputType = {
   submittedReviews: number
   reviewedItems: number
   auditLogs: number
+  buildToolInventories: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2400,6 +2803,7 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   submittedReviews?: boolean | UserCountOutputTypeCountSubmittedReviewsArgs
   reviewedItems?: boolean | UserCountOutputTypeCountReviewedItemsArgs
   auditLogs?: boolean | UserCountOutputTypeCountAuditLogsArgs
+  buildToolInventories?: boolean | UserCountOutputTypeCountBuildToolInventoriesArgs
 }
 
 /**
@@ -2510,6 +2914,13 @@ export type UserCountOutputTypeCountAuditLogsArgs<ExtArgs extends runtime.Types.
   where?: Prisma.AuditLogWhereInput
 }
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountBuildToolInventoriesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.BuildToolInventoryWhereInput
+}
+
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -2535,6 +2946,8 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   submittedReviews?: boolean | Prisma.User$submittedReviewsArgs<ExtArgs>
   reviewedItems?: boolean | Prisma.User$reviewedItemsArgs<ExtArgs>
   auditLogs?: boolean | Prisma.User$auditLogsArgs<ExtArgs>
+  toolInventory?: boolean | Prisma.User$toolInventoryArgs<ExtArgs>
+  buildToolInventories?: boolean | Prisma.User$buildToolInventoriesArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -2590,6 +3003,8 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   submittedReviews?: boolean | Prisma.User$submittedReviewsArgs<ExtArgs>
   reviewedItems?: boolean | Prisma.User$reviewedItemsArgs<ExtArgs>
   auditLogs?: boolean | Prisma.User$auditLogsArgs<ExtArgs>
+  toolInventory?: boolean | Prisma.User$toolInventoryArgs<ExtArgs>
+  buildToolInventories?: boolean | Prisma.User$buildToolInventoriesArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -2612,6 +3027,8 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     submittedReviews: Prisma.$AdminReviewItemPayload<ExtArgs>[]
     reviewedItems: Prisma.$AdminReviewItemPayload<ExtArgs>[]
     auditLogs: Prisma.$AuditLogPayload<ExtArgs>[]
+    toolInventory: Prisma.$UserToolInventoryPayload<ExtArgs> | null
+    buildToolInventories: Prisma.$BuildToolInventoryPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -3031,6 +3448,8 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   submittedReviews<T extends Prisma.User$submittedReviewsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$submittedReviewsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AdminReviewItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   reviewedItems<T extends Prisma.User$reviewedItemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$reviewedItemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AdminReviewItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   auditLogs<T extends Prisma.User$auditLogsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$auditLogsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AuditLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  toolInventory<T extends Prisma.User$toolInventoryArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$toolInventoryArgs<ExtArgs>>): Prisma.Prisma__UserToolInventoryClient<runtime.Types.Result.GetResult<Prisma.$UserToolInventoryPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  buildToolInventories<T extends Prisma.User$buildToolInventoriesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$buildToolInventoriesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BuildToolInventoryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -3793,6 +4212,49 @@ export type User$auditLogsArgs<ExtArgs extends runtime.Types.Extensions.Internal
   take?: number
   skip?: number
   distinct?: Prisma.AuditLogScalarFieldEnum | Prisma.AuditLogScalarFieldEnum[]
+}
+
+/**
+ * User.toolInventory
+ */
+export type User$toolInventoryArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the UserToolInventory
+   */
+  select?: Prisma.UserToolInventorySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the UserToolInventory
+   */
+  omit?: Prisma.UserToolInventoryOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserToolInventoryInclude<ExtArgs> | null
+  where?: Prisma.UserToolInventoryWhereInput
+}
+
+/**
+ * User.buildToolInventories
+ */
+export type User$buildToolInventoriesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the BuildToolInventory
+   */
+  select?: Prisma.BuildToolInventorySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the BuildToolInventory
+   */
+  omit?: Prisma.BuildToolInventoryOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BuildToolInventoryInclude<ExtArgs> | null
+  where?: Prisma.BuildToolInventoryWhereInput
+  orderBy?: Prisma.BuildToolInventoryOrderByWithRelationInput | Prisma.BuildToolInventoryOrderByWithRelationInput[]
+  cursor?: Prisma.BuildToolInventoryWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.BuildToolInventoryScalarFieldEnum | Prisma.BuildToolInventoryScalarFieldEnum[]
 }
 
 /**

@@ -34,6 +34,7 @@ export type BuildBudgetSettingsMinAggregateOutputType = {
   userOwnsTools: boolean | null
   hasFriendHelp: boolean | null
   worksAtShop: boolean | null
+  toolCostOverridesJson: string | null
   notes: string | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -49,6 +50,7 @@ export type BuildBudgetSettingsMaxAggregateOutputType = {
   userOwnsTools: boolean | null
   hasFriendHelp: boolean | null
   worksAtShop: boolean | null
+  toolCostOverridesJson: string | null
   notes: string | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -64,6 +66,7 @@ export type BuildBudgetSettingsCountAggregateOutputType = {
   userOwnsTools: number
   hasFriendHelp: number
   worksAtShop: number
+  toolCostOverridesJson: number
   notes: number
   createdAt: number
   updatedAt: number
@@ -81,6 +84,7 @@ export type BuildBudgetSettingsMinAggregateInputType = {
   userOwnsTools?: true
   hasFriendHelp?: true
   worksAtShop?: true
+  toolCostOverridesJson?: true
   notes?: true
   createdAt?: true
   updatedAt?: true
@@ -96,6 +100,7 @@ export type BuildBudgetSettingsMaxAggregateInputType = {
   userOwnsTools?: true
   hasFriendHelp?: true
   worksAtShop?: true
+  toolCostOverridesJson?: true
   notes?: true
   createdAt?: true
   updatedAt?: true
@@ -111,6 +116,7 @@ export type BuildBudgetSettingsCountAggregateInputType = {
   userOwnsTools?: true
   hasFriendHelp?: true
   worksAtShop?: true
+  toolCostOverridesJson?: true
   notes?: true
   createdAt?: true
   updatedAt?: true
@@ -199,6 +205,7 @@ export type BuildBudgetSettingsGroupByOutputType = {
   userOwnsTools: boolean
   hasFriendHelp: boolean
   worksAtShop: boolean
+  toolCostOverridesJson: string
   notes: string | null
   createdAt: Date
   updatedAt: Date
@@ -235,6 +242,7 @@ export type BuildBudgetSettingsWhereInput = {
   userOwnsTools?: Prisma.BoolFilter<"BuildBudgetSettings"> | boolean
   hasFriendHelp?: Prisma.BoolFilter<"BuildBudgetSettings"> | boolean
   worksAtShop?: Prisma.BoolFilter<"BuildBudgetSettings"> | boolean
+  toolCostOverridesJson?: Prisma.StringFilter<"BuildBudgetSettings"> | string
   notes?: Prisma.StringNullableFilter<"BuildBudgetSettings"> | string | null
   createdAt?: Prisma.DateTimeFilter<"BuildBudgetSettings"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"BuildBudgetSettings"> | Date | string
@@ -251,6 +259,7 @@ export type BuildBudgetSettingsOrderByWithRelationInput = {
   userOwnsTools?: Prisma.SortOrder
   hasFriendHelp?: Prisma.SortOrder
   worksAtShop?: Prisma.SortOrder
+  toolCostOverridesJson?: Prisma.SortOrder
   notes?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -270,6 +279,7 @@ export type BuildBudgetSettingsWhereUniqueInput = Prisma.AtLeast<{
   userOwnsTools?: Prisma.BoolFilter<"BuildBudgetSettings"> | boolean
   hasFriendHelp?: Prisma.BoolFilter<"BuildBudgetSettings"> | boolean
   worksAtShop?: Prisma.BoolFilter<"BuildBudgetSettings"> | boolean
+  toolCostOverridesJson?: Prisma.StringFilter<"BuildBudgetSettings"> | string
   notes?: Prisma.StringNullableFilter<"BuildBudgetSettings"> | string | null
   createdAt?: Prisma.DateTimeFilter<"BuildBudgetSettings"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"BuildBudgetSettings"> | Date | string
@@ -286,6 +296,7 @@ export type BuildBudgetSettingsOrderByWithAggregationInput = {
   userOwnsTools?: Prisma.SortOrder
   hasFriendHelp?: Prisma.SortOrder
   worksAtShop?: Prisma.SortOrder
+  toolCostOverridesJson?: Prisma.SortOrder
   notes?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -307,6 +318,7 @@ export type BuildBudgetSettingsScalarWhereWithAggregatesInput = {
   userOwnsTools?: Prisma.BoolWithAggregatesFilter<"BuildBudgetSettings"> | boolean
   hasFriendHelp?: Prisma.BoolWithAggregatesFilter<"BuildBudgetSettings"> | boolean
   worksAtShop?: Prisma.BoolWithAggregatesFilter<"BuildBudgetSettings"> | boolean
+  toolCostOverridesJson?: Prisma.StringWithAggregatesFilter<"BuildBudgetSettings"> | string
   notes?: Prisma.StringNullableWithAggregatesFilter<"BuildBudgetSettings"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"BuildBudgetSettings"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"BuildBudgetSettings"> | Date | string
@@ -321,6 +333,7 @@ export type BuildBudgetSettingsCreateInput = {
   userOwnsTools?: boolean
   hasFriendHelp?: boolean
   worksAtShop?: boolean
+  toolCostOverridesJson?: string
   notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -337,6 +350,7 @@ export type BuildBudgetSettingsUncheckedCreateInput = {
   userOwnsTools?: boolean
   hasFriendHelp?: boolean
   worksAtShop?: boolean
+  toolCostOverridesJson?: string
   notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -351,6 +365,7 @@ export type BuildBudgetSettingsUpdateInput = {
   userOwnsTools?: Prisma.BoolFieldUpdateOperationsInput | boolean
   hasFriendHelp?: Prisma.BoolFieldUpdateOperationsInput | boolean
   worksAtShop?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  toolCostOverridesJson?: Prisma.StringFieldUpdateOperationsInput | string
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -367,6 +382,7 @@ export type BuildBudgetSettingsUncheckedUpdateInput = {
   userOwnsTools?: Prisma.BoolFieldUpdateOperationsInput | boolean
   hasFriendHelp?: Prisma.BoolFieldUpdateOperationsInput | boolean
   worksAtShop?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  toolCostOverridesJson?: Prisma.StringFieldUpdateOperationsInput | string
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -382,6 +398,7 @@ export type BuildBudgetSettingsCreateManyInput = {
   userOwnsTools?: boolean
   hasFriendHelp?: boolean
   worksAtShop?: boolean
+  toolCostOverridesJson?: string
   notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -396,6 +413,7 @@ export type BuildBudgetSettingsUpdateManyMutationInput = {
   userOwnsTools?: Prisma.BoolFieldUpdateOperationsInput | boolean
   hasFriendHelp?: Prisma.BoolFieldUpdateOperationsInput | boolean
   worksAtShop?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  toolCostOverridesJson?: Prisma.StringFieldUpdateOperationsInput | string
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -411,6 +429,7 @@ export type BuildBudgetSettingsUncheckedUpdateManyInput = {
   userOwnsTools?: Prisma.BoolFieldUpdateOperationsInput | boolean
   hasFriendHelp?: Prisma.BoolFieldUpdateOperationsInput | boolean
   worksAtShop?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  toolCostOverridesJson?: Prisma.StringFieldUpdateOperationsInput | string
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -431,6 +450,7 @@ export type BuildBudgetSettingsCountOrderByAggregateInput = {
   userOwnsTools?: Prisma.SortOrder
   hasFriendHelp?: Prisma.SortOrder
   worksAtShop?: Prisma.SortOrder
+  toolCostOverridesJson?: Prisma.SortOrder
   notes?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -446,6 +466,7 @@ export type BuildBudgetSettingsMaxOrderByAggregateInput = {
   userOwnsTools?: Prisma.SortOrder
   hasFriendHelp?: Prisma.SortOrder
   worksAtShop?: Prisma.SortOrder
+  toolCostOverridesJson?: Prisma.SortOrder
   notes?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -461,6 +482,7 @@ export type BuildBudgetSettingsMinOrderByAggregateInput = {
   userOwnsTools?: Prisma.SortOrder
   hasFriendHelp?: Prisma.SortOrder
   worksAtShop?: Prisma.SortOrder
+  toolCostOverridesJson?: Prisma.SortOrder
   notes?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -507,6 +529,7 @@ export type BuildBudgetSettingsCreateWithoutBuildInput = {
   userOwnsTools?: boolean
   hasFriendHelp?: boolean
   worksAtShop?: boolean
+  toolCostOverridesJson?: string
   notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -521,6 +544,7 @@ export type BuildBudgetSettingsUncheckedCreateWithoutBuildInput = {
   userOwnsTools?: boolean
   hasFriendHelp?: boolean
   worksAtShop?: boolean
+  toolCostOverridesJson?: string
   notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -551,6 +575,7 @@ export type BuildBudgetSettingsUpdateWithoutBuildInput = {
   userOwnsTools?: Prisma.BoolFieldUpdateOperationsInput | boolean
   hasFriendHelp?: Prisma.BoolFieldUpdateOperationsInput | boolean
   worksAtShop?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  toolCostOverridesJson?: Prisma.StringFieldUpdateOperationsInput | string
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -565,6 +590,7 @@ export type BuildBudgetSettingsUncheckedUpdateWithoutBuildInput = {
   userOwnsTools?: Prisma.BoolFieldUpdateOperationsInput | boolean
   hasFriendHelp?: Prisma.BoolFieldUpdateOperationsInput | boolean
   worksAtShop?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  toolCostOverridesJson?: Prisma.StringFieldUpdateOperationsInput | string
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -582,6 +608,7 @@ export type BuildBudgetSettingsSelect<ExtArgs extends runtime.Types.Extensions.I
   userOwnsTools?: boolean
   hasFriendHelp?: boolean
   worksAtShop?: boolean
+  toolCostOverridesJson?: boolean
   notes?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -598,6 +625,7 @@ export type BuildBudgetSettingsSelectCreateManyAndReturn<ExtArgs extends runtime
   userOwnsTools?: boolean
   hasFriendHelp?: boolean
   worksAtShop?: boolean
+  toolCostOverridesJson?: boolean
   notes?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -614,6 +642,7 @@ export type BuildBudgetSettingsSelectUpdateManyAndReturn<ExtArgs extends runtime
   userOwnsTools?: boolean
   hasFriendHelp?: boolean
   worksAtShop?: boolean
+  toolCostOverridesJson?: boolean
   notes?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -630,12 +659,13 @@ export type BuildBudgetSettingsSelectScalar = {
   userOwnsTools?: boolean
   hasFriendHelp?: boolean
   worksAtShop?: boolean
+  toolCostOverridesJson?: boolean
   notes?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type BuildBudgetSettingsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "buildId" | "includeLabor" | "includeTools" | "includeConsumables" | "conservativeMode" | "userOwnsTools" | "hasFriendHelp" | "worksAtShop" | "notes" | "createdAt" | "updatedAt", ExtArgs["result"]["buildBudgetSettings"]>
+export type BuildBudgetSettingsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "buildId" | "includeLabor" | "includeTools" | "includeConsumables" | "conservativeMode" | "userOwnsTools" | "hasFriendHelp" | "worksAtShop" | "toolCostOverridesJson" | "notes" | "createdAt" | "updatedAt", ExtArgs["result"]["buildBudgetSettings"]>
 export type BuildBudgetSettingsInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   build?: boolean | Prisma.BuildDefaultArgs<ExtArgs>
 }
@@ -661,6 +691,7 @@ export type $BuildBudgetSettingsPayload<ExtArgs extends runtime.Types.Extensions
     userOwnsTools: boolean
     hasFriendHelp: boolean
     worksAtShop: boolean
+    toolCostOverridesJson: string
     notes: string | null
     createdAt: Date
     updatedAt: Date
@@ -1097,6 +1128,7 @@ export interface BuildBudgetSettingsFieldRefs {
   readonly userOwnsTools: Prisma.FieldRef<"BuildBudgetSettings", 'Boolean'>
   readonly hasFriendHelp: Prisma.FieldRef<"BuildBudgetSettings", 'Boolean'>
   readonly worksAtShop: Prisma.FieldRef<"BuildBudgetSettings", 'Boolean'>
+  readonly toolCostOverridesJson: Prisma.FieldRef<"BuildBudgetSettings", 'String'>
   readonly notes: Prisma.FieldRef<"BuildBudgetSettings", 'String'>
   readonly createdAt: Prisma.FieldRef<"BuildBudgetSettings", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"BuildBudgetSettings", 'DateTime'>

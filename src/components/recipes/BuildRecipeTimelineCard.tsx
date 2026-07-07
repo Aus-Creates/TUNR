@@ -8,6 +8,7 @@ import {
   type ItemPlanningFindings,
 } from "@/components/planning/BuildItemPlanningFindings";
 import { PremiumButton } from "@/components/PremiumButton";
+import { ToolAwareDifficultyCard } from "@/components/tools/ToolAwareDifficultyCard";
 import { buildRecipeTemplates } from "@/data/buildRecipeTemplates";
 import {
   installDifficultyLabel,
@@ -20,6 +21,7 @@ import { formatCurrency } from "@/lib/utils/format";
 
 type TimelineStatus = "NEEDED" | "PLANNED" | "PURCHASED" | "INSTALLED" | "VERIFIED" | "SKIPPED";
 type TimelineType = "TASK" | "PART_CATEGORY" | "SERVICE" | "INSPECTION" | "TESTING" | "COSMETIC";
+type TimelineCardMode = "full" | "plan" | "tools" | "budget";
 
 interface TimelineItem {
   id: string;
@@ -105,12 +107,24 @@ function stageOrder(stageName: string) {
   return match ? Number(match[1]) : 99;
 }
 
-export function BuildRecipeTimelineCard({ buildId, selectedRecipeId }: { buildId?: string | null; selectedRecipeId?: string | null }) {
+export function BuildRecipeTimelineCard({
+  buildId,
+  selectedRecipeId,
+  mode = "full",
+  defaultExpanded,
+  ownedTools = [],
+}: {
+  buildId?: string | null;
+  selectedRecipeId?: string | null;
+  mode?: TimelineCardMode;
+  defaultExpanded?: boolean;
+  ownedTools?: string[];
+}) {
   const [items, setItems] = useState<TimelineItem[]>([]);
   const [planningFindings, setPlanningFindings] = useState<PlanningFindingsResponse | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [showEditor, setShowEditor] = useState(false);
+  const [showEditor, setShowEditor] = useState(defaultExpanded ?? mode !== "full");
   const [customTitle, setCustomTitle] = useState("");
   const [customStage, setCustomStage] = useState("");
   const [customCategory, setCustomCategory] = useState("");
@@ -165,6 +179,25 @@ export function BuildRecipeTimelineCard({ buildId, selectedRecipeId }: { buildId
   const plannedCount = items.filter((item) => item.status !== "SKIPPED").length;
   const currentStage = items.find((item) => !["INSTALLED", "VERIFIED", "SKIPPED"].includes(item.status))?.stageName ?? items[0]?.stageName ?? selectedRecipe?.stages[0]?.name ?? "No stage selected";
   const installOverview = useMemo(() => installDifficultyOverview(items), [items]);
+  const showInstallOverview = mode !== "budget";
+  const showToolInventory = mode === "full" || mode === "tools";
+  const showPlanningSummary = mode === "full" || mode === "plan";
+  const showPlanningFindings = mode === "full" || mode === "plan";
+  const showBudgetEditors = mode === "full" || mode === "budget";
+  const showInstallDetails = mode === "full" || mode === "plan" || mode === "tools";
+  const showCustomItem = mode === "full" || mode === "plan";
+  const titleByMode: Record<TimelineCardMode, string> = {
+    full: selectedRecipe?.name ?? "Start from scratch",
+    plan: "Recipe stages and build items",
+    tools: "Tools and install difficulty",
+    budget: "Item costs and budget inputs",
+  };
+  const descriptionByMode: Record<TimelineCardMode, string> = {
+    full: selectedRecipe ? selectedRecipe.description : "No recipe selected. Add custom timeline items after saving the build.",
+    plan: "Use generic stages and editable planning items. These are categories and tasks, not exact fitment proof.",
+    tools: "Review generic install difficulty changes for each saved item using the tool inventory above.",
+    budget: "Enter estimated or actual item costs so the Budget Reality card can calculate a better project range.",
+  };
 
   async function updateStatus(itemId: string, status: TimelineStatus) {
     if (!buildId) return;
@@ -218,9 +251,9 @@ export function BuildRecipeTimelineCard({ buildId, selectedRecipeId }: { buildId
       <div className="flex items-start justify-between gap-3">
         <div>
           <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#66717F]">Recipe</p>
-          <h2 className="mt-1 text-sm font-semibold text-[#F4F7FA]">{selectedRecipe?.name ?? "Start from scratch"}</h2>
+          <h2 className="mt-1 text-sm font-semibold text-[#F4F7FA]">{titleByMode[mode]}</h2>
           <p className="mt-1 text-xs leading-5 text-[#9BA8B5]">
-            {selectedRecipe ? selectedRecipe.description : "No recipe selected. Add custom timeline items after saving the build."}
+            {descriptionByMode[mode]}
           </p>
         </div>
         <Route className="h-5 w-5 text-[#35D3FF]" aria-hidden="true" />
@@ -241,7 +274,7 @@ export function BuildRecipeTimelineCard({ buildId, selectedRecipeId }: { buildId
         </div>
       </div>
 
-      <div className="mt-3 rounded-md border border-[#263241] bg-[#0B0F14] p-3">
+      {showInstallOverview ? <div className="mt-3 rounded-md border border-[#263241] bg-[#0B0F14] p-3">
         <div className="flex items-center justify-between gap-3">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#66717F]">Install Difficulty Overview</p>
@@ -267,9 +300,9 @@ export function BuildRecipeTimelineCard({ buildId, selectedRecipeId }: { buildId
             <p className="mt-1 text-lg font-semibold text-[#F4F7FA]">{installOverview.shopRecommended}</p>
           </div>
         </div>
-      </div>
+      </div> : null}
 
-      {buildId && planningFindings ? (
+      {buildId && planningFindings && showPlanningSummary ? (
         <div className="mt-3 rounded-md border border-[#263241] bg-[#0B0F14] p-3">
           <div className="flex items-start justify-between gap-3">
             <div>
@@ -314,7 +347,7 @@ export function BuildRecipeTimelineCard({ buildId, selectedRecipeId }: { buildId
       <div className="mt-4 flex flex-wrap gap-2">
         <PremiumButton type="button" variant="secondary" onClick={() => setShowEditor((value) => !value)}>
           <ClipboardList className="h-4 w-4" />
-          View/edit stages
+          {showEditor ? "Hide stages" : mode === "budget" ? "Edit item costs" : mode === "tools" ? "Review tool difficulty" : "View/edit stages"}
         </PremiumButton>
         {buildId ? (
           <button type="button" onClick={() => void loadItems()} className="inline-flex min-h-10 items-center justify-center rounded-md border border-[#263241] bg-[#0B0F14] px-3 text-sm font-semibold text-[#F4F7FA]">
@@ -357,7 +390,7 @@ export function BuildRecipeTimelineCard({ buildId, selectedRecipeId }: { buildId
                           ))}
                         </select>
                       </div>
-                      {buildId ? (
+                      {buildId && showPlanningFindings ? (
                         <BuildItemPlanningFindings
                           buildId={buildId}
                           findings={planningFindings?.items.find((candidate) => candidate.itemId === item.id)}
@@ -366,7 +399,7 @@ export function BuildRecipeTimelineCard({ buildId, selectedRecipeId }: { buildId
                           }}
                         />
                       ) : null}
-                      {buildId ? (
+                      {buildId && showBudgetEditors ? (
                         <BuildItemBudgetEditor
                           key={`${item.id}-${item.budget?.updatedAt ?? "new"}`}
                           buildId={buildId}
@@ -381,7 +414,7 @@ export function BuildRecipeTimelineCard({ buildId, selectedRecipeId }: { buildId
                           }}
                         />
                       ) : null}
-                      {item.installProfile ? (
+                      {item.installProfile && showInstallDetails ? (
                         <div className="mt-3 rounded-md border border-[#263241] bg-[#0B0F14] p-3">
                           <div className="flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between">
                             <div>
@@ -432,6 +465,7 @@ export function BuildRecipeTimelineCard({ buildId, selectedRecipeId }: { buildId
                               <p className="mt-1 leading-5 text-[#9BA8B5]">{item.installProfile.postInstallServices.slice(0, 3).join(", ") || "Inspect and test carefully."}</p>
                             </div>
                           </div>
+                          {showToolInventory ? <ToolAwareDifficultyCard installProfile={item.installProfile} ownedTools={ownedTools} /> : null}
                           <p className="mt-3 rounded-md border border-[#F4B740]/25 bg-[#2a2112]/70 p-2 text-xs leading-5 text-[#ffd77a]">
                             Generic estimate only. TUNR is not giving vehicle-specific repair instructions, confirming fitment, or guaranteeing install time.
                           </p>
@@ -449,7 +483,7 @@ export function BuildRecipeTimelineCard({ buildId, selectedRecipeId }: { buildId
             );
           })}
 
-          {buildId ? (
+          {buildId && showCustomItem ? (
             <div className="rounded-md border border-[#263241] bg-[#0B0F14] p-3">
               <h3 className="text-sm font-semibold text-[#F4F7FA]">Add custom item</h3>
               <div className="mt-3 grid gap-2 sm:grid-cols-[1fr_160px]">

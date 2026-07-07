@@ -1,8 +1,10 @@
 import { prisma } from "@/lib/db/client";
 import { parseDbJson, stringifyJson } from "@/lib/db/json";
+import { getEffectiveToolInventory, type ToolInventoryDto } from "@/lib/db/repositories/toolInventories.repository";
 import {
   calculateBudgetReality,
   defaultBudgetSettings,
+  normalizeToolCostOverrides,
   type BudgetCalculationResult,
   type BudgetCostStatus,
   type BudgetSettingsInput,
@@ -62,6 +64,7 @@ function mapSettings(record: {
   userOwnsTools: boolean;
   hasFriendHelp: boolean;
   worksAtShop: boolean;
+  toolCostOverridesJson: string;
   notes: string | null;
   createdAt: Date;
   updatedAt: Date;
@@ -76,9 +79,26 @@ function mapSettings(record: {
     userOwnsTools: record.userOwnsTools,
     hasFriendHelp: record.hasFriendHelp,
     worksAtShop: record.worksAtShop,
+    toolCostOverrides: normalizeToolCostOverrides(parseDbJson(record.toolCostOverridesJson, [])),
     notes: record.notes,
     createdAt: record.createdAt.toISOString(),
     updatedAt: record.updatedAt.toISOString(),
+  };
+}
+
+function settingsCreateData(buildId: string, input: Partial<BudgetSettingsInput> = {}) {
+  const settings = { ...defaultBudgetSettings, ...input };
+  return {
+    buildId,
+    includeLabor: settings.includeLabor,
+    includeTools: settings.includeTools,
+    includeConsumables: settings.includeConsumables,
+    conservativeMode: settings.conservativeMode,
+    userOwnsTools: settings.userOwnsTools,
+    hasFriendHelp: settings.hasFriendHelp,
+    worksAtShop: settings.worksAtShop,
+    toolCostOverridesJson: stringifyJson(normalizeToolCostOverrides(settings.toolCostOverrides)),
+    notes: settings.notes,
   };
 }
 
@@ -86,7 +106,7 @@ export async function ensureBuildBudgetSettings(buildId: string) {
   return prisma.buildBudgetSettings.upsert({
     where: { buildId },
     update: {},
-    create: { buildId, ...defaultBudgetSettings },
+    create: settingsCreateData(buildId),
   });
 }
 
@@ -150,9 +170,10 @@ export async function updateBuildBudgetSettings(buildId: string, input: Partial<
       ...(input.userOwnsTools !== undefined ? { userOwnsTools: input.userOwnsTools } : {}),
       ...(input.hasFriendHelp !== undefined ? { hasFriendHelp: input.hasFriendHelp } : {}),
       ...(input.worksAtShop !== undefined ? { worksAtShop: input.worksAtShop } : {}),
+      ...(input.toolCostOverrides !== undefined ? { toolCostOverridesJson: stringifyJson(normalizeToolCostOverrides(input.toolCostOverrides)) } : {}),
       ...(input.notes !== undefined ? { notes: input.notes } : {}),
     },
-    create: { buildId, ...defaultBudgetSettings, ...input },
+    create: settingsCreateData(buildId, input),
   });
   return mapSettings(record);
 }
@@ -176,6 +197,7 @@ async function calculateCurrentBudget(buildId: string) {
   if (!build?.budgetSettings) return null;
 
   const settings = mapSettings(build.budgetSettings);
+  const toolInventory = await getEffectiveToolInventory(buildId, build.ownerId);
   const calculation = calculateBudgetReality(
     build.timelineItems.map((item) => ({
       id: item.id,
@@ -199,6 +221,9 @@ async function calculateCurrentBudget(buildId: string) {
             difficulty: item.installPlan.installProfile.difficulty,
             estimatedHoursMin: item.installPlan.installProfile.estimatedHoursMin,
             estimatedHoursMax: item.installPlan.installProfile.estimatedHoursMax,
+            requiredTools: parseDbJson<string[]>(item.installPlan.installProfile.requiredToolsJson, []),
+            commonProblems: parseDbJson<string[]>(item.installPlan.installProfile.commonProblemsJson, []),
+            safetyNotes: parseDbJson<string[]>(item.installPlan.installProfile.safetyNotesJson, []),
             shopRecommended: item.installPlan.installProfile.shopRecommended,
             postInstallServices: parseDbJson<string[]>(item.installPlan.installProfile.postInstallServicesJson, []),
           }
@@ -206,6 +231,7 @@ async function calculateCurrentBudget(buildId: string) {
     })),
     build.buildGoal,
     settings,
+    toolInventory?.tools ?? [],
   );
   const unresolvedDependencies = await prisma.buildDependencyFinding.findMany({
     where: {
@@ -224,7 +250,7 @@ async function calculateCurrentBudget(buildId: string) {
       ),
     ];
   }
-  return { settings, calculation };
+  return { settings, calculation, toolInventory };
 }
 
 function mapEstimate(record: {
@@ -254,6 +280,13 @@ function mapEstimate(record: {
 }): BudgetEstimateDto {
   const extraCostMin = record.supportPartsMin + record.toolsMin + record.consumablesMin + record.laborMin + record.serviceMin + record.bufferMin;
   const extraCostMax = record.supportPartsMax + record.toolsMax + record.consumablesMax + record.laborMax + record.serviceMax + record.bufferMax;
+  const settingsSnapshot = {
+    ...defaultBudgetSettings,
+    ...parseDbJson<Partial<BudgetSettingsInput> & {
+      toolInventory?: ToolInventoryDto | null;
+      toolCostAssumptions?: BudgetCalculationResult["toolInventory"]["assumptions"];
+    }>(record.settingsSnapshotJson, defaultBudgetSettings),
+  };
   return {
     id: record.id,
     buildId: record.buildId,
@@ -277,8 +310,14 @@ function mapEstimate(record: {
     realisticTotalMax: record.realisticTotalMax,
     biggestCostDrivers: parseDbJson(record.biggestCostDriversJson, []),
     missingCosts: parseDbJson(record.missingCostsJson, []),
+    toolInventory: {
+      selectedTools: settingsSnapshot.toolInventory?.tools ?? [],
+      missingRequiredTools: [],
+      missingRecommendedTools: [],
+      assumptions: settingsSnapshot.toolCostAssumptions ?? [],
+    },
     breakdown: parseDbJson(record.breakdownJson, { byStage: [], byCategory: [], byStatus: [], byInstallChoice: [], items: [] }),
-    settings: parseDbJson(record.settingsSnapshotJson, defaultBudgetSettings),
+    settings: settingsSnapshot,
     createdAt: record.createdAt.toISOString(),
   };
 }
@@ -294,6 +333,7 @@ export async function getBuildBudgetReality(buildId: string) {
   return {
     settings: current.settings,
     calculation: current.calculation,
+    toolInventory: current.toolInventory,
     snapshots: snapshots.map(mapEstimate),
   };
 }
@@ -324,7 +364,11 @@ export async function createBudgetEstimateSnapshot(buildId: string) {
       biggestCostDriversJson: stringifyJson(result.biggestCostDrivers),
       missingCostsJson: stringifyJson(result.missingCosts),
       breakdownJson: stringifyJson(result.breakdown),
-      settingsSnapshotJson: stringifyJson(current.settings),
+      settingsSnapshotJson: stringifyJson({
+        ...current.settings,
+        toolInventory: current.toolInventory,
+        toolCostAssumptions: result.toolInventory.assumptions,
+      }),
     },
   });
   return mapEstimate(record);

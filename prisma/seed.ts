@@ -15,6 +15,7 @@ import { manuals } from "../src/data/mock/manuals";
 import { parts } from "../src/data/mock/parts";
 import { vehicles } from "../src/data/mock/vehicles";
 import { evaluateCompatibility } from "../src/lib/compatibilityEngine";
+import { seedHondaPilotResearch } from "../src/lib/hondaPilot/seedHondaPilotResearch";
 import { evaluateMaintenanceReadiness, type MaintenanceScanAnswers } from "../src/lib/maintenance/maintenanceScanner";
 import type { SavedBuildInput } from "../src/lib/db/repositories/builds.repository";
 import type { BuildRecipe, Manual } from "../src/types/domain";
@@ -245,7 +246,7 @@ async function main() {
   await prisma.user.update({
     where: { id: user.id },
     data: {
-      passwordHash: await hashPassword(process.env.DEMO_ADMIN_PASSWORD ?? "buildfit-demo-admin"),
+      passwordHash: await hashPassword(process.env.DEMO_ADMIN_PASSWORD ?? "tunr-demo-admin"),
       emailVerifiedAt: new Date(),
       role: "ADMIN",
     },
@@ -254,8 +255,9 @@ async function main() {
   await seedBuildRecipeTemplates();
   await seedInstallProfiles();
   await seedPlanningRules();
+  const hondaPilotSummary = await seedHondaPilotResearch();
   await seedDemoBuild(user.id);
-  console.log("Seeded TUNR demo user, catalog records, planning rules, and saved build.");
+  console.log("Seeded TUNR demo user, catalog records, planning rules, Honda Pilot research data, and saved build.", hondaPilotSummary);
 }
 
 main()

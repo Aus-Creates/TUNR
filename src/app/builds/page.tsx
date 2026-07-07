@@ -7,14 +7,14 @@ export default function BuildsPage() {
   return (
     <div className="space-y-6">
       <SectionHeader
-        eyebrow="User-owned saved plans"
-        title="Saved Builds"
-        description="Saved build plans persist per signed-in user with vehicle snapshots, part snapshots, warnings, required parts, build health, and share links."
+        eyebrow="Garage Home"
+        title="Your TUNR Garage"
+        description="Track saved builds, vehicle context, health checks, generic planning risks, tool gaps, budget reality, and share-ready reports."
       />
       <SavedBuildsClient />
       <div className="pt-4">
-        <h2 className="text-lg font-semibold text-[#F4F7FA]">Verified Recipe Examples</h2>
-        <p className="mt-1 text-sm text-[#9BA8B5]">Mock recipes remain separate from persisted user build plans.</p>
+        <h2 className="text-lg font-semibold text-[#F4F7FA]">Recipe Inspiration</h2>
+        <p className="mt-1 text-sm text-[#9BA8B5]">These examples are separate from your saved garage builds and remain generic planning references.</p>
       </div>
       <div className="space-y-4">
         {buildRecipes.map((recipe) => (

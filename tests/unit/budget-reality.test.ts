@@ -6,6 +6,7 @@ import { stringifyJson } from "@/lib/db/json";
 import { createBuild } from "@/lib/services/builds.service";
 import { getBudgetReality, saveBudgetSnapshot, updateBudgetSettings, updateItemBudget } from "@/lib/services/budgets.service";
 import { updateTimelineItem } from "@/lib/services/buildRecipes.service";
+import { saveToolInventoryForBuild } from "@/lib/services/toolInventories.service";
 
 let ownerId: string;
 const recipeId = "recipe-vitest-budget";
@@ -29,6 +30,9 @@ const brakeItem: BudgetCalculationItem = {
     difficulty: "MODERATE",
     estimatedHoursMin: 2,
     estimatedHoursMax: 5,
+    requiredTools: ["jack stands", "socket set", "torque wrench"],
+    commonProblems: ["seized hardware"],
+    safetyNotes: ["Brakes are safety-critical."],
     shopRecommended: false,
     postInstallServices: ["brake bed-in", "test drive carefully"],
   },
@@ -146,6 +150,94 @@ describe("Budget Reality Checker", () => {
     expect(result.realisticTotalMax).toBeGreaterThan(result.listedPartsTotal);
   });
 
+  it("uses entered tool inventory to reduce missing-tool buffers", () => {
+    const missingTools = calculateBudgetReality(
+      [{ ...brakeItem, installPlan: { userInstallChoice: "DIY" } }],
+      "Budget build",
+      defaultBudgetSettings,
+      [],
+    );
+    const hasTools = calculateBudgetReality(
+      [{ ...brakeItem, installPlan: { userInstallChoice: "DIY" } }],
+      "Budget build",
+      defaultBudgetSettings,
+      ["jack stands", "socket set", "torque wrench"],
+    );
+
+    expect(missingTools.toolsMax).toBeGreaterThan(0);
+    expect(hasTools.toolsMax).toBe(0);
+    expect(hasTools.toolInventory.missingRequiredTools).toHaveLength(0);
+  });
+
+  it("applies custom buy estimates for missing tool assumptions", () => {
+    const item = { ...brakeItem, installPlan: { userInstallChoice: "DIY" as const } };
+    const defaultEstimate = calculateBudgetReality([item], "Budget build", defaultBudgetSettings, []);
+    const customBuy = calculateBudgetReality(
+      [item],
+      "Budget build",
+      {
+        ...defaultBudgetSettings,
+        toolCostOverrides: [{
+          tool: "torque wrench",
+          strategy: "BUY",
+          costMin: 10,
+          costMax: 20,
+          notes: "Used local deal.",
+        }],
+      },
+      [],
+    );
+
+    const torqueAssumption = customBuy.toolInventory.assumptions.find((assumption) => assumption.tool === "torque wrench");
+    expect(torqueAssumption).toMatchObject({
+      strategy: "BUY",
+      min: 10,
+      max: 20,
+      source: "USER_OVERRIDE",
+    });
+    expect(customBuy.toolsMax).toBeLessThan(defaultEstimate.toolsMax);
+  });
+
+  it("uses rental defaults and zero-cost coverage assumptions for missing tools", () => {
+    const item = { ...brakeItem, installPlan: { userInstallChoice: "DIY" as const } };
+    const rentTorque = calculateBudgetReality(
+      [item],
+      "Budget build",
+      {
+        ...defaultBudgetSettings,
+        toolCostOverrides: [{
+          tool: "torque wrench",
+          strategy: "RENT",
+          costMin: null,
+          costMax: null,
+          notes: null,
+        }],
+      },
+      [],
+    );
+    const ownedTorque = calculateBudgetReality(
+      [item],
+      "Budget build",
+      {
+        ...defaultBudgetSettings,
+        toolCostOverrides: [{
+          tool: "torque wrench",
+          strategy: "OWNED",
+          costMin: null,
+          costMax: null,
+          notes: null,
+        }],
+      },
+      [],
+    );
+
+    const rentalAssumption = rentTorque.toolInventory.assumptions.find((assumption) => assumption.tool === "torque wrench");
+    const ownedAssumption = ownedTorque.toolInventory.assumptions.find((assumption) => assumption.tool === "torque wrench");
+    expect(rentalAssumption).toMatchObject({ strategy: "RENT", source: "USER_OVERRIDE" });
+    expect(rentalAssumption?.max).toBeLessThan(180);
+    expect(ownedAssumption).toMatchObject({ strategy: "OWNED", min: 0, max: 0, source: "USER_OVERRIDE" });
+  });
+
   it("reduces labor for DIY and respects labor exclusion", () => {
     const diy = calculateBudgetReality(
       [{ ...brakeItem, installPlan: { userInstallChoice: "DIY" } }],
@@ -194,5 +286,74 @@ describe("Budget Reality Checker", () => {
     const reloaded = await getBudgetReality(build.id, ownerId);
     expect(reloaded?.snapshots).toHaveLength(1);
     expect(reloaded?.calculation.realisticTotalMax).toBeGreaterThan(590);
+  });
+
+  it("persists tool cost assumptions in build budget settings", async () => {
+    const build = await createBuild({
+      name: `BudgetReality ${Date.now()} tool overrides`,
+      vehicleId: "veh-1967-c10",
+      vehicleSnapshot: vehicles[0],
+      buildGoal: "Budget build",
+      recipeTemplateId: recipeId,
+      selectedPartIds: [],
+    }, ownerId);
+    const item = build.timelineItems[0]!;
+    await updateTimelineItem(build.id, item.id, { userInstallChoice: "DIY" }, ownerId);
+
+    const updated = await updateBudgetSettings(build.id, {
+      toolCostOverrides: [{
+        tool: "torque wrench",
+        strategy: "BORROW",
+        costMin: 0,
+        costMax: 0,
+        notes: "Borrow from neighbor.",
+      }],
+    }, ownerId);
+
+    expect(updated?.settings.toolCostOverrides[0]).toMatchObject({
+      tool: "torque wrench",
+      strategy: "BORROW",
+      costMin: 0,
+      costMax: 0,
+      notes: "Borrow from neighbor.",
+    });
+    const reloaded = await getBudgetReality(build.id, ownerId);
+    expect(reloaded?.calculation.toolInventory.assumptions.find((assumption) => assumption.tool === "torque wrench")).toMatchObject({
+      strategy: "BORROW",
+      min: 0,
+      max: 0,
+      source: "USER_OVERRIDE",
+    });
+  });
+
+  it("persists build tool inventory and feeds Budget Reality missing-tool estimates", async () => {
+    const build = await createBuild({
+      name: `BudgetReality ${Date.now()} tools`,
+      vehicleId: "veh-1967-c10",
+      vehicleSnapshot: vehicles[0],
+      buildGoal: "Budget build",
+      recipeTemplateId: recipeId,
+      selectedPartIds: [],
+    }, ownerId);
+    const item = build.timelineItems[0]!;
+    await updateTimelineItem(build.id, item.id, { userInstallChoice: "DIY" }, ownerId);
+    await updateItemBudget(build.id, item.id, {
+      estimatedPartCost: 400,
+      costStatus: "ESTIMATED",
+    }, ownerId);
+
+    const withoutTools = await getBudgetReality(build.id, ownerId);
+    expect(withoutTools?.calculation.toolsMax).toBeGreaterThan(0);
+
+    const inventory = await saveToolInventoryForBuild(build.id, ownerId, {
+      tools: ["jack stands", "socket set", "torque wrench"],
+      saveAsDefault: true,
+    });
+    expect(inventory?.source).toBe("BUILD");
+
+    const withTools = await getBudgetReality(build.id, ownerId);
+    expect(withTools?.toolInventory?.tools).toContain("torque wrench");
+    expect(withTools?.calculation.toolsMax).toBe(0);
+    expect(withTools?.calculation.toolInventory.missingRequiredTools).toHaveLength(0);
   });
 });

@@ -8,6 +8,21 @@ import {
 import { prisma } from "@/lib/db/client";
 import { getBuild } from "@/lib/services/builds.service";
 
+export const toolCostStrategySchema = z.enum(["DEFAULT", "BUY", "RENT", "BORROW", "OWNED", "SHOP_HANDLED"]);
+
+export const toolCostOverrideSchema = z.object({
+  tool: z.string().trim().min(1).max(80),
+  strategy: toolCostStrategySchema,
+  costMin: z.number().int().min(0).max(50_000).nullable().optional(),
+  costMax: z.number().int().min(0).max(50_000).nullable().optional(),
+  notes: z.string().trim().max(500).nullable().optional(),
+}).transform((override) => ({
+  ...override,
+  costMin: override.costMin ?? null,
+  costMax: override.costMax ?? null,
+  notes: override.notes ?? null,
+}));
+
 export const budgetSettingsSchema = z.object({
   includeLabor: z.boolean().optional(),
   includeTools: z.boolean().optional(),
@@ -16,6 +31,7 @@ export const budgetSettingsSchema = z.object({
   userOwnsTools: z.boolean().optional(),
   hasFriendHelp: z.boolean().optional(),
   worksAtShop: z.boolean().optional(),
+  toolCostOverrides: z.array(toolCostOverrideSchema).max(80).optional(),
   notes: z.string().trim().max(1000).nullable().optional(),
 });
 
