@@ -575,10 +575,6 @@ export type EnumInstallDifficultyLabelFieldUpdateOperationsInput = {
   set?: $Enums.InstallDifficultyLabel
 }
 
-export type BoolFieldUpdateOperationsInput = {
-  set?: boolean
-}
-
 export type InstallProfileCreateNestedOneWithoutInstallPlansInput = {
   create?: Prisma.XOR<Prisma.InstallProfileCreateWithoutInstallPlansInput, Prisma.InstallProfileUncheckedCreateWithoutInstallPlansInput>
   connectOrCreate?: Prisma.InstallProfileCreateOrConnectWithoutInstallPlansInput

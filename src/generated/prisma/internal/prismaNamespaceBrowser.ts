@@ -55,6 +55,19 @@ export const ModelName = {
   AuthSession: 'AuthSession',
   MagicLinkToken: 'MagicLinkToken',
   Vehicle: 'Vehicle',
+  VehicleGenerationReference: 'VehicleGenerationReference',
+  VehicleYearReference: 'VehicleYearReference',
+  EngineReference: 'EngineReference',
+  TransmissionReference: 'TransmissionReference',
+  PartReference: 'PartReference',
+  EvidenceSourceReference: 'EvidenceSourceReference',
+  FitmentClaimReference: 'FitmentClaimReference',
+  RepairGuideReference: 'RepairGuideReference',
+  RepairStepSummaryReference: 'RepairStepSummaryReference',
+  TorqueSpecReference: 'TorqueSpecReference',
+  MaintenanceItemReference: 'MaintenanceItemReference',
+  KnownIssueReference: 'KnownIssueReference',
+  CompatibilityWarningReference: 'CompatibilityWarningReference',
   PartRecord: 'PartRecord',
   ManualRecord: 'ManualRecord',
   BuildRecipeRecord: 'BuildRecipeRecord',
@@ -70,6 +83,8 @@ export const ModelName = {
   InstallProfile: 'InstallProfile',
   BuildItemInstallPlan: 'BuildItemInstallPlan',
   BuildBudgetSettings: 'BuildBudgetSettings',
+  UserToolInventory: 'UserToolInventory',
+  BuildToolInventory: 'BuildToolInventory',
   BuildItemBudget: 'BuildItemBudget',
   BudgetEstimate: 'BudgetEstimate',
   DependencyRule: 'DependencyRule',
@@ -154,6 +169,240 @@ export const VehicleScalarFieldEnum = {
 } as const
 
 export type VehicleScalarFieldEnum = (typeof VehicleScalarFieldEnum)[keyof typeof VehicleScalarFieldEnum]
+
+
+export const VehicleGenerationReferenceScalarFieldEnum = {
+  id: 'id',
+  make: 'make',
+  model: 'model',
+  generation: 'generation',
+  startYear: 'startYear',
+  endYear: 'endYear',
+  bodyStyle: 'bodyStyle',
+  engineSummary: 'engineSummary',
+  transmissionSummary: 'transmissionSummary',
+  drivetrainSummary: 'drivetrainSummary',
+  notes: 'notes',
+  sourceUrlsJson: 'sourceUrlsJson',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type VehicleGenerationReferenceScalarFieldEnum = (typeof VehicleGenerationReferenceScalarFieldEnum)[keyof typeof VehicleGenerationReferenceScalarFieldEnum]
+
+
+export const VehicleYearReferenceScalarFieldEnum = {
+  id: 'id',
+  make: 'make',
+  model: 'model',
+  modelYear: 'modelYear',
+  exists: 'exists',
+  generationId: 'generationId',
+  bodyStyle: 'bodyStyle',
+  trimsJson: 'trimsJson',
+  drivetrainOptionsJson: 'drivetrainOptionsJson',
+  engineOptionsJson: 'engineOptionsJson',
+  transmissionOptionsJson: 'transmissionOptionsJson',
+  noModelReason: 'noModelReason',
+  notes: 'notes',
+  sourceUrlsJson: 'sourceUrlsJson',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type VehicleYearReferenceScalarFieldEnum = (typeof VehicleYearReferenceScalarFieldEnum)[keyof typeof VehicleYearReferenceScalarFieldEnum]
+
+
+export const EngineReferenceScalarFieldEnum = {
+  id: 'id',
+  make: 'make',
+  family: 'family',
+  code: 'code',
+  displacement: 'displacement',
+  architecture: 'architecture',
+  fuelSystem: 'fuelSystem',
+  horsepower: 'horsepower',
+  torque: 'torque',
+  modelYearsJson: 'modelYearsJson',
+  notes: 'notes',
+  sourceUrlsJson: 'sourceUrlsJson',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type EngineReferenceScalarFieldEnum = (typeof EngineReferenceScalarFieldEnum)[keyof typeof EngineReferenceScalarFieldEnum]
+
+
+export const TransmissionReferenceScalarFieldEnum = {
+  id: 'id',
+  make: 'make',
+  type: 'type',
+  speeds: 'speeds',
+  code: 'code',
+  modelYearsJson: 'modelYearsJson',
+  notes: 'notes',
+  sourceUrlsJson: 'sourceUrlsJson',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type TransmissionReferenceScalarFieldEnum = (typeof TransmissionReferenceScalarFieldEnum)[keyof typeof TransmissionReferenceScalarFieldEnum]
+
+
+export const PartReferenceScalarFieldEnum = {
+  id: 'id',
+  category: 'category',
+  name: 'name',
+  oemPartNumber: 'oemPartNumber',
+  aftermarketPartNumbersJson: 'aftermarketPartNumbersJson',
+  position: 'position',
+  notes: 'notes',
+  sourceUrlsJson: 'sourceUrlsJson',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PartReferenceScalarFieldEnum = (typeof PartReferenceScalarFieldEnum)[keyof typeof PartReferenceScalarFieldEnum]
+
+
+export const EvidenceSourceReferenceScalarFieldEnum = {
+  id: 'id',
+  url: 'url',
+  evidenceType: 'evidenceType',
+  publisher: 'publisher',
+  retrievedAt: 'retrievedAt',
+  licensePosture: 'licensePosture',
+  notes: 'notes',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type EvidenceSourceReferenceScalarFieldEnum = (typeof EvidenceSourceReferenceScalarFieldEnum)[keyof typeof EvidenceSourceReferenceScalarFieldEnum]
+
+
+export const FitmentClaimReferenceScalarFieldEnum = {
+  id: 'id',
+  sourceVehicle: 'sourceVehicle',
+  compatibleVehicleOrYearRange: 'compatibleVehicleOrYearRange',
+  partId: 'partId',
+  partCategory: 'partCategory',
+  partName: 'partName',
+  oemPartNumber: 'oemPartNumber',
+  aftermarketPartNumbersJson: 'aftermarketPartNumbersJson',
+  fitmentNotes: 'fitmentNotes',
+  exclusions: 'exclusions',
+  confidenceLevel: 'confidenceLevel',
+  evidenceSourceUrl: 'evidenceSourceUrl',
+  evidenceType: 'evidenceType',
+  requiresVinCheck: 'requiresVinCheck',
+  requiresTrimCheck: 'requiresTrimCheck',
+  requiresDrivetrainCheck: 'requiresDrivetrainCheck',
+  requiresTransmissionCheck: 'requiresTransmissionCheck',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type FitmentClaimReferenceScalarFieldEnum = (typeof FitmentClaimReferenceScalarFieldEnum)[keyof typeof FitmentClaimReferenceScalarFieldEnum]
+
+
+export const RepairGuideReferenceScalarFieldEnum = {
+  id: 'id',
+  affectedYears: 'affectedYears',
+  jobName: 'jobName',
+  summary: 'summary',
+  symptomsJson: 'symptomsJson',
+  requiredPartsJson: 'requiredPartsJson',
+  requiredToolsJson: 'requiredToolsJson',
+  torqueSpecsJson: 'torqueSpecsJson',
+  fluidTypeCapacity: 'fluidTypeCapacity',
+  estimatedDifficulty: 'estimatedDifficulty',
+  estimatedLaborTime: 'estimatedLaborTime',
+  notesForTunr: 'notesForTunr',
+  sourceUrlsJson: 'sourceUrlsJson',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type RepairGuideReferenceScalarFieldEnum = (typeof RepairGuideReferenceScalarFieldEnum)[keyof typeof RepairGuideReferenceScalarFieldEnum]
+
+
+export const RepairStepSummaryReferenceScalarFieldEnum = {
+  id: 'id',
+  repairGuideId: 'repairGuideId',
+  sequence: 'sequence',
+  summaryOnly: 'summaryOnly',
+  sourceUrl: 'sourceUrl',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type RepairStepSummaryReferenceScalarFieldEnum = (typeof RepairStepSummaryReferenceScalarFieldEnum)[keyof typeof RepairStepSummaryReferenceScalarFieldEnum]
+
+
+export const TorqueSpecReferenceScalarFieldEnum = {
+  id: 'id',
+  repairGuideId: 'repairGuideId',
+  component: 'component',
+  specValue: 'specValue',
+  unit: 'unit',
+  condition: 'condition',
+  sourceUrl: 'sourceUrl',
+  licenseStatus: 'licenseStatus',
+  notes: 'notes',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type TorqueSpecReferenceScalarFieldEnum = (typeof TorqueSpecReferenceScalarFieldEnum)[keyof typeof TorqueSpecReferenceScalarFieldEnum]
+
+
+export const MaintenanceItemReferenceScalarFieldEnum = {
+  id: 'id',
+  affectedYears: 'affectedYears',
+  code: 'code',
+  title: 'title',
+  intervalLogic: 'intervalLogic',
+  affectedVehicleQuery: 'affectedVehicleQuery',
+  sourceUrl: 'sourceUrl',
+  notes: 'notes',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type MaintenanceItemReferenceScalarFieldEnum = (typeof MaintenanceItemReferenceScalarFieldEnum)[keyof typeof MaintenanceItemReferenceScalarFieldEnum]
+
+
+export const KnownIssueReferenceScalarFieldEnum = {
+  id: 'id',
+  modelYearRange: 'modelYearRange',
+  issue: 'issue',
+  affectedSystem: 'affectedSystem',
+  symptomsJson: 'symptomsJson',
+  severity: 'severity',
+  relatedPartsJson: 'relatedPartsJson',
+  sourceUrlsJson: 'sourceUrlsJson',
+  warningText: 'warningText',
+  requiresVinCheck: 'requiresVinCheck',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type KnownIssueReferenceScalarFieldEnum = (typeof KnownIssueReferenceScalarFieldEnum)[keyof typeof KnownIssueReferenceScalarFieldEnum]
+
+
+export const CompatibilityWarningReferenceScalarFieldEnum = {
+  id: 'id',
+  vehicleQuery: 'vehicleQuery',
+  warningText: 'warningText',
+  triggerCondition: 'triggerCondition',
+  severity: 'severity',
+  sourceUrlsJson: 'sourceUrlsJson',
+  requiresVinCheck: 'requiresVinCheck',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type CompatibilityWarningReferenceScalarFieldEnum = (typeof CompatibilityWarningReferenceScalarFieldEnum)[keyof typeof CompatibilityWarningReferenceScalarFieldEnum]
 
 
 export const PartRecordScalarFieldEnum = {
@@ -394,12 +643,36 @@ export const BuildBudgetSettingsScalarFieldEnum = {
   userOwnsTools: 'userOwnsTools',
   hasFriendHelp: 'hasFriendHelp',
   worksAtShop: 'worksAtShop',
+  toolCostOverridesJson: 'toolCostOverridesJson',
   notes: 'notes',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
 
 export type BuildBudgetSettingsScalarFieldEnum = (typeof BuildBudgetSettingsScalarFieldEnum)[keyof typeof BuildBudgetSettingsScalarFieldEnum]
+
+
+export const UserToolInventoryScalarFieldEnum = {
+  id: 'id',
+  ownerId: 'ownerId',
+  toolsJson: 'toolsJson',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type UserToolInventoryScalarFieldEnum = (typeof UserToolInventoryScalarFieldEnum)[keyof typeof UserToolInventoryScalarFieldEnum]
+
+
+export const BuildToolInventoryScalarFieldEnum = {
+  id: 'id',
+  buildId: 'buildId',
+  ownerId: 'ownerId',
+  toolsJson: 'toolsJson',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type BuildToolInventoryScalarFieldEnum = (typeof BuildToolInventoryScalarFieldEnum)[keyof typeof BuildToolInventoryScalarFieldEnum]
 
 
 export const BuildItemBudgetScalarFieldEnum = {

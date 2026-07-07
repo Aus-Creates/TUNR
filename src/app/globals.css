@@ -3,6 +3,10 @@
 :root {
   --background: #0b0f14;
   --foreground: #f4f7fa;
+  --tunr-tech-blue: #1a427f;
+  --tunr-gradient-start: #246b81;
+  --tunr-gradient-end: #51b655;
+  --tunr-dark-steel: #1e3150;
 }
 
 @theme inline {
@@ -23,7 +27,7 @@ body {
 }
 
 ::selection {
-  background: rgba(47, 140, 255, 0.38);
+  background: rgba(36, 107, 129, 0.5);
   color: #f4f7fa;
 }
 

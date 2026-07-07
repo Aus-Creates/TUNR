@@ -320,6 +320,8 @@ model User {
   submittedReviews      AdminReviewItem[] @relation("ReviewSubmittedBy")
   reviewedItems         AdminReviewItem[] @relation("ReviewReviewedBy")
   auditLogs             AuditLog[]
+  toolInventory         UserToolInventory?
+  buildToolInventories  BuildToolInventory[]
 }
 
 model AuthSession {
@@ -351,6 +353,218 @@ model Vehicle {
   updatedAt    DateTime @updatedAt
 
   @@map("VehicleRecord")
+}
+
+model VehicleGenerationReference {
+  id                  String                 @id
+  make                String
+  model               String
+  generation          String
+  startYear           Int
+  endYear             Int
+  bodyStyle           String?
+  engineSummary       String?
+  transmissionSummary String?
+  drivetrainSummary   String?
+  notes               String?
+  sourceUrlsJson      String
+  createdAt           DateTime               @default(now())
+  updatedAt           DateTime               @updatedAt
+  vehicleYears        VehicleYearReference[]
+
+  @@index([make, model, startYear, endYear])
+}
+
+model VehicleYearReference {
+  id                      String                      @id
+  make                    String
+  model                   String
+  modelYear               Int
+  exists                  Boolean
+  generationId            String?
+  generation              VehicleGenerationReference? @relation(fields: [generationId], references: [id], onDelete: SetNull)
+  bodyStyle               String?
+  trimsJson               String?
+  drivetrainOptionsJson   String?
+  engineOptionsJson       String?
+  transmissionOptionsJson String?
+  noModelReason           String?
+  notes                   String?
+  sourceUrlsJson          String
+  createdAt               DateTime                    @default(now())
+  updatedAt               DateTime                    @updatedAt
+
+  @@unique([make, model, modelYear])
+  @@index([make, model, exists])
+}
+
+model EngineReference {
+  id             String   @id
+  make           String
+  family         String
+  code           String?
+  displacement   String?
+  architecture   String?
+  fuelSystem     String?
+  horsepower     String?
+  torque         String?
+  modelYearsJson String
+  notes          String?
+  sourceUrlsJson String
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+}
+
+model TransmissionReference {
+  id             String   @id
+  make           String
+  type           String
+  speeds         Int?
+  code           String?
+  modelYearsJson String
+  notes          String?
+  sourceUrlsJson String
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+}
+
+model PartReference {
+  id                         String                    @id
+  category                   String
+  name                       String
+  oemPartNumber              String?
+  aftermarketPartNumbersJson String
+  position                   String?
+  notes                      String?
+  sourceUrlsJson             String
+  createdAt                  DateTime                  @default(now())
+  updatedAt                  DateTime                  @updatedAt
+  fitmentClaims              FitmentClaimReference[]
+}
+
+model EvidenceSourceReference {
+  id             String   @id
+  url            String
+  evidenceType   String
+  publisher      String?
+  retrievedAt    DateTime?
+  licensePosture String
+  notes          String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+}
+
+model FitmentClaimReference {
+  id                           String          @id
+  sourceVehicle                String
+  compatibleVehicleOrYearRange String
+  partId                       String?
+  part                         PartReference?  @relation(fields: [partId], references: [id], onDelete: SetNull)
+  partCategory                 String
+  partName                     String
+  oemPartNumber                String?
+  aftermarketPartNumbersJson   String
+  fitmentNotes                 String
+  exclusions                   String?
+  confidenceLevel              ConfidenceLevel
+  evidenceSourceUrl            String
+  evidenceType                 String
+  requiresVinCheck             Boolean         @default(true)
+  requiresTrimCheck            Boolean         @default(true)
+  requiresDrivetrainCheck      Boolean         @default(true)
+  requiresTransmissionCheck    Boolean         @default(false)
+  createdAt                    DateTime        @default(now())
+  updatedAt                    DateTime        @updatedAt
+
+  @@index([partCategory, confidenceLevel])
+}
+
+model RepairGuideReference {
+  id                 String                       @id
+  affectedYears      String
+  jobName            String
+  summary            String
+  symptomsJson       String
+  requiredPartsJson  String
+  requiredToolsJson  String
+  torqueSpecsJson    String?
+  fluidTypeCapacity  String?
+  estimatedDifficulty String
+  estimatedLaborTime String?
+  notesForTunr       String
+  sourceUrlsJson     String
+  createdAt          DateTime                     @default(now())
+  updatedAt          DateTime                     @updatedAt
+  stepSummaries      RepairStepSummaryReference[]
+  torqueSpecs        TorqueSpecReference[]
+}
+
+model RepairStepSummaryReference {
+  id            String               @id
+  repairGuideId String
+  repairGuide   RepairGuideReference @relation(fields: [repairGuideId], references: [id], onDelete: Cascade)
+  sequence      Int
+  summaryOnly   String
+  sourceUrl     String?
+  createdAt     DateTime             @default(now())
+  updatedAt     DateTime             @updatedAt
+
+  @@unique([repairGuideId, sequence])
+}
+
+model TorqueSpecReference {
+  id            String                @id
+  repairGuideId String?
+  repairGuide   RepairGuideReference? @relation(fields: [repairGuideId], references: [id], onDelete: SetNull)
+  component     String
+  specValue     String?
+  unit          String?
+  condition     String?
+  sourceUrl     String?
+  licenseStatus String
+  notes         String?
+  createdAt     DateTime              @default(now())
+  updatedAt     DateTime              @updatedAt
+}
+
+model MaintenanceItemReference {
+  id                   String   @id
+  affectedYears        String
+  code                 String?
+  title                String
+  intervalLogic        String
+  affectedVehicleQuery String
+  sourceUrl            String?
+  notes                String?
+  createdAt            DateTime @default(now())
+  updatedAt            DateTime @updatedAt
+}
+
+model KnownIssueReference {
+  id                 String   @id
+  modelYearRange     String
+  issue              String
+  affectedSystem     String
+  symptomsJson       String
+  severity           String
+  relatedPartsJson   String
+  sourceUrlsJson     String
+  warningText        String
+  requiresVinCheck   Boolean  @default(true)
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+}
+
+model CompatibilityWarningReference {
+  id               String   @id
+  vehicleQuery     String
+  warningText      String
+  triggerCondition String
+  severity         String
+  sourceUrlsJson   String
+  requiresVinCheck Boolean  @default(false)
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
 }
 
 model PartRecord {
@@ -411,6 +625,7 @@ model Build {
   budgetSettings           BuildBudgetSettings?
   budgetEstimates          BudgetEstimate[]
   itemBudgets              BuildItemBudget[]
+  toolInventory            BuildToolInventory?
   dependencyFindings       BuildDependencyFinding[]
   planningWarnings         BuildPlanningWarning[]
   adminReviewItems         AdminReviewItem[]
@@ -606,9 +821,32 @@ model BuildBudgetSettings {
   userOwnsTools      Boolean  @default(false)
   hasFriendHelp      Boolean  @default(false)
   worksAtShop        Boolean  @default(false)
+  toolCostOverridesJson String @default("[]")
   notes              String?
   createdAt          DateTime @default(now())
   updatedAt          DateTime @updatedAt
+}
+
+model UserToolInventory {
+  id        String   @id @default(cuid())
+  ownerId   String   @unique
+  owner     User     @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  toolsJson String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model BuildToolInventory {
+  id        String   @id @default(cuid())
+  buildId   String   @unique
+  build     Build    @relation(fields: [buildId], references: [id], onDelete: Cascade)
+  ownerId   String
+  owner     User     @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  toolsJson String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([ownerId])
 }
 
 model BuildItemBudget {

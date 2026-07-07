@@ -1,8 +1,19 @@
 "use client";
 
-import { Calculator, ChevronDown, ChevronUp, History, Save } from "lucide-react";
+import { Calculator, ChevronDown, ChevronUp, History, Save, SlidersHorizontal, Trash2 } from "lucide-react";
 import { useCallback, useEffect, useMemo, useState } from "react";
+import { normalizeToolName } from "@/lib/toolAwareDifficulty";
 import { formatCurrency } from "@/lib/utils/format";
+
+type ToolCostStrategy = "DEFAULT" | "BUY" | "RENT" | "BORROW" | "OWNED" | "SHOP_HANDLED";
+
+interface ToolCostOverride {
+  tool: string;
+  strategy: ToolCostStrategy;
+  costMin: number | null;
+  costMax: number | null;
+  notes: string | null;
+}
 
 interface BudgetSettings {
   includeLabor: boolean;
@@ -12,10 +23,11 @@ interface BudgetSettings {
   userOwnsTools: boolean;
   hasFriendHelp: boolean;
   worksAtShop: boolean;
+  toolCostOverrides: ToolCostOverride[];
   notes: string | null;
 }
 
-type BooleanSettingKey = Exclude<keyof BudgetSettings, "notes">;
+type BooleanSettingKey = Exclude<keyof BudgetSettings, "notes" | "toolCostOverrides">;
 
 interface BreakdownRow {
   label: string;
@@ -46,6 +58,18 @@ interface BudgetCalculation {
   realisticTotalMax: number;
   biggestCostDrivers: Array<{ label: string; min: number; max: number }>;
   missingCosts: string[];
+  toolInventory: {
+    selectedTools: string[];
+    missingRequiredTools: string[];
+    missingRecommendedTools: string[];
+    assumptions: Array<{
+      tool: string;
+      strategy: ToolCostStrategy;
+      min: number;
+      max: number;
+      source: "DEFAULT" | "USER_OVERRIDE";
+    }>;
+  };
   breakdown: {
     byStage: BreakdownRow[];
     byCategory: BreakdownRow[];
@@ -62,6 +86,11 @@ interface BudgetSnapshot extends BudgetCalculation {
 interface BudgetResponse {
   settings: BudgetSettings;
   calculation: BudgetCalculation;
+  toolInventory?: {
+    tools: string[];
+    source: "BUILD" | "USER_DEFAULT" | "EMPTY";
+    updatedAt: string | null;
+  } | null;
   snapshots: BudgetSnapshot[];
 }
 
@@ -69,13 +98,45 @@ type BreakdownMode = "stage" | "category" | "status" | "install";
 
 const settingOptions: Array<{ key: BooleanSettingKey; label: string; description: string }> = [
   { key: "includeLabor", label: "Include labor", description: "Estimate shop/help labor from Install Realism hours." },
-  { key: "includeTools", label: "Include tools", description: "Add generic tool purchase ranges for DIY work." },
+  { key: "includeTools", label: "Include tools", description: "Estimate missing tool rental or purchase buffers from your saved tool inventory." },
   { key: "includeConsumables", label: "Include consumables", description: "Include fluids, hardware, cleaners, and small supplies." },
   { key: "conservativeMode", label: "Conservative estimate", description: "Use wider buffers for surprises and incomplete plans." },
-  { key: "userOwnsTools", label: "I already own tools", description: "Remove generic tool purchase estimates." },
+  { key: "userOwnsTools", label: "I already own tools", description: "Override and remove missing-tool estimates." },
   { key: "hasFriendHelp", label: "I have help", description: "Reduce generic paid-help assumptions." },
   { key: "worksAtShop", label: "I work at a shop", description: "Reduce tool and labor assumptions." },
 ];
+
+const toolStrategyLabels: Record<ToolCostStrategy, string> = {
+  DEFAULT: "Use TUNR estimate",
+  BUY: "Buy",
+  RENT: "Rent",
+  BORROW: "Borrow",
+  OWNED: "Already own",
+  SHOP_HANDLED: "Shop handles it",
+};
+
+const toolStrategyDescriptions: Record<ToolCostStrategy, string> = {
+  DEFAULT: "Use the generic planning range for this missing tool.",
+  BUY: "Budget as a purchase unless you enter a custom range.",
+  RENT: "Budget as a rental unless you enter a custom range.",
+  BORROW: "Treat as no direct purchase cost.",
+  OWNED: "Override this tool as already covered.",
+  SHOP_HANDLED: "Remove DIY tool cost because the shop is expected to handle it.",
+};
+
+function normalizeSettings(settings: BudgetSettings): BudgetSettings {
+  return {
+    ...settings,
+    toolCostOverrides: settings.toolCostOverrides ?? [],
+  };
+}
+
+function parseMoneyInput(value: string) {
+  if (!value.trim()) return null;
+  const parsed = Number(value);
+  if (!Number.isFinite(parsed)) return null;
+  return Math.max(0, Math.round(parsed));
+}
 
 export function BudgetRealityCard({ buildId }: { buildId?: string | null }) {
   const [data, setData] = useState<BudgetResponse | null>(null);
@@ -84,6 +145,7 @@ export function BudgetRealityCard({ buildId }: { buildId?: string | null }) {
   const [saveState, setSaveState] = useState<"idle" | "saving" | "saved" | "error">("idle");
   const [error, setError] = useState<string | null>(null);
   const [showDetails, setShowDetails] = useState(false);
+  const [showToolCostAssumptions, setShowToolCostAssumptions] = useState(false);
   const [breakdownMode, setBreakdownMode] = useState<BreakdownMode>("stage");
 
   const loadBudget = useCallback(async () => {
@@ -95,7 +157,7 @@ export function BudgetRealityCard({ buildId }: { buildId?: string | null }) {
       const payload = await response.json();
       if (!response.ok) throw new Error(payload.error || "Budget estimate could not be loaded.");
       setData(payload.budget);
-      setSettings(payload.budget.settings);
+      setSettings(normalizeSettings(payload.budget.settings));
     } catch (loadError) {
       setError(loadError instanceof Error ? loadError.message : "Budget estimate could not be loaded.");
     } finally {
@@ -125,7 +187,7 @@ export function BudgetRealityCard({ buildId }: { buildId?: string | null }) {
       const payload = await response.json();
       if (!response.ok) throw new Error(payload.error || "Settings update failed.");
       setData(payload.budget);
-      setSettings(payload.budget.settings);
+      setSettings(normalizeSettings(payload.budget.settings));
       setSaveState("saved");
     } catch {
       setSaveState("error");
@@ -153,6 +215,58 @@ export function BudgetRealityCard({ buildId }: { buildId?: string | null }) {
     return data.calculation.breakdown.byStage;
   }, [breakdownMode, data]);
 
+  const toolCostRows = useMemo(() => {
+    const rows = new Map<string, string>();
+    for (const tool of data?.calculation.toolInventory.missingRequiredTools ?? []) rows.set(normalizeToolName(tool), tool);
+    for (const tool of data?.calculation.toolInventory.missingRecommendedTools ?? []) rows.set(normalizeToolName(tool), tool);
+    for (const override of settings?.toolCostOverrides ?? []) rows.set(normalizeToolName(override.tool), override.tool);
+    return [...rows.entries()]
+      .filter(([key]) => Boolean(key))
+      .map(([, tool]) => tool)
+      .sort((a, b) => a.localeCompare(b));
+  }, [data, settings]);
+
+  function appliedToolAssumption(tool: string) {
+    const key = normalizeToolName(tool);
+    return data?.calculation.toolInventory.assumptions.find((assumption) => normalizeToolName(assumption.tool) === key) ?? null;
+  }
+
+  function toolOverride(tool: string) {
+    const key = normalizeToolName(tool);
+    return settings?.toolCostOverrides.find((override) => normalizeToolName(override.tool) === key) ?? null;
+  }
+
+  function updateToolOverride(tool: string, patch: Partial<ToolCostOverride>) {
+    setSettings((current) => {
+      if (!current) return current;
+      const key = normalizeToolName(tool);
+      const existing = current.toolCostOverrides.find((override) => normalizeToolName(override.tool) === key);
+      const nextOverride: ToolCostOverride = {
+        tool: existing?.tool ?? tool,
+        strategy: existing?.strategy ?? "DEFAULT",
+        costMin: existing?.costMin ?? null,
+        costMax: existing?.costMax ?? null,
+        notes: existing?.notes ?? null,
+        ...patch,
+      };
+      const nextOverrides = current.toolCostOverrides.filter((override) => normalizeToolName(override.tool) !== key);
+      if (nextOverride.strategy !== "DEFAULT" || nextOverride.costMin !== null || nextOverride.costMax !== null || nextOverride.notes) {
+        nextOverrides.push(nextOverride);
+      }
+      return { ...current, toolCostOverrides: nextOverrides };
+    });
+    setSaveState("idle");
+  }
+
+  function removeToolOverride(tool: string) {
+    const key = normalizeToolName(tool);
+    setSettings((current) => current ? {
+      ...current,
+      toolCostOverrides: current.toolCostOverrides.filter((override) => normalizeToolName(override.tool) !== key),
+    } : current);
+    setSaveState("idle");
+  }
+
   if (!buildId) {
     return (
       <section className="rounded-lg border border-[#263241] bg-[#111821] p-4">
@@ -164,6 +278,11 @@ export function BudgetRealityCard({ buildId }: { buildId?: string | null }) {
   }
 
   const calculation = data?.calculation;
+  const toolSourceCopy = {
+    BUILD: "this build",
+    USER_DEFAULT: "your default tool list",
+    EMPTY: "no saved tool list",
+  } as const;
 
   return (
     <section className="rounded-lg border border-[#263241] bg-[#111821] p-4">
@@ -233,6 +352,127 @@ export function BudgetRealityCard({ buildId }: { buildId?: string | null }) {
                   ))}
                 </div>
                 <p className="mt-3 text-xs text-[#9BA8B5]">Maintenance-first listed items: {formatCurrency(calculation.maintenanceFirstTotal)}</p>
+                <div className="mt-3 rounded-md border border-[#263241] bg-[#0B0F14] p-3 text-xs leading-5 text-[#9BA8B5]">
+                  <p className="font-semibold text-[#F4F7FA]">Tool inventory used</p>
+                  <p className="mt-1">
+                    {calculation.toolInventory.selectedTools.length} selected tool{calculation.toolInventory.selectedTools.length === 1 ? "" : "s"} from {data.toolInventory ? toolSourceCopy[data.toolInventory.source] : "saved inventory"}.
+                  </p>
+                  {calculation.toolInventory.missingRequiredTools.length ? (
+                    <p className="mt-1 text-[#ffd77a]">
+                      Missing tools budgeted: {calculation.toolInventory.missingRequiredTools.slice(0, 5).join(", ")}.
+                    </p>
+                  ) : (
+                    <p className="mt-1 text-[#a7f3c8]">No generic required tools are missing from the saved inventory.</p>
+                  )}
+                </div>
+              </div>
+
+              <div className="rounded-md border border-[#263241] bg-[#0B0F14] p-3">
+                <button
+                  type="button"
+                  onClick={() => setShowToolCostAssumptions((value) => !value)}
+                  className="flex w-full items-start justify-between gap-3 text-left"
+                >
+                  <span>
+                    <span className="flex items-center gap-2 text-sm font-semibold text-[#F4F7FA]">
+                      <SlidersHorizontal className="h-4 w-4 text-[#35D3FF]" aria-hidden="true" />
+                      Tool Cost Assumptions
+                    </span>
+                    <span className="mt-1 block text-xs leading-5 text-[#9BA8B5]">
+                      Override rental, purchase, borrow, or shop-handled assumptions for missing tools. This changes planning buffers only.
+                    </span>
+                  </span>
+                  {showToolCostAssumptions ? <ChevronUp className="h-4 w-4 text-[#9BA8B5]" /> : <ChevronDown className="h-4 w-4 text-[#9BA8B5]" />}
+                </button>
+
+                {showToolCostAssumptions ? (
+                  <div className="mt-4 space-y-3">
+                    {toolCostRows.length === 0 ? (
+                      <p className="rounded-md border border-[#263241] bg-[#111821] p-3 text-xs leading-5 text-[#9BA8B5]">
+                        No missing tool costs to adjust right now. Add planned items, choose DIY/help/not-sure install choices, or update your tool inventory.
+                      </p>
+                    ) : null}
+
+                    {toolCostRows.map((tool) => {
+                      const override = toolOverride(tool);
+                      const applied = appliedToolAssumption(tool);
+                      const strategy = override?.strategy ?? "DEFAULT";
+                      return (
+                        <div key={normalizeToolName(tool)} className="rounded-md border border-[#263241] bg-[#111821] p-3">
+                          <div className="flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between">
+                            <div>
+                              <p className="text-sm font-semibold text-[#F4F7FA]">{tool}</p>
+                              <p className="mt-1 text-xs leading-5 text-[#9BA8B5]">
+                                Current budgeted range: {formatCurrency(applied?.min ?? 0)}-{formatCurrency(applied?.max ?? 0)}
+                                {applied?.source === "USER_OVERRIDE" ? " from your override." : " from TUNR's generic estimate."}
+                              </p>
+                            </div>
+                            <button
+                              type="button"
+                              onClick={() => removeToolOverride(tool)}
+                              className="inline-flex min-h-9 w-fit items-center justify-center gap-2 rounded-md border border-[#263241] bg-[#0B0F14] px-3 text-xs font-semibold text-[#9BA8B5] hover:text-[#FF4D4F]"
+                            >
+                              <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
+                              Reset
+                            </button>
+                          </div>
+
+                          <div className="mt-3 grid gap-2 md:grid-cols-[1.2fr_1fr_1fr]">
+                            <label className="block">
+                              <span className="mb-1 block text-xs font-medium text-[#9BA8B5]">Assumption</span>
+                              <select
+                                value={strategy}
+                                onChange={(event) => updateToolOverride(tool, { strategy: event.target.value as ToolCostStrategy })}
+                                className="h-10 w-full rounded-md border border-[#263241] bg-[#0B0F14] px-3 text-sm text-[#F4F7FA]"
+                              >
+                                {Object.entries(toolStrategyLabels).map(([value, label]) => (
+                                  <option key={value} value={value}>{label}</option>
+                                ))}
+                              </select>
+                            </label>
+                            <label className="block">
+                              <span className="mb-1 block text-xs font-medium text-[#9BA8B5]">Low override</span>
+                              <input
+                                type="number"
+                                min={0}
+                                value={override?.costMin ?? ""}
+                                onChange={(event) => updateToolOverride(tool, { costMin: parseMoneyInput(event.target.value) })}
+                                placeholder="Auto"
+                                className="h-10 w-full rounded-md border border-[#263241] bg-[#0B0F14] px-3 text-sm text-[#F4F7FA] placeholder:text-[#66717F]"
+                              />
+                            </label>
+                            <label className="block">
+                              <span className="mb-1 block text-xs font-medium text-[#9BA8B5]">High override</span>
+                              <input
+                                type="number"
+                                min={0}
+                                value={override?.costMax ?? ""}
+                                onChange={(event) => updateToolOverride(tool, { costMax: parseMoneyInput(event.target.value) })}
+                                placeholder="Auto"
+                                className="h-10 w-full rounded-md border border-[#263241] bg-[#0B0F14] px-3 text-sm text-[#F4F7FA] placeholder:text-[#66717F]"
+                              />
+                            </label>
+                          </div>
+
+                          <label className="mt-2 block">
+                            <span className="mb-1 block text-xs font-medium text-[#9BA8B5]">Notes</span>
+                            <input
+                              value={override?.notes ?? ""}
+                              onChange={(event) => updateToolOverride(tool, { notes: event.target.value || null })}
+                              placeholder="Example: borrow from neighbor, rent for one weekend, already in shared garage"
+                              className="h-10 w-full rounded-md border border-[#263241] bg-[#0B0F14] px-3 text-sm text-[#F4F7FA] placeholder:text-[#66717F]"
+                            />
+                          </label>
+                          <p className="mt-2 text-xs leading-5 text-[#66717F]">{toolStrategyDescriptions[strategy]}</p>
+                        </div>
+                      );
+                    })}
+
+                    <p className="rounded-md border border-[#788394]/25 bg-[#111821] p-3 text-xs leading-5 text-[#9BA8B5]">
+                      Save assumptions to recalculate the budget. These are planning overrides, not tool recommendations or guaranteed market prices.
+                    </p>
+                  </div>
+                ) : null}
               </div>
 
               <div>

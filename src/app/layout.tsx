@@ -14,8 +14,40 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Graphite Garage | Build Before You Buy",
-  description: "A vehicle build planning platform prototype with compatibility confidence, required parts, data sources, manuals, and 3D fitment.",
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
+  applicationName: "TUNR",
+  title: {
+    default: "TUNR | Automotive Systems & Tuning",
+    template: "%s | TUNR",
+  },
+  description:
+    "TUNR helps drivers and builders plan smarter repairs, custom builds, fitment guidance, compatibility decisions, and trusted vehicle data.",
+  icons: {
+    icon: [{ url: "/brand/tunr-favicon.png", type: "image/png" }],
+    apple: [{ url: "/brand/tunr-favicon.png", type: "image/png" }],
+  },
+  openGraph: {
+    title: "TUNR | Automotive Systems & Tuning",
+    description:
+      "Smart, trusted repairs and custom mods for everyone. Plan repairs, builds, fitment guidance, compatibility decisions, and trusted vehicle data.",
+    siteName: "TUNR",
+    type: "website",
+    images: [
+      {
+        url: "/brand/tunr-og-image.png",
+        width: 2048,
+        height: 1120,
+        alt: "TUNR Automotive Systems & Tuning brand identity",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "TUNR | Automotive Systems & Tuning",
+    description:
+      "Smart, trusted repairs and custom mods for everyone. Plan repairs, builds, fitment guidance, compatibility decisions, and trusted vehicle data.",
+    images: ["/brand/tunr-og-image.png"],
+  },
 };
 
 export default function RootLayout({

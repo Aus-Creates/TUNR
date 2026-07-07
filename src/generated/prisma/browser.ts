@@ -38,6 +38,71 @@ export type MagicLinkToken = Prisma.MagicLinkTokenModel
  */
 export type Vehicle = Prisma.VehicleModel
 /**
+ * Model VehicleGenerationReference
+ * 
+ */
+export type VehicleGenerationReference = Prisma.VehicleGenerationReferenceModel
+/**
+ * Model VehicleYearReference
+ * 
+ */
+export type VehicleYearReference = Prisma.VehicleYearReferenceModel
+/**
+ * Model EngineReference
+ * 
+ */
+export type EngineReference = Prisma.EngineReferenceModel
+/**
+ * Model TransmissionReference
+ * 
+ */
+export type TransmissionReference = Prisma.TransmissionReferenceModel
+/**
+ * Model PartReference
+ * 
+ */
+export type PartReference = Prisma.PartReferenceModel
+/**
+ * Model EvidenceSourceReference
+ * 
+ */
+export type EvidenceSourceReference = Prisma.EvidenceSourceReferenceModel
+/**
+ * Model FitmentClaimReference
+ * 
+ */
+export type FitmentClaimReference = Prisma.FitmentClaimReferenceModel
+/**
+ * Model RepairGuideReference
+ * 
+ */
+export type RepairGuideReference = Prisma.RepairGuideReferenceModel
+/**
+ * Model RepairStepSummaryReference
+ * 
+ */
+export type RepairStepSummaryReference = Prisma.RepairStepSummaryReferenceModel
+/**
+ * Model TorqueSpecReference
+ * 
+ */
+export type TorqueSpecReference = Prisma.TorqueSpecReferenceModel
+/**
+ * Model MaintenanceItemReference
+ * 
+ */
+export type MaintenanceItemReference = Prisma.MaintenanceItemReferenceModel
+/**
+ * Model KnownIssueReference
+ * 
+ */
+export type KnownIssueReference = Prisma.KnownIssueReferenceModel
+/**
+ * Model CompatibilityWarningReference
+ * 
+ */
+export type CompatibilityWarningReference = Prisma.CompatibilityWarningReferenceModel
+/**
  * Model PartRecord
  * 
  */
@@ -112,6 +177,16 @@ export type BuildItemInstallPlan = Prisma.BuildItemInstallPlanModel
  * 
  */
 export type BuildBudgetSettings = Prisma.BuildBudgetSettingsModel
+/**
+ * Model UserToolInventory
+ * 
+ */
+export type UserToolInventory = Prisma.UserToolInventoryModel
+/**
+ * Model BuildToolInventory
+ * 
+ */
+export type BuildToolInventory = Prisma.BuildToolInventoryModel
 /**
  * Model BuildItemBudget
  * 

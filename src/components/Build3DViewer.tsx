@@ -541,7 +541,7 @@ export function Build3DViewer({ selectedParts }: { selectedParts: Part[] }) {
       const link = document.createElement("a");
       const safeTimestamp = new Date().toISOString().replace(/[:.]/g, "-");
       link.href = url;
-      link.download = `buildfit-3d-view-${safeTimestamp}.png`;
+      link.download = `tunr-3d-view-${safeTimestamp}.png`;
       link.click();
     } catch (error) {
       setExportError(error instanceof Error ? error.message : "Screenshot export failed.");

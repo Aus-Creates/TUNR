@@ -1,0 +1,366 @@
+{
+  "vehicleGenerations": [
+    {
+      "id": "pilot-gen1-2003-2008",
+      "make": "Honda",
+      "model": "Pilot",
+      "generation": "1",
+      "modelYears": [2003, 2004, 2005, 2006, 2007, 2008],
+      "bodyStyle": "5-door midsize 3-row SUV",
+      "engineSummary": "3.5L SOHC V6; 240 hp for 2003-2004, 255 hp in 2005, 244 hp SAE net for 2006-2008",
+      "transmissionSummary": "5-speed automatic",
+      "drivetrainSummary": "4WD/VTM-4 initially; 2WD added for later first-generation years",
+      "sourceUrls": [
+        "https://hondanews.com/en-US/honda-automobiles/releases/release-1503019bd8a757ea08267d79442a6dbd-honda-pilot-timeline-and-milestones",
+        "https://hondanews.com/en-US/honda-automobiles/releases/release-1fb14ca9294ff6735e8e81004c34c71e-2003-honda-pilot-specifications"
+      ]
+    },
+    {
+      "id": "pilot-gen3-2016-2022",
+      "make": "Honda",
+      "model": "Pilot",
+      "generation": "3",
+      "modelYears": [2016, 2017, 2018, 2019, 2020, 2021, 2022],
+      "bodyStyle": "5-door midsize 3-row SUV",
+      "engineSummary": "3.5L direct-injected SOHC i-VTEC V6; 280 hp",
+      "transmissionSummary": "6AT and 9AT for 2016-2020 depending trim; 9AT standard from 2021",
+      "drivetrainSummary": "FWD or i-VTM4 AWD",
+      "sourceUrls": [
+        "https://hondanews.com/en-US/honda-automobiles/releases/release-15b0c1766f454753a1f02db004937d1f-2016-honda-pilot-specifications-and-features",
+        "https://hondanews.com/en-US/honda-automobiles/releases/release-6c8f365baeb2f83cfe863e5284000731-2021-honda-pilot-adds-new-special-edition-standard-9-speed-automatic-transmission",
+        "https://www.hondainfocenter.com/2022/Pilot/Feature-Guide/Features-by-Trim/"
+      ]
+    },
+    {
+      "id": "pilot-gen4-2023-2026",
+      "make": "Honda",
+      "model": "Pilot",
+      "generation": "4",
+      "modelYears": [2023, 2024, 2025, 2026],
+      "bodyStyle": "5-door midsize 3-row SUV",
+      "engineSummary": "3.5L DOHC direct-injection V6; 285 hp",
+      "transmissionSummary": "10-speed automatic",
+      "drivetrainSummary": "FWD or i-VTM4 AWD; TrailSport/Elite/Black Edition AWD-focused depending year",
+      "sourceUrls": [
+        "https://www.hondainfocenter.com/2023/Pilot/Feature-Guide/Whats-New/",
+        "https://www.hondainfocenter.com/2026/Pilot/Feature-Guide/Features-by-Trim/"
+      ]
+    }
+  ],
+  "fitmentClaims": [
+    {
+      "id": "fc-pilot-2003-2008-front-brake-rotor",
+      "sourceVehicle": "2003 Honda Pilot",
+      "compatibleVehicleOrYearRange": "2003-2008 Honda Pilot",
+      "partCategory": "brakes",
+      "partName": "Front brake disc/rotor",
+      "oemPartNumber": "45251-TA6-A00",
+      "aftermarketPartNumbers": ["Power Stop JBR923EVC", "DuraGo BR31275", "Beck Arnley 083-2822"],
+      "fitmentNotes": "OEM catalog and retailer fitment show first-generation Pilot front rotor coverage.",
+      "exclusions": "Verify VIN, market, and trim before ordering.",
+      "confidence": "high",
+      "evidenceSourceUrl": "https://www.hondapartsnow.com/oem-2003-honda-pilot-brake_disc.html",
+      "evidenceType": "OEM catalog"
+    },
+    {
+      "id": "fc-pilot-2003-2008-rear-hub-bearing",
+      "sourceVehicle": "2003 Honda Pilot",
+      "compatibleVehicleOrYearRange": "2003-2008 Honda Pilot",
+      "partCategory": "wheel bearings/hubs",
+      "partName": "Rear hub unit bearing assembly",
+      "oemPartNumber": "42200-S3V-A01",
+      "aftermarketPartNumbers": [],
+      "fitmentNotes": "OEM catalog page lists 2003-2008 Pilot fitment.",
+      "exclusions": "Position-specific; verify FWD/AWD and VIN.",
+      "confidence": "high",
+      "evidenceSourceUrl": "https://www.hondapartsnow.com/genuine/honda~bearing~assy~42200-S3V-A01.html",
+      "evidenceType": "OEM catalog"
+    },
+    {
+      "id": "fc-pilot-2003-2004-front-wheel-bearing",
+      "sourceVehicle": "2003 Honda Pilot",
+      "compatibleVehicleOrYearRange": "2003-2004 Honda Pilot",
+      "partCategory": "wheel bearings/hubs",
+      "partName": "Front hub bearing assembly",
+      "oemPartNumber": "44300-S3V-A02",
+      "aftermarketPartNumbers": [],
+      "fitmentNotes": "OEM catalog lists 2003-2004 Pilot.",
+      "exclusions": "Later first-generation years show different front bearing part numbers.",
+      "confidence": "high",
+      "evidenceSourceUrl": "https://www.hondapartsnow.com/genuine/honda~bearing~assy~44300-s3v-a02.html",
+      "evidenceType": "OEM catalog"
+    },
+    {
+      "id": "fc-pilot-2009-2015-front-right-strut",
+      "sourceVehicle": "2009 Honda Pilot",
+      "compatibleVehicleOrYearRange": "2009-2015 Honda Pilot",
+      "partCategory": "struts/shocks",
+      "partName": "Right front strut/shock absorber unit",
+      "oemPartNumber": "51605-SZA-A02",
+      "aftermarketPartNumbers": ["KYB 339361"],
+      "fitmentNotes": "OEM and retailer evidence show second-generation front right strut fitment.",
+      "exclusions": "Side-specific; use 51606-SZA-A02 or equivalent for left side.",
+      "confidence": "high",
+      "evidenceSourceUrl": "https://www.hondapartsnow.com/genuine/honda~shock~absorber~unit~51605-sza-a02.html",
+      "evidenceType": "OEM catalog"
+    },
+    {
+      "id": "fc-pilot-2009-2015-front-left-strut-aftermarket",
+      "sourceVehicle": "2009 Honda Pilot",
+      "compatibleVehicleOrYearRange": "2009-2015 Honda Pilot",
+      "partCategory": "struts/shocks",
+      "partName": "Left front strut assembly",
+      "oemPartNumber": "51606-SZA-A02",
+      "aftermarketPartNumbers": ["KYB 339362", "Sachs 318 031"],
+      "fitmentNotes": "Retailer fitment lists 2009-2015 Pilot coverage.",
+      "exclusions": "Side-specific; verify submodel and loaded vs bare strut.",
+      "confidence": "medium",
+      "evidenceSourceUrl": "https://www.partsgeek.com/z2s7ch9-honda-pilot-strut-assembly.html",
+      "evidenceType": "retailer fitment"
+    },
+    {
+      "id": "fc-pilot-2009-2015-left-cv-axle",
+      "sourceVehicle": "2009 Honda Pilot",
+      "compatibleVehicleOrYearRange": "2009-2015 Honda Pilot",
+      "partCategory": "CV axles",
+      "partName": "Left drive shaft assembly",
+      "oemPartNumber": "44306-SZA-A12",
+      "aftermarketPartNumbers": [],
+      "fitmentNotes": "OEM catalog lists broad 2009-2015 Pilot fitment.",
+      "exclusions": "Driver-side only; verify FWD/AWD and replacement supersessions.",
+      "confidence": "high",
+      "evidenceSourceUrl": "https://www.hondapartsnow.com/oem-honda-pilot-axle_shaft.html",
+      "evidenceType": "OEM catalog"
+    },
+    {
+      "id": "fc-pilot-2012-2015-right-cv-axle",
+      "sourceVehicle": "2012 Honda Pilot",
+      "compatibleVehicleOrYearRange": "2012-2015 Honda Pilot",
+      "partCategory": "CV axles",
+      "partName": "Right drive shaft assembly",
+      "oemPartNumber": "44305-SZA-A21",
+      "aftermarketPartNumbers": [],
+      "fitmentNotes": "OEM catalog lists 2012-2015 Pilot fitment.",
+      "exclusions": "Passenger-side only; earlier second-generation years may differ.",
+      "confidence": "high",
+      "evidenceSourceUrl": "https://www.hondapartsnow.com/oem-honda-pilot-axle_shaft.html",
+      "evidenceType": "OEM catalog"
+    },
+    {
+      "id": "fc-pilot-2015-radiator",
+      "sourceVehicle": "2015 Honda Pilot",
+      "compatibleVehicleOrYearRange": "2015 Honda Pilot",
+      "partCategory": "radiator/cooling",
+      "partName": "Radiator assembly",
+      "oemPartNumber": "19010-RN0-A52",
+      "aftermarketPartNumbers": [],
+      "fitmentNotes": "OEM page specifically lists 2015 Pilot submodels; related pages should be checked for 2014/2016 boundaries.",
+      "exclusions": "Do not infer full generation fitment without additional part-page evidence.",
+      "confidence": "medium",
+      "evidenceSourceUrl": "https://www.hondapartsnow.com/oem-2015-honda-pilot-radiator.html",
+      "evidenceType": "OEM catalog"
+    },
+    {
+      "id": "fc-pilot-2016-2020-fuel-injector-set",
+      "sourceVehicle": "2016 Honda Pilot",
+      "compatibleVehicleOrYearRange": "2016-2020 Honda Pilot",
+      "partCategory": "engine",
+      "partName": "Fuel injector set",
+      "oemPartNumber": "16010-RLV-315",
+      "aftermarketPartNumbers": [],
+      "fitmentNotes": "OEM catalog lists 2016-2020 Pilot fitment across 6AT and 9AT submodels.",
+      "exclusions": "Use bulletin/VIN diagnosis before replacing injectors for misfire or catalyst codes.",
+      "confidence": "high",
+      "evidenceSourceUrl": "https://www.hondapartsnow.com/oem-honda-pilot-fuel_injector.html",
+      "evidenceType": "OEM catalog"
+    },
+    {
+      "id": "fc-pilot-2016-2022-awd-rear-hub-bearing",
+      "sourceVehicle": "2016 Honda Pilot AWD",
+      "compatibleVehicleOrYearRange": "2016-2022 Honda Pilot AWD",
+      "partCategory": "wheel bearings/hubs",
+      "partName": "Rear hub unit bearing assembly",
+      "oemPartNumber": "42200-TG7-A01",
+      "aftermarketPartNumbers": [],
+      "fitmentNotes": "OEM catalog lists 2016-2022 AWD Pilot fitment and replacement by 42200-TGS-A01.",
+      "exclusions": "AWD only per source snippet; verify FWD separately.",
+      "confidence": "high",
+      "evidenceSourceUrl": "https://www.hondapartsnow.com/oem-honda-pilot-wheel_bearing.html",
+      "evidenceType": "OEM catalog"
+    },
+    {
+      "id": "fc-pilot-2023-rear-brake-pad-set",
+      "sourceVehicle": "2023 Honda Pilot",
+      "compatibleVehicleOrYearRange": "2023 Honda Pilot",
+      "partCategory": "brakes",
+      "partName": "Rear brake pad set",
+      "oemPartNumber": "43022-T90-A01",
+      "aftermarketPartNumbers": [],
+      "fitmentNotes": "OEM catalog lists 2023 Pilot submodels with 10AT.",
+      "exclusions": "Verify 2024-2026 coverage on each year-specific catalog page before broadening.",
+      "confidence": "medium",
+      "evidenceSourceUrl": "https://www.hondapartsnow.com/oem-2023-honda-pilot-brake_pad_set.html",
+      "evidenceType": "OEM catalog"
+    }
+  ],
+  "repairGuides": [
+    {
+      "id": "rg-pilot-brakes",
+      "affectedYears": "2003-2026",
+      "jobName": "Brake pads/rotors",
+      "symptoms": ["grinding", "pulsation", "pulling", "low brake fluid", "abnormal pedal feel"],
+      "requiredParts": ["pads", "rotors as needed", "brake fluid as needed", "hardware as needed"],
+      "requiredTools": ["jack/stands", "lug wrench", "brake caliper tools", "torque wrench", "scan tool for EPB where applicable"],
+      "torqueSpecs": null,
+      "fluidTypeCapacity": null,
+      "estimatedDifficulty": "medium",
+      "estimatedLaborTime": null,
+      "sourceUrls": [
+        "https://techinfo.honda.com/rjanisis/pubs/om/ah/at902525iom/enu/details/131247047-576841.html"
+      ],
+      "notesForTUNR": "Exact torque values and EPB service mode should come from licensed service data."
+    },
+    {
+      "id": "rg-pilot-timing-belt",
+      "affectedYears": "2003-2026",
+      "jobName": "Timing belt / water pump service",
+      "symptoms": ["maintenance minder item 4", "overdue age/mileage", "belt noise"],
+      "requiredParts": ["timing belt kit", "tensioner", "water pump inspection/replacement", "coolant as needed"],
+      "requiredTools": ["service-data-specific holding tools", "torque wrench", "cooling-system tools"],
+      "torqueSpecs": null,
+      "fluidTypeCapacity": null,
+      "estimatedDifficulty": "hard",
+      "estimatedLaborTime": null,
+      "sourceUrls": [
+        "https://techinfo.honda.com/rjanisis/pubs/om/ah/at902525iom/enu/details/131247047-576841.html"
+      ],
+      "notesForTUNR": "Warn that the Pilot V6 uses a timing belt; exact procedure belongs behind licensed service data."
+    },
+    {
+      "id": "rg-pilot-trans-fluid",
+      "affectedYears": "2003-2026",
+      "jobName": "Automatic transmission fluid service",
+      "symptoms": ["maintenance minder item 3", "judder", "harsh shift", "overheat warning", "fluid contamination"],
+      "requiredParts": ["correct Honda ATF for year/transmission", "drain/fill washers as applicable"],
+      "requiredTools": ["scan tool or temperature procedure where required", "fluid pump", "torque wrench"],
+      "torqueSpecs": null,
+      "fluidTypeCapacity": null,
+      "estimatedDifficulty": "medium",
+      "estimatedLaborTime": null,
+      "sourceUrls": [
+        "https://techinfo.honda.com/rjanisis/pubs/om/ah/at902525iom/enu/details/131247047-576841.html",
+        "https://static.nhtsa.gov/odi/tsbs/2016/SB-10087829-2280.pdf"
+      ],
+      "notesForTUNR": "Require generation/transmission lookup: 5AT, 6AT, 9AT, and 10AT guidance differs."
+    },
+    {
+      "id": "rg-pilot-spark-plugs-misfire",
+      "affectedYears": "2009-2020",
+      "jobName": "Spark plugs / misfire diagnosis",
+      "symptoms": ["P0300-P0306", "rough idle", "flashing MIL", "oil-fouled plugs"],
+      "requiredParts": ["spark plugs", "diagnosis-dependent coils/injectors/ring repair parts"],
+      "requiredTools": ["scan tool", "spark plug socket", "torque wrench", "compression/leakdown tools if repeated misfire"],
+      "torqueSpecs": null,
+      "fluidTypeCapacity": null,
+      "estimatedDifficulty": "medium",
+      "estimatedLaborTime": null,
+      "sourceUrls": [
+        "https://static.nhtsa.gov/odi/tsbs/2018/MC-10142437-9999.pdf",
+        "https://static.nhtsa.gov/odi/tsbs/2019/MC-10160910-0001.pdf"
+      ],
+      "notesForTUNR": "Repeated misfire should not be treated as a simple tune-up."
+    },
+    {
+      "id": "rg-pilot-awd-fluid",
+      "affectedYears": "2003-2026 AWD",
+      "jobName": "Transfer case / rear differential fluid service",
+      "symptoms": ["maintenance minder item 3 or 6", "binding on turns", "AWD noise", "towing/severe-use interval"],
+      "requiredParts": ["correct Honda transfer fluid where equipped", "correct rear differential fluid where equipped", "drain/fill washers"],
+      "requiredTools": ["fluid pump", "torque wrench", "safe lift/support"],
+      "torqueSpecs": null,
+      "fluidTypeCapacity": null,
+      "estimatedDifficulty": "easy-medium",
+      "estimatedLaborTime": null,
+      "sourceUrls": [
+        "https://techinfo.honda.com/rjanisis/pubs/om/ah/at902525iom/enu/details/131247047-576841.html"
+      ],
+      "notesForTUNR": "Require AWD/FWD lookup before showing this as applicable."
+    }
+  ],
+  "knownIssues": [
+    {
+      "id": "ki-pilot-2003-takata-alpha",
+      "modelYearRange": "2003",
+      "issue": "Takata Alpha airbag do-not-drive warning for certain unrepaired vehicles",
+      "affectedSystem": "air bags",
+      "symptoms": ["open recall by VIN"],
+      "severity": "critical",
+      "relatedParts": ["driver airbag inflator"],
+      "sourceUrls": [
+        "https://www.nhtsa.gov/press-releases/consumer-alert-honda-upgrades-takata-alpha-recall-do-not-drive-warning-targeting"
+      ],
+      "tunrWarningText": "Check VIN immediately. If the Takata Alpha recall is open, do not drive except as directed for free recall repair."
+    },
+    {
+      "id": "ki-pilot-2003-2004-trans-recall",
+      "modelYearRange": "2003-2004",
+      "issue": "Automatic transmission second-gear overheating/lock-up recall",
+      "affectedSystem": "transmission",
+      "symptoms": ["noise", "slipping", "possible lock-up"],
+      "severity": "high",
+      "relatedParts": ["automatic transmission", "second gear"],
+      "sourceUrls": ["https://repairpal.com/recall/04V176000"],
+      "tunrWarningText": "Check VIN recall status before recommending normal transmission service or replacement."
+    },
+    {
+      "id": "ki-pilot-2009-2013-vcm-misfire",
+      "modelYearRange": "2009-2013",
+      "issue": "VCM-related oil consumption/spark plug fouling bulletin population",
+      "affectedSystem": "engine",
+      "symptoms": ["P0301-P0304", "MIL", "oil-fouled plugs"],
+      "severity": "medium-high",
+      "relatedParts": ["spark plugs", "piston rings"],
+      "sourceUrls": ["https://static.nhtsa.gov/odi/tsbs/2018/MC-10142437-9999.pdf"],
+      "tunrWarningText": "Repeated misfire or fouled plugs may require bulletin-aware diagnosis, not just plug replacement."
+    },
+    {
+      "id": "ki-pilot-2016-2017-trans-judder",
+      "modelYearRange": "2016-2017",
+      "issue": "Torque-converter lock-up clutch judder bulletin",
+      "affectedSystem": "transmission",
+      "symptoms": ["judder between 20 and 60 mph"],
+      "severity": "medium",
+      "relatedParts": ["ATF", "torque converter", "transmission software"],
+      "sourceUrls": ["https://static.nhtsa.gov/odi/tsbs/2016/SB-10087829-2280.pdf"],
+      "tunrWarningText": "Judder may have bulletin-specific diagnosis and ATF/software steps; verify before quoting a converter."
+    },
+    {
+      "id": "ki-pilot-2016-2020-rod-bearing",
+      "modelYearRange": "2016-2020",
+      "issue": "3.5L V6 connecting rod bearing recall/investigation population",
+      "affectedSystem": "engine",
+      "symptoms": ["engine knock", "stall", "complete engine failure"],
+      "severity": "critical",
+      "relatedParts": ["connecting rod bearings", "engine assembly"],
+      "sourceUrls": [
+        "https://hondanews.com/en-US/honda-corporate/releases/release-ce25b2bdc6167d48c9de61f4f90293c5-2015-2020-multi-model-connecting-rod-recall",
+        "https://apnews.com/article/c5169e90d6efd6a81d7aeaa9fb0ff11d"
+      ],
+      "tunrWarningText": "Engine knock or stall is a stop-driving condition. Check VIN recall and NHTSA investigation status."
+    },
+    {
+      "id": "ki-pilot-2023-2025-fuel-filler",
+      "modelYearRange": "2023-2025",
+      "issue": "Fuel filler neck/filler pipe recall",
+      "affectedSystem": "fuel system",
+      "symptoms": ["fuel smell", "fuel leak risk after crash"],
+      "severity": "critical",
+      "relatedParts": ["fuel filler neck", "fuel filler pipe"],
+      "sourceUrls": [
+        "https://hondanews.com/en-US/honda-corporate/releases/release-a8c572fa8d5eebe474c57c36c0027ea9-american-honda-to-inspect-approximately-206000-vehicles-in-the-us-in-recall-for-possible-improper-sub-assembly-of-fuel-pipe",
+        "https://static.nhtsa.gov/odi/rcl/2024/RCLRPT-24V900-4741.PDF"
+      ],
+      "tunrWarningText": "Fuel smell or leak risk is urgent. Check VIN and send affected vehicles to recall service."
+    }
+  ]
+}

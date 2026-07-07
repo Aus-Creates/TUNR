@@ -10,7 +10,7 @@ export async function fetchJson<T>(url: string, source: string, init?: RequestIn
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), init?.timeoutMs ?? 8000);
   try {
-    const response = await fetch(url, { ...init, signal: controller.signal, headers: { Accept: "application/json", "User-Agent": "GraphiteGaragePrototype/0.1", ...init?.headers } });
+    const response = await fetch(url, { ...init, signal: controller.signal, headers: { Accept: "application/json", "User-Agent": "TUNRPrototype/0.1", ...init?.headers } });
     if (!response.ok) throw new DataSourceError(`${source} returned ${response.status}`, source, response.status);
     return (await response.json()) as T;
   } finally {
@@ -19,7 +19,7 @@ export async function fetchJson<T>(url: string, source: string, init?: RequestIn
 }
 
 export async function fetchXml<T>(url: string, source: string): Promise<T> {
-  const response = await fetch(url, { headers: { Accept: "application/json, application/xml, text/xml", "User-Agent": "GraphiteGaragePrototype/0.1" } });
+  const response = await fetch(url, { headers: { Accept: "application/json, application/xml, text/xml", "User-Agent": "TUNRPrototype/0.1" } });
   if (!response.ok) throw new DataSourceError(`${source} returned ${response.status}`, source, response.status);
   return new XMLParser({ ignoreAttributes: false }).parse(await response.text()) as T;
 }

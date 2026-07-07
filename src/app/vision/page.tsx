@@ -7,8 +7,8 @@ export default function VisionPage() {
     <div className="space-y-6">
       <SectionHeader
         eyebrow="Product philosophy"
-        title="Build Before You Buy"
-        description="Graphite Garage is a vehicle build operating system: evidence-first compatibility, conservative confidence, 3D planning, and transparent source history."
+        title="Build smarter before you buy"
+        description="TUNR is an automotive systems and tuning platform: evidence-first compatibility, conservative confidence, 3D planning, and transparent source history for repairs and custom mods."
       />
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
         <FeatureCard title="Not just a parts catalog" description="The system reasons about complete builds, dependencies, missing items, conflicts, manuals, and risk." icon={Wrench} />

@@ -1,14 +1,14 @@
 import { prisma } from "@/lib/db/client";
 
-export const demoUserEmail = "demo@buildfit.local";
+export const demoUserEmail = "demo@tunr.local";
 
 export async function ensureDemoUser() {
   return prisma.user.upsert({
     where: { email: demoUserEmail },
-    update: { name: "BuildFit Demo Admin", role: "ADMIN" },
+    update: { name: "TUNR Demo Admin", role: "ADMIN" },
     create: {
       email: demoUserEmail,
-      name: "BuildFit Demo Admin",
+      name: "TUNR Demo Admin",
       role: "ADMIN",
     },
   });

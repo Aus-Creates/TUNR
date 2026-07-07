@@ -10,7 +10,7 @@ function serialize(data?: unknown) {
 }
 
 export function logEvent(level: LogLevel, event: string, data?: unknown) {
-  const payload = `[buildfit:${event}] ${serialize(data)}`;
+  const payload = `[tunr:${event}] ${serialize(data)}`;
   if (level === "error") console.error(payload);
   else if (level === "warn") console.warn(payload);
   else console.info(payload);

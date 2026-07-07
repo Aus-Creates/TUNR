@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 180" role="img" aria-labelledby="title desc">
+  <title id="title">TUNR logo</title>
+  <desc id="desc">Placeholder full TUNR logo with tagline Automotive Systems and Tuning.</desc>
+  <defs>
+    <linearGradient id="tunr-mark" x1="28" y1="18" x2="156" y2="152" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#1A427F"/>
+      <stop offset="0.55" stop-color="#246B81"/>
+      <stop offset="1" stop-color="#51B655"/>
+    </linearGradient>
+  </defs>
+  <rect width="760" height="180" rx="20" fill="none"/>
+  <g>
+    <path d="M37 25h126l-14 36h-38L86 156H49l25-95H24l13-36Z" fill="url(#tunr-mark)"/>
+    <path d="M116 67c-27 10-49 30-66 59h35c12-16 29-29 51-38l34-21h-54Z" fill="#51B655" opacity=".95"/>
+    <path d="M37 25h126l-7 15H44l-7-15Z" fill="#F4F7FA" opacity=".1"/>
+  </g>
+  <text x="215" y="101" fill="#F4F7FA" font-family="Arial Black, Arial, Helvetica, sans-serif" font-size="78" font-style="italic" font-weight="900" letter-spacing="2">TUNR</text>
+  <text x="220" y="140" fill="#9BA8B5" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" letter-spacing="5">AUTOMOTIVE SYSTEMS &amp; TUNING</text>
+</svg>

@@ -16,14 +16,14 @@ export default function Home() {
       <section className="rounded-lg border border-[#263241] bg-[#111821] p-6 md:p-8">
         <div className="grid gap-6 lg:grid-cols-[1fr_360px] lg:items-center">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#35D3FF]">Not a parts catalog</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#51B655]">Not a parts catalog</p>
             <h2 className="mt-3 text-3xl font-semibold tracking-normal text-[#F4F7FA]">A planning system for the messy middle between idea and purchase.</h2>
             <p className="mt-4 text-sm leading-7 text-[#9BA8B5]">
-              Compatibility needs evidence, supporting parts, measurements, manuals, and honest unknowns. The prototype shows how consumers, shops, manufacturers, and community evidence can all contribute without pretending uncertainty is certainty.
+              TUNR treats compatibility as an evidence problem, not a sales slogan. Supporting parts, measurements, manuals, and honest unknowns are all part of the plan before money changes hands.
             </p>
           </div>
           <div className="rounded-lg border border-[#263241] bg-[#0B0F14] p-5">
-            <CarFront className="h-8 w-8 text-[#35D3FF]" aria-hidden="true" />
+            <CarFront className="h-8 w-8 text-[#51B655]" aria-hidden="true" />
             <p className="mt-4 text-lg font-semibold text-[#F4F7FA]">Primary demo</p>
             <p className="mt-2 text-sm leading-6 text-[#9BA8B5]">1967 Chevrolet C10, LS 5.3L V8, 4L80E transmission, missing support parts, 3D clearance overlays, and a conservative 72-85% confidence range.</p>
             <PremiumButton href="/builder" className="mt-5">

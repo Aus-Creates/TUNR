@@ -437,6 +437,7 @@ export async function duplicateBuild(id: string, ownerId?: string | null) {
         userOwnsTools: source.budgetSettings.userOwnsTools,
         hasFriendHelp: source.budgetSettings.hasFriendHelp,
         worksAtShop: source.budgetSettings.worksAtShop,
+        toolCostOverridesJson: source.budgetSettings.toolCostOverridesJson,
         notes: source.budgetSettings.notes,
       },
     });
